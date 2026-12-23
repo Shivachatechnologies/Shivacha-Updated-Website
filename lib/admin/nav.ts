@@ -60,6 +60,7 @@ export const ADMIN_NAV: AdminNavGroup[] = [
     icon: "Inbox",
     items: [
       { label: "Leads", href: "/admin/leads", icon: "Inbox", permission: "leads:view" },
+      { label: "Job candidates", href: "/admin/leads?kind=candidate", icon: "Inbox", permission: "leads:view" },
       { label: "Pipeline", href: "/admin/crm/pipeline", icon: "Columns3", permission: "leads:view", flag: "ADVANCED_CRM" },
       { label: "Activities", href: "/admin/crm/activities", icon: "Activity", permission: "leads:view", flag: "ADVANCED_CRM" },
       { label: "Follow-ups", href: "/admin/follow-ups", icon: "CalendarClock", permission: "followups:manage" },
