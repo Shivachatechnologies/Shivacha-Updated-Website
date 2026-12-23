@@ -81,10 +81,10 @@ function Face({ h, m, s, ready }: { h: number; m: number; s: number; ready: bool
       </defs>
       <circle cx="50" cy="50" r="48" fill="url(#wc-face)" stroke="rgb(255 255 255 / 0.14)" strokeWidth="1" />
       <circle cx="50" cy="50" r="44.5" fill="none" stroke="rgb(255 255 255 / 0.05)" strokeWidth="0.6" />
-      {Array.from({ length: 60 }, (_, i) => {
-        const major = i % 5 === 0;
-        return <line key={i} x1="50" y1={major ? 7.5 : 8.5} x2="50" y2={major ? 13 : 10.5} stroke={major ? "rgb(255 255 255 / 0.7)" : "rgb(255 255 255 / 0.22)"} strokeWidth={major ? 1.6 : 0.7} strokeLinecap="round" transform={`rotate(${i * 6} 50 50)`} />;
-      })}
+      {/* Tick rings as dashed circles instead of 60 <line> nodes per clock:
+          same face, ~9 KB less HTML per clock (x5, and again in the RSC payload). */}
+      <circle cx="50" cy="50" r="40.5" fill="none" stroke="rgb(255 255 255 / 0.22)" strokeWidth="2" strokeDasharray="0.7 3.541" transform="rotate(-90.5 50 50)" />
+      <circle cx="50" cy="50" r="39.75" fill="none" stroke="rgb(255 255 255 / 0.7)" strokeWidth="5.5" strokeDasharray="1.6 19.213" transform="rotate(-91.15 50 50)" />
       {ready && (
         <g strokeLinecap="round">
           <line x1="50" y1="54" x2="50" y2="28" stroke="#ffffff" strokeWidth="3.2" transform={`rotate(${hourDeg} 50 50)`} />
