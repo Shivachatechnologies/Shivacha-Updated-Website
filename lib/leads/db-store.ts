@@ -20,6 +20,14 @@ export async function saveLeadToDatabase(l: LeadRecord): Promise<{ stored: boole
   if (!process.env.DATABASE_URL || l.formType === "newsletter") return { stored: false };
   try {
     const extra = { ...l.extra };
+    // Every website lead gets an owner and a follow-up by default, so it never sits
+    // unassigned waiting for an automation template someone may never enable.
+    const owner = await db.user.findFirst({
+      where: { active: true, role: { in: ["SALES_MANAGER", "ADMIN", "SUPER_ADMIN"] } },
+      orderBy: { createdAt: "asc" },
+      select: { id: true },
+    }).catch(() => null);
+    const followUpAt = l.scoreLabel === "Hot" ? new Date(Date.now() + 3600_000) : l.nextFollowUp ? new Date(l.nextFollowUp) : null;
     const row = await db.lead.create({
       data: {
         ref: l.id,
@@ -45,12 +53,16 @@ export async function saveLeadToDatabase(l: LeadRecord): Promise<{ stored: boole
         score: l.score,
         scoreLabel: l.scoreLabel,
         priority: l.scoreLabel === "Hot" ? "HIGH" : "MEDIUM",
-        nextFollowUpAt: l.nextFollowUp ? new Date(l.nextFollowUp) : null,
+        assignedToId: owner?.id ?? null,
+        nextFollowUpAt: followUpAt,
         extra: { ...extra, sourcePage: l.sourcePage, attachments: l.attachments.map(({ name, type, size }) => ({ name, type, size })) },
         activities: { create: { type: "CREATED", data: { formType: l.formType, source: sourceOf(l), score: l.score } } },
       },
       select: { id: true, name: true, email: true, company: true, country: true, service: true, product: true, budget: true, source: true, score: true, scoreLabel: true, priority: true, formType: true, assignedToId: true },
     });
+    if (followUpAt) {
+      await db.followUp.create({ data: { leadId: row.id, dueAt: followUpAt, assignedToId: owner?.id ?? null, note: l.scoreLabel === "Hot" ? "HOT lead — first response within 1 hour" : "First response to website lead" } }).catch((e) => console.error("[lead] follow-up create failed", (e as Error).message));
+    }
     // Shivacha OS: NEW_LEAD automations and the in-app notification run after the response (never block or fail the form).
     queueEvent({ trigger: "NEW_LEAD", entity: "Lead", entityId: row.id, ownerId: row.assignedToId, payload: { lead: { ...row, ref: l.id } } });
     void notify({ type: "lead.new", title: `New lead: ${row.name}${row.company ? ` (${row.company})` : ""}`, body: [row.service ?? row.product, row.country, row.budget].filter(Boolean).join(" · "), href: `/admin/leads/${row.id}`, entity: "Lead", entityId: row.id, permission: "leads:assign" });
