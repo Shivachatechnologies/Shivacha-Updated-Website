@@ -8,7 +8,7 @@ import { ContactPaths } from "@/components/sections/ContactPaths";
 import { JsonLd } from "@/components/ui/primitives";
 import { webPageSchema } from "@/lib/jsonld";
 
-export const generateMetadata = () => withSeo(buildMetadata({ title: "Contact Shivacha", description: "Contact Shivacha Technologies about AI, digital, fintech, Web3 or cloud projects, product demos, dedicated teams or partnerships.", path: "/contact" }));
+export const generateMetadata = () => withSeo(buildMetadata({ title: "Contact Shivacha: Start a FinTech, AI or Web3 Project", description: "Contact Shivacha Technologies about AI, digital, fintech, Web3 or cloud projects, product demos, dedicated teams or partnerships.", path: "/contact" }));
 
 export default function ContactPage() {
   return (
