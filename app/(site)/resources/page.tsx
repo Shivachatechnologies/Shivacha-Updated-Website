@@ -25,7 +25,7 @@ export default function ResourcesPage() {
       <PageHero crumbs={[{ name: "Resources", href: "/resources" }]} eyebrow={<span className="eyebrow">{resources.length} resources</span>} title="Technical material from our engineers." lede="Guides, reference architectures, checklists and templates you can use — whether or not you work with us." />
       <Section className="pt-0">
         <nav aria-label="Resource categories" className="mb-10 flex flex-wrap gap-2">
-          {resourceCategories.map((c) => (
+          {resourceCategories.filter((c) => resources.some((r) => r.category === c.slug)).map((c) => (
             <Link key={c.slug} href={`/resources/${c.slug}`} className="chip">
               {c.name}
             </Link>
@@ -34,7 +34,7 @@ export default function ResourcesPage() {
         <ResourceLibrary
           items={resources.map((r) => ({ slug: r.slug, href: `/resources/${r.category}/${r.slug}`, title: r.title, summary: r.summary, type: r.type, typeLabel: typeLabel(r.type), division: r.division, readingTime: r.readingTime, difficulty: r.difficulty, gated: r.gated, featured: !!r.featured, date: r.date, technologies: r.technologies, industries: r.industries }))}
           types={[...new Set(resources.map((r) => r.type))].map((t) => ({ id: t, label: typeLabel(t) }))}
-          divisions={divisions.map((d) => ({ id: d.id, label: d.short }))}
+          divisions={divisions.filter((d) => resources.some((r) => r.division === d.id)).map((d) => ({ id: d.id, label: d.short }))}
           technologies={technologies.filter((t) => usedTech.includes(t.slug)).map((t) => ({ id: t.slug, label: t.name }))}
           industries={industries.filter((i) => usedInd.includes(i.slug)).map((i) => ({ id: i.slug, label: i.name }))}
         />
