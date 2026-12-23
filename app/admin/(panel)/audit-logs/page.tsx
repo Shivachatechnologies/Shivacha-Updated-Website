@@ -61,7 +61,7 @@ export default async function AuditLogsPage({ searchParams }: { searchParams: Pr
           </tbody>
         </TableWrap>
       )}
-      <Pagination page={page} pages={Math.max(1, Math.ceil(total / PAGE))} total={total} makeHref={(p) => `/admin/audit-logs?${qs(p)}`} />
+      <Pagination page={page} pages={Math.max(1, Math.ceil(total / PAGE))} total={total} pageSize={PAGE} makeHref={(p) => `/admin/audit-logs?${qs(p)}`} />
     </>
   );
 }
