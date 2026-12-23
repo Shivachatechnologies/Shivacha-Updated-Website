@@ -113,7 +113,7 @@ export function WorldClock() {
             <p className="mt-4 text-sm font-semibold text-fg">{c.city}</p>
             <p className="text-[11px] tracking-wide text-dim uppercase">{c.country}</p>
             <p className="mt-2 flex items-center gap-1.5 font-mono text-[13px] text-muted tabular-nums">
-              <span className={`size-1.5 rounded-full ${day ? "bg-amber-300" : "bg-indigo-300"}`} aria-hidden />
+              <span className={`size-1.5 rounded-full ${day ? "bg-amber-300" : "bg-blue-300"}`} aria-hidden />
               <time data-clock-digital suppressHydrationWarning>{digital}</time>
               <span className="text-dim">{z ? `${z.abbr} · ${z.weekday}` : ""}</span>
             </p>
