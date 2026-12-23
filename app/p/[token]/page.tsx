@@ -40,6 +40,7 @@ export default async function SharedProposal({ params }: { params: Promise<{ tok
     }
   }
   const c = parseContent(p.content);
+  const closed = status === "EXPIRED" || status === "ACCEPTED" || status === "REJECTED";
   const lines = (s: string) => s.split("\n").map((x) => x.trim()).filter(Boolean);
   const sections: [string, string, boolean][] = [["Scope of work", c.scope, false], ["Deliverables", c.deliverables, true], ["Timeline", c.timeline, true], ["Milestones", c.milestones, true], ["Assumptions", c.assumptions, true], ["Payment schedule", c.paymentSchedule, true], ["Terms", c.terms, true]];
   return (
@@ -54,6 +55,11 @@ export default async function SharedProposal({ params }: { params: Promise<{ tok
             {c.clientContact ? ` · ${c.clientContact}` : ""} · valid until {p.validUntil ? p.validUntil.toISOString().slice(0, 10) : "—"}
           </p>
         </header>
+        {closed ? (
+          <p className="mt-6 rounded-md bg-slate-50 p-4 text-sm text-slate-700">
+            {status === "ACCEPTED" ? "This proposal was accepted. The full document is available in your client portal." : status === "REJECTED" ? "This proposal was declined." : "This proposal has expired."} Contact {siteConfig.contact.email} for an updated version.
+          </p>
+        ) : (<>
         {c.summary && <p className="mt-6 whitespace-pre-wrap">{c.summary}</p>}
         {sections.filter(([, v]) => v).map(([h, v, list]) => (
           <section key={h} className="mt-7">
@@ -89,6 +95,7 @@ export default async function SharedProposal({ params }: { params: Promise<{ tok
             <div className="flex justify-between border-t border-[#e6eaf0] pt-1 text-base font-semibold"><dt>Total</dt><dd className="tabular-nums">{fmtMoney(p.total, p.currency)}</dd></div>
           </dl>
         </section>
+        </>)}
         <section className="mt-10 border-t border-[#e6eaf0] pt-6">
           {status === "ACCEPTED" ? (
             <p className="rounded-md bg-emerald-50 p-4 text-sm text-emerald-800">Accepted{p.acceptedByName ? ` by ${p.acceptedByName}` : ""}{p.acceptedAt ? ` on ${p.acceptedAt.toISOString().slice(0, 10)}` : ""}. Thank you.</p>
