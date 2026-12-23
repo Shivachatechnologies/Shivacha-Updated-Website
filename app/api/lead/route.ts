@@ -128,7 +128,8 @@ export async function POST(req: NextRequest) {
   const type = String(fields.type ?? "") as LeadType;
   if (!(type in leadSchemas)) return NextResponse.json({ ok: false, error: "Unknown form." }, { status: 400 });
 
-  if (!(await verifyTurnstile(fields["cf-turnstile-response"] as string | undefined, ip))) {
+  // Newsletter footer form has no Turnstile widget; honeypot + rate limit still apply.
+  if (type !== "newsletter" && !(await verifyTurnstile(fields["cf-turnstile-response"] as string | undefined, ip))) {
     return NextResponse.json({ ok: false, error: "Verification failed. Please retry." }, { status: 400 });
   }
 
