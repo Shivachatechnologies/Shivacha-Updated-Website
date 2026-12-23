@@ -48,8 +48,18 @@ export function Footer({ nav = footerNav }: { nav?: NavColumn[] }) {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/brand/shivacha-mark.svg" alt="" aria-hidden className="pointer-events-none absolute -top-40 -right-40 size-[560px] opacity-[0.04]" />
       <div className="container-x relative">
+        <div className="flex flex-col gap-6 border-b border-line pb-14 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <p className="eyebrow mb-4">Shivacha Technologies</p>
+            <p className="max-w-2xl text-4xl font-semibold tracking-tight text-balance text-fg sm:text-6xl">Let&apos;s build what&apos;s next.</p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Link href="/book-a-meeting" data-track="cta:footer-book" className="btn-primary">Book a Meeting</Link>
+            <Link href="/products" data-track="cta:footer-platforms" className="btn-secondary">Explore Platforms</Link>
+          </div>
+        </div>
         {/* Brand + enquiry desks */}
-        <div className="grid gap-12 border-b border-line pb-14 lg:grid-cols-[1fr_2.1fr] lg:gap-16">
+        <div className="grid gap-12 border-b border-line py-14 lg:grid-cols-[1fr_2.1fr] lg:gap-16">
           <div>
             <Logo size="lg" />
             <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-muted">{siteConfig.description}</p>
