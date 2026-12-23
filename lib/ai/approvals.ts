@@ -84,6 +84,14 @@ async function settleExecution(executionId: string | null, executed?: Record<str
 }
 
 export async function expireApprovals() {
-  const r = await db.aIApproval.updateMany({ where: { status: "PENDING", expiresAt: { lt: new Date() } }, data: { status: "EXPIRED" } });
-  return r.count;
+  const stale = await db.aIApproval.findMany({ where: { status: "PENDING", expiresAt: { lt: new Date() } }, select: { id: true, taskId: true, agentSlug: true, tool: true, action: true, executionId: true } });
+  let n = 0;
+  for (const a of stale) {
+    const r = await db.aIApproval.updateMany({ where: { id: a.id, status: "PENDING" }, data: { status: "EXPIRED" } });
+    if (!r.count) continue;
+    n++;
+    await onApprovalDecided(a, "EXPIRED", "system").catch(() => null);
+    await settleExecution(a.executionId).catch(() => null);
+  }
+  return n;
 }
