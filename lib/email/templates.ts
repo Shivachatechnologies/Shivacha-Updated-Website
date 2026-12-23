@@ -6,7 +6,7 @@ import type { LeadRecord } from "@/lib/leads/types";
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const dash = (s: string) => s || "—";
-const LOGO = `${siteConfig.url}/brand/shivacha-logo-original.png`;
+const LOGO = `${siteConfig.url}/brand/shivacha-logo-hd.png`;
 const SALES = "sales@shivacha.com";
 
 export function formatDateTime(iso: string) {
