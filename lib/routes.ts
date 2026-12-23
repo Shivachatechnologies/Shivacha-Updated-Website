@@ -33,6 +33,7 @@ export function allRoutes(): RouteEntry[] {
     ...["/start-a-project", "/request-demo", "/book-a-meeting", "/hire-developers"].map((p) => r(p, 0.7, "contact")),
     ...hireRoles.map((h) => r(`/${h.slug}`, 0.8, "hire")),
     r("/white-label-development", 0.8, "services"),
+    r("/trust", 0.7, "company"),
     r("/project-estimator", 0.7, "tools"),
     r("/glossary", 0.6, "resources"),
     ...capabilities.map((c) => r(`/capabilities/${c.division}`, 0.9, "capabilities")),
