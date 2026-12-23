@@ -10,7 +10,7 @@ export function PublicDecision({ accept, decline }: { accept: (s: S, f: FormData
   const [mode, setMode] = useState<"accept" | "decline">("accept");
   const done = a?.ok || d?.ok;
   if (done) return <p role="status" className="rounded-md bg-emerald-50 p-4 text-sm text-emerald-800">{done}</p>;
-  const input = "mt-1 h-10 w-full rounded-md border border-[#cfd6e1] px-3 text-sm focus:border-[#2a5ce8] focus:outline-none";
+  const input = "mt-1 h-10 w-full rounded-md border border-[#cfd6e1] px-3 text-sm focus:border-[#0073cc] focus:outline-none";
   return (
     <div>
       <div className="mb-4 flex gap-2 text-sm">
@@ -23,7 +23,7 @@ export function PublicDecision({ accept, decline }: { accept: (s: S, f: FormData
           <label className="block text-sm font-medium">Title / role (optional)<input name="title" maxLength={120} className={input} /></label>
           <label className="flex items-start gap-2 text-sm"><input type="checkbox" name="confirm" required className="mt-1" /> I confirm I am authorised to accept this proposal on behalf of my organisation.</label>
           {a?.error && <p role="alert" className="text-sm text-red-700">{a.error}</p>}
-          <button type="submit" disabled={pa} className="h-10 rounded-md bg-[#2a5ce8] px-4 text-sm font-semibold text-white disabled:opacity-60">{pa ? "Submitting…" : "Accept proposal"}</button>
+          <button type="submit" disabled={pa} className="h-10 rounded-md bg-[#0073cc] px-4 text-sm font-semibold text-white disabled:opacity-60">{pa ? "Submitting…" : "Accept proposal"}</button>
         </form>
       ) : (
         <form action={runD} className="space-y-3">
