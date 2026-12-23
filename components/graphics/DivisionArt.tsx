@@ -118,7 +118,7 @@ export function LogoBadge({ className }: { className?: string }) {
         className,
       )}
     >
-      <Image src="/brand/shivacha-logo-dark.svg" alt="" width={110} height={18} unoptimized className="h-[15px] w-auto sm:h-[17px]" />
+      <Image src="/brand/shivacha-logo-dark.svg?v=5" alt="" width={110} height={29} unoptimized className="h-[15px] w-auto sm:h-[17px]" />
     </span>
   );
 }
