@@ -72,7 +72,7 @@ export default async function SettingsPage() {
               ["Media storage (BLOB_READ_WRITE_TOKEN)", storageMode() === "blob"],
               ["Spam protection (Turnstile)", !!(env.NEXT_PUBLIC_TURNSTILE_SITE_KEY && env.TURNSTILE_SECRET_KEY)],
               ["Google Analytics", !!env.NEXT_PUBLIC_GA_ID],
-              ["WhatsApp sales number (WHATSAPP_SALES_NUMBER)", !!(env.WHATSAPP_SALES_NUMBER || env.NEXT_PUBLIC_WHATSAPP_SALES_NUMBER)],
+              ["WhatsApp sales number (NEXT_PUBLIC_WHATSAPP_SALES_NUMBER)", !!env.NEXT_PUBLIC_WHATSAPP_SALES_NUMBER],
             ].map(([k, v]) => (
               <li key={String(k)} className="flex items-center justify-between gap-3 py-2">
                 <span className="text-fg">{k}</span>
