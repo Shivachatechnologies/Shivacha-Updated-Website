@@ -71,6 +71,7 @@ const whiteLabelRedirects: [string, string][] = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  compress: true,
   // WHATSAPP_SALES_NUMBER (server env, digits only) is the single source for the primary sales line;
   // it is inlined as a public value because wa.me links are rendered in the browser.
   env: { NEXT_PUBLIC_WHATSAPP_SALES_NUMBER: process.env.WHATSAPP_SALES_NUMBER || process.env.NEXT_PUBLIC_WHATSAPP_SALES_NUMBER || "" },
@@ -83,6 +84,10 @@ const nextConfig: NextConfig = {
       {
         source: "/search-index.json",
         headers: [{ key: "Cache-Control", value: "public, max-age=3600, stale-while-revalidate=86400" }],
+      },
+      {
+        source: "/photos/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
     ];
   },
