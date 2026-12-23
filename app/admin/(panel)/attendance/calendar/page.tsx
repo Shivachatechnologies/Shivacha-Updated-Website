@@ -7,7 +7,7 @@ import { cn } from "@/lib/cn";
 
 export const metadata = { title: "Attendance calendar" };
 
-const LEGEND: [string, string][] = [["present", "bg-emerald-500/70"], ["late", "bg-amber-500/70"], ["half", "bg-amber-300/70"], ["leave", "bg-indigo-500/60"], ["absent", "bg-red-500/70"], ["holiday", "bg-sky-500/50"]];
+const LEGEND: [string, string][] = [["present", "bg-emerald-500/70"], ["late", "bg-amber-500/70"], ["half", "bg-amber-300/70"], ["leave", "bg-blue-500/60"], ["absent", "bg-red-500/70"], ["holiday", "bg-blue-500/50"]];
 
 export default async function AttendanceCalendarPage({ searchParams }: { searchParams: Promise<SP> }) {
   await requireAccess("attendance:view");
@@ -51,15 +51,15 @@ export default async function AttendanceCalendarPage({ searchParams }: { searchP
             const k = d.toISOString().slice(0, 10);
             const c = byDay.get(k);
             return (
-              <div key={k} className={cn("min-h-16 rounded-md border border-line p-1.5 text-left", hol.has(k) && "bg-sky-500/10")}>
+              <div key={k} className={cn("min-h-16 rounded-md border border-line p-1.5 text-left", hol.has(k) && "bg-blue-500/10")}>
                 <p className="text-[11px] font-medium text-fg">{d.getUTCDate()}</p>
-                {hol.has(k) && <p className="truncate text-[10px] text-sky-700">{hol.get(k)}</p>}
+                {hol.has(k) && <p className="truncate text-[10px] text-blue-700">{hol.get(k)}</p>}
                 {c && (
                   <div className="mt-1 flex flex-wrap gap-1 text-[10px] tabular-nums">
                     {c.present > 0 && <span className="rounded bg-emerald-500/15 px-1 text-emerald-700">{employee ? "present" : c.present}</span>}
                     {c.late > 0 && <span className="rounded bg-amber-500/15 px-1 text-amber-700">{employee ? "late" : `${c.late} late`}</span>}
                     {c.half > 0 && <span className="rounded bg-amber-300/20 px-1 text-amber-700">{employee ? "half day" : `${c.half} half`}</span>}
-                    {c.leave > 0 && <span className="rounded bg-indigo-500/15 px-1 text-indigo-700">{employee ? "leave" : `${c.leave} leave`}</span>}
+                    {c.leave > 0 && <span className="rounded bg-blue-500/15 px-1 text-blue-700">{employee ? "leave" : `${c.leave} leave`}</span>}
                     {c.absent > 0 && <span className="rounded bg-red-500/15 px-1 text-red-700">{employee ? "absent" : `${c.absent} absent`}</span>}
                   </div>
                 )}
