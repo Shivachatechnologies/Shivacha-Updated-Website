@@ -53,6 +53,21 @@ export function Footer({ nav = footerNav }: { nav?: NavColumn[] }) {
           <div>
             <Logo size="lg" />
             <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-muted">{siteConfig.description}</p>
+            <ul className="mt-6 space-y-2.5 text-sm">
+              {siteConfig.offices.slice(0, 2).map((o) => (
+                <li key={o.city}>
+                  <a href={o.phoneHref} data-track={`phone:footer-${o.countryCode.toLowerCase()}`} className="inline-flex items-center gap-2.5 text-muted transition-colors hover:text-fg">
+                    <Phone className="size-4 shrink-0 text-brand-blue" aria-hidden />
+                    <span>{o.label.replace(", Texas", "")} <span className="font-semibold text-fg">{o.phone}</span></span>
+                  </a>
+                </li>
+              ))}
+              <li>
+                <a href={`mailto:${siteConfig.contact.email}`} className="inline-flex items-center gap-2.5 text-muted transition-colors hover:text-fg">
+                  <Mail className="size-4 shrink-0 text-brand-blue" aria-hidden /> {siteConfig.contact.email}
+                </a>
+              </li>
+            </ul>
             <div className="mt-7">
               <p className="mb-3 text-sm font-semibold text-fg">Follow us</p>
               <ul className="flex flex-wrap gap-2.5">
