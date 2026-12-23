@@ -10,7 +10,7 @@ export interface LegalPage {
   sections: { heading: string; body: string[] }[];
 }
 
-const updated = "2026-09-25";
+const updated = "2026-12-24";
 
 export const legalPages: LegalPage[] = [
   {
@@ -23,10 +23,12 @@ export const legalPages: LegalPage[] = [
       { heading: "Information we collect", body: ["Information you provide through forms — such as your name, business email, company, country, role and project details — and any documents you choose to upload.", "Technical information such as device, browser and usage data collected through cookies and analytics tools where you have consented to them."] },
       { heading: "How we use information", body: ["To respond to enquiries, provide requested resources, arrange meetings, evaluate job applications, improve our website and — with consent where required — send relevant communications."] },
       { heading: "Legal bases and consent", body: ["We process personal information on the basis of your consent, our legitimate interests in responding to business enquiries, or to take steps before entering a contract. You may withdraw consent at any time."] },
-      { heading: "Sharing", body: ["We use service providers for hosting, analytics, customer relationship management and communications. They process data on our behalf under appropriate agreements. We do not sell personal information."] },
-      { heading: "International transfers", body: ["Our team works remotely across countries. Where personal data is transferred internationally, we apply appropriate safeguards."] },
-      { heading: "Retention", body: ["We keep personal information only as long as necessary for the purposes described or as required by law."] },
-      { heading: "Your rights", body: ["Depending on your location, you may have rights to access, correct, delete, restrict or port your personal information, and to object to processing. Contact us to exercise these rights."] },
+      { heading: "Sharing", body: ["We use service providers for hosting, analytics, customer relationship management and communications. They process data on our behalf under appropriate agreements. We do not sell personal information, and we do not share it for cross-context behavioural advertising."] },
+      { heading: "EU, UK and US privacy", body: ["For visitors and clients in the European Economic Area and the United Kingdom, we handle personal data in line with GDPR and UK GDPR principles: lawful basis, purpose limitation, data minimisation, accuracy, storage limitation, integrity and accountability. For US residents, we respect applicable state privacy rights, including under the California Consumer Privacy Act as amended by the CPRA."] },
+      { heading: "Client data and DPAs", body: ["When we build or operate systems for a client, the client is the controller of its end-user data and Shivacha acts as a processor under the signed agreement. A Data Processing Agreement, including Standard Contractual Clauses where required, is available as part of our contracting process. Sub-processors used on an engagement are disclosed to the client on request."] },
+      { heading: "International transfers", body: ["Our team works across countries. Where personal data is transferred internationally, we apply appropriate safeguards, such as Standard Contractual Clauses, and we support data-residency requirements by deploying client systems in the client's chosen cloud region where agreed."] },
+      { heading: "Retention", body: ["We keep personal information only as long as necessary for the purposes described or as required by law. Client data is returned or deleted at the end of an engagement as agreed in the contract."] },
+      { heading: "Your rights", body: ["Depending on your location, you may have rights to access, correct, delete, restrict or port your personal information, to object to processing, and to not be discriminated against for exercising your rights. Contact info@shivacha.com to exercise these rights; we respond within the timeframe required by applicable law. You may also complain to your local data protection authority."] },
       { heading: "Changes", body: ["We may update this policy. The date above shows when it was last revised."] },
     ],
   },
@@ -75,10 +77,14 @@ export const legalPages: LegalPage[] = [
     description: "How Shivacha approaches security in our operations and in the systems we build.",
     updated,
     sections: [
-      { heading: "Our approach", body: ["Security is built into our engineering practices: threat modelling, least-privilege access, secrets management, dependency scanning, encryption and code review are defaults on client work."] },
-      { heading: "Operational security", body: ["Engineers work on company-managed devices with access granted per project on a least-privilege basis and revoked at project end. Confidentiality agreements apply to all team members."] },
-      { heading: "Certifications", body: ["Shivacha does not currently claim formal security certifications. When certifications are obtained, they will be listed here with verification details."] },
-      { heading: "Responsible disclosure", body: ["If you believe you have found a security vulnerability in our website or services, please email info@shivacha.com with details. Please do not access data that is not yours or disrupt services. We will acknowledge and investigate reports promptly."] },
+      { heading: "Our approach", body: ["Security is built into our engineering practices: threat modelling, least-privilege access, secrets management, dependency scanning, encryption and code review are defaults on client work. See our Trust Center at /trust for the full picture."] },
+      { heading: "Identity and access", body: ["Access is granted per project on a least-privilege basis, protected by multi-factor authentication, and revoked when work ends. Production access is limited to the people who need it."] },
+      { heading: "Data protection", body: ["Client data stays in environments agreed in the contract, including the client's own cloud account and region where required. Encryption in transit (TLS) is standard; encryption at rest is enabled where the platform supports it. Secrets are managed outside source code."] },
+      { heading: "Secure delivery", body: ["Automated builds, tests and security scans run in CI/CD. Dependencies are pinned and scanned, environments are separated, and releases are staged and accepted before production."] },
+      { heading: "Operational security", body: ["Engineers work on company-managed devices. Confidentiality agreements apply to all team members, and an NDA is signed before client discovery begins."] },
+      { heading: "Incident handling", body: ["If an incident affects client data, we notify the client contact named in the agreement without undue delay and cooperate with the client's investigation and regulatory obligations."] },
+      { heading: "Certifications", body: ["Shivacha does not currently claim formal security certifications such as ISO 27001, SOC 2 or PCI DSS. When certifications are obtained, they will be listed here with verification details. For regulated workloads we build to the control requirements of the client's framework and support their auditors with architecture and evidence."] },
+      { heading: "Responsible disclosure", body: ["If you believe you have found a security vulnerability in our website or services, please email info@shivacha.com with details. Please do not access data that is not yours or disrupt services. We will acknowledge and investigate reports promptly and will not pursue good-faith researchers."] },
     ],
   },
   {
