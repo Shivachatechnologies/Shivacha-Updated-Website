@@ -24,6 +24,7 @@ const legalLinks = [
   ["Cookies", "/cookie-policy"],
   ["Cookie choices", "/cookie-policy#cookie-choices"],
   ["Security", "/security"],
+  ["Trust Center", "/trust"],
   ["Disclaimer", "/disclaimer"],
   ["Accessibility", "/accessibility"],
 ] as const;
