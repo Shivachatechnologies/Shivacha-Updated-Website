@@ -82,7 +82,7 @@ export function ContactLayout({ crumbs, title, lede, eyebrow, children, side, in
               <p className="eyebrow mb-3">What happens next</p>
               <ol className="space-y-3 text-sm text-muted">
                 <li>1. A Shivacha lead reviews your message.</li>
-                <li>2. We reply within two business days, usually with questions or a meeting invite.</li>
+                <li>2. We reply within one business day, usually with questions or a meeting invite.</li>
                 <li>3. We propose an approach, team and plan — under NDA if needed.</li>
               </ol>
             </div>
