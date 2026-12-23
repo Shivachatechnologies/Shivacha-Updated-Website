@@ -191,10 +191,10 @@ Reference: ${lead.id}
 export function applicantConfirmation(lead: LeadRecord) {
   const first = lead.name.split(/\s+/)[0] || lead.name;
   const subject = "We Received Your Application — Shivacha Technologies";
-  const text = `Hi ${first},\n\nThank you for applying to Shivacha Technologies. We review every application and will be in touch if there is a fit.\n\nRegards,\nShivacha Technologies\nhr@shivacha.com\n\nReference: ${lead.id}\n`;
+  const text = `Hi ${first},\n\nThank you for applying to Shivacha Technologies. We review every application and will be in touch if there is a fit.\n\nRegards,\nShivacha Technologies\ncareer@shivacha.com\n\nReference: ${lead.id}\n`;
   const html = shell(
     "Thank you for applying to Shivacha Technologies.",
-    `<tr><td style="padding:32px"><h1 style="margin:0 0 16px;font-size:22px;color:#0b1424">Hi ${esc(first)},</h1><p style="margin:0 0 14px;font-size:15px;line-height:1.7;color:#334155">Thank you for applying to Shivacha Technologies. We review every application and will be in touch if there is a fit.</p><p style="margin:0;font-size:15px;line-height:1.7;color:#334155">Regards,<br><strong>Shivacha Technologies</strong><br>hr@shivacha.com</p><p style="margin:18px 0 0;font-size:12px;color:#5b6678">Reference: ${esc(lead.id)}</p></td></tr>`,
+    `<tr><td style="padding:32px"><h1 style="margin:0 0 16px;font-size:22px;color:#0b1424">Hi ${esc(first)},</h1><p style="margin:0 0 14px;font-size:15px;line-height:1.7;color:#334155">Thank you for applying to Shivacha Technologies. We review every application and will be in touch if there is a fit.</p><p style="margin:0;font-size:15px;line-height:1.7;color:#334155">Regards,<br><strong>Shivacha Technologies</strong><br>career@shivacha.com</p><p style="margin:18px 0 0;font-size:12px;color:#5b6678">Reference: ${esc(lead.id)}</p></td></tr>`,
   );
   return { subject, text, html };
 }
