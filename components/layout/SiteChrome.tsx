@@ -3,10 +3,9 @@ import { siteConfig } from "@/data/siteConfig";
 import { mainNav } from "@/data/navigation";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { CommandPalette } from "@/components/layout/CommandPalette";
 import { TalkToShivacha } from "@/components/leads/TalkToShivacha";
 import { CalendlyModalHost } from "@/components/leads/BookCall";
-import { ExitIntent } from "@/components/leads/ExitIntent";
+import { DeferredWidgets } from "@/components/layout/DeferredWidgets";
 import { Analytics } from "@/components/layout/Analytics";
 import { VisitorTracker } from "@/components/layout/VisitorTracker";
 import { JsonLd } from "@/components/ui/primitives";
@@ -27,8 +26,7 @@ export function SiteChrome({ children, footerNav, settings }: { children: ReactN
       <Footer nav={footerNav} />
       <TalkToShivacha />
       <CalendlyModalHost />
-      <ExitIntent />
-      <CommandPalette />
+      <DeferredWidgets />
       <Analytics />
       <VisitorTracker />
     </>
