@@ -313,7 +313,7 @@ function FeatureCard({ eyebrow, title, description, href, cta }: NonNullable<Nav
       <span className="relative text-xs font-semibold text-brand-blue">{eyebrow}</span>
       <span className="relative mt-3 text-xl leading-snug font-semibold">{title}</span>
       <span className="relative mt-2 text-sm leading-relaxed text-muted">{description}</span>
-      <span className="relative mt-auto inline-flex w-fit items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#0b1424] transition-transform group-hover:translate-x-0.5">
+      <span className="relative mt-auto inline-flex w-fit items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#141414] transition-transform group-hover:translate-x-0.5">
         {cta} <ArrowUpRight className="size-4" />
       </span>
     </Link>
