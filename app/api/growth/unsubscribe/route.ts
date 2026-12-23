@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
  */
 const page = (title: string, body: string, status = 200) =>
   new Response(
-    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${title}</title><style>body{font-family:system-ui,sans-serif;max-width:32rem;margin:15vh auto;padding:0 1rem;color:#111;background:#fff}@media(prefers-color-scheme:dark){body{background:#0b0d12;color:#e7e9ee}}button{font:inherit;padding:.6rem 1.1rem;border-radius:.5rem;border:0;background:#2563eb;color:#fff;cursor:pointer}</style></head><body><h1 style="font-size:1.4rem">${title}</h1>${body}</body></html>`,
+    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${title}</title><style>body{font-family:system-ui,sans-serif;max-width:32rem;margin:15vh auto;padding:0 1rem;color:#111;background:#fff}@media(prefers-color-scheme:dark){body{background:#0b0d12;color:#e7e9ee}}button{font:inherit;padding:.6rem 1.1rem;border-radius:.5rem;border:0;background:#0073cc;color:#fff;cursor:pointer}</style></head><body><h1 style="font-size:1.4rem">${title}</h1>${body}</body></html>`,
     { status, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } },
   );
 
