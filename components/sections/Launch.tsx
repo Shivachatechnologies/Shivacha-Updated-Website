@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Check, Clock3, Info, Minus, SlidersHorizontal } from "lucide-react";
 import type { Product } from "@/data/types";
 import { LAUNCH_DISCLAIMER, LAUNCH_TIERS, type LaunchInfo } from "@/data/launch";
-import { DivisionArt } from "@/components/graphics/DivisionArt";
+import { ProductPlatformArt } from "@/components/graphics/ProductPlatformArt";
 import { BookCallButton } from "@/components/leads/BookCall";
 import { LinkButton, Section, SectionHeader } from "@/components/ui/primitives";
 import { cn } from "@/lib/cn";
@@ -71,7 +71,7 @@ export function PlatformCard({ product, launch, feature, className }: { product:
   return (
     <article className={cn("card card-hover flex flex-col overflow-hidden", feature && "md:col-span-2 lg:col-span-3 lg:grid lg:grid-cols-[1.35fr_1fr]", className)}>
       <div className={cn("band-muted border-line p-4 sm:p-5", feature ? "border-b lg:flex lg:items-center lg:border-r lg:border-b-0 lg:p-8" : "border-b")}>
-        <DivisionArt division={product.division} topic={launch.cardName} className="aspect-[16/10] rounded-2xl" />
+        <ProductPlatformArt product={{ slug: product.slug, name: launch.cardName, preview: product.preview, category: product.category, modules: product.modules.map((m) => m.title) }} className="aspect-[16/10] rounded-2xl" compact />
       </div>
       <div className={cn("flex flex-1 flex-col p-5 sm:p-6", feature && "lg:justify-center lg:p-8")}>
         <LaunchBadges launch={launch} compact />
