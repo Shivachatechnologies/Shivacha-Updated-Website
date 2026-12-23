@@ -380,7 +380,7 @@ body {
     display: none;
   }
   .field {
-    @apply w-full rounded-xl border border-line-strong bg-ink-900 px-4 py-3 text-sm text-fg placeholder:text-dim transition-colors focus:border-brand-blue focus:outline-none;
+    @apply w-full rounded-xl border border-line-strong bg-ink-900 px-4 py-3 text-base sm:text-sm text-fg placeholder:text-dim transition-colors focus:border-brand-blue focus:outline-none;
   }
   .label {
     @apply mb-1.5 block text-xs font-medium text-muted;
