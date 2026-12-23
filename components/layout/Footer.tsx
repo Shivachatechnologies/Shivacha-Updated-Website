@@ -214,7 +214,7 @@ export function Footer({ nav = footerNav }: { nav?: NavColumn[] }) {
         <div className="flex flex-col gap-6 border-b border-line py-10 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <p className="font-medium text-fg">Perspectives, once a month</p>
-            <p className="mt-1 text-sm text-muted">Insights on finance, AI, digital assets and cloud. No filler, unsubscribe any time.</p>
+            <p className="mt-1 text-sm text-muted">Insights on enterprise AI, fintech, blockchain and cloud. No filler, unsubscribe any time.</p>
           </div>
           <div className="w-full lg:max-w-md">
             <NewsletterForm />
