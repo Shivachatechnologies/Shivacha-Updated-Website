@@ -24,6 +24,8 @@ export interface NavItem {
   /** Tabbed mega menu (Services). */
   tabs?: NavTab[];
   feature?: { eyebrow: string; title: string; description: string; href: string; cta: string };
+  /** Appinventiv-style intro column in the mega menu. */
+  intro?: { headline: string; description: string };
   /** Small print under the panel, e.g. a link to the full index. */
   footer?: { text: string; label: string; href: string };
 }
@@ -43,6 +45,7 @@ const tech = (slug: string, label: string): NavLink => {
 export const mainNav: NavItem[] = [
   {
     label: "Solutions",
+    intro: { headline: "Engineered around your outcome", description: "Transformation paths by goal, stage and domain — from first MVP to enterprise scale." },
     href: "/solutions",
     columns: [
       {
@@ -192,6 +195,7 @@ export const mainNav: NavItem[] = [
   },
   {
     label: "Products",
+    intro: { headline: "Platforms ready to launch", description: "White-label foundations for banking, cards, exchanges and AI — customised, not rebuilt." },
     href: "/products",
     columns: [
       {
@@ -232,6 +236,7 @@ export const mainNav: NavItem[] = [
   },
   {
     label: "Industries",
+    intro: { headline: "Built for regulated, high-stakes sectors", description: "Domain depth where correctness, security and auditability decide success." },
     href: "/industries",
     columns: [
       {
@@ -258,6 +263,7 @@ export const mainNav: NavItem[] = [
   },
   {
     label: "Technologies",
+    intro: { headline: "The stack behind the platforms", description: "134 technologies across build, data, cloud, AI and Web3 — chosen for scale, not fashion." },
     href: "/technologies",
     columns: [
       { title: "Build", links: [tech("react", "React"), tech("nextjs", "Next.js"), tech("nodejs", "Node.js"), tech("python", "Python"), tech("flutter", "Flutter")] },
@@ -268,6 +274,7 @@ export const mainNav: NavItem[] = [
   },
   {
     label: "Resources",
+    intro: { headline: "Insights, work and company", description: "Engineering notes, reference architectures and the people behind Shivacha." },
     href: "/resources",
     columns: [
       {
