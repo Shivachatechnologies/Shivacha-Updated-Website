@@ -36,7 +36,7 @@ export default async function DuplicatesPage({ searchParams }: { searchParams: P
           ))}
         </div>
       )}
-      <Pagination page={page} pages={Math.max(1, Math.ceil(total / 20))} total={total} makeHref={(p) => `/admin/crm/duplicates?page=${p}`} />
+      <Pagination page={page} pages={Math.max(1, Math.ceil(total / 20))} total={total} pageSize={20} makeHref={(p) => `/admin/crm/duplicates?page=${p}`} />
     </>
   );
 }
