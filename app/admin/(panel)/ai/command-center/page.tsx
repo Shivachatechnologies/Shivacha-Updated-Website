@@ -66,11 +66,11 @@ export default async function CeoCommandCenter() {
         <div className="mb-4"><NotConnected name="AI provider" env={["ANTHROPIC_API_KEY"]}>AI provider not connected. You can assign and track work, and reports are still built from live data, but employees cannot execute tasks until it is configured.</NotConnected></div>
       )}
 
-      <OpsPanel dark eyebrow="AI workforce" title={`${dir.length} employees`} className="border-violet-400/15" actions={<Link href="/admin/ai/employees" className="text-xs font-medium text-violet-200 hover:underline">Directory</Link>}>
+      <OpsPanel dark eyebrow="AI workforce" title={`${dir.length} employees`} className="border-blue-400/15" actions={<Link href="/admin/ai/employees" className="text-xs font-medium text-blue-200 hover:underline">Directory</Link>}>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 xl:grid-cols-8">
           {[
-            ["Working", c("WORKING"), "text-violet-200"],
-            ["Waiting", c("WAITING"), "text-sky-300"],
+            ["Working", c("WORKING"), "text-blue-200"],
+            ["Waiting", c("WAITING"), "text-blue-300"],
             ["Approval required", c("AWAITING_APPROVAL"), "text-amber-300"],
             ["Offline", c("OFFLINE") + c("ERROR"), c("ERROR") ? "text-red-300" : "text-[#8b97ab]"],
             ["Today's tasks", t(["QUEUED", "RUNNING", "PAUSED", "AWAITING_APPROVAL", "DONE", "FAILED", "CANCELLED"]), "text-white"],
