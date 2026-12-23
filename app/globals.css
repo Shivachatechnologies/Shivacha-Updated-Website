@@ -351,13 +351,13 @@ body {
   .band-brand {
     background:
       radial-gradient(60% 80% at 85% 0%, rgb(1 149 255 / 0.28), transparent 60%),
-      radial-gradient(50% 60% at 0% 100%, rgb(34 211 238 / 0.12), transparent 60%),
+      radial-gradient(50% 60% at 0% 100%, rgb(51 170 255 / 0.12), transparent 60%),
       #04101f;
   }
   .scene {
     background:
       radial-gradient(70% 60% at 80% 10%, var(--scene-a, rgb(1 149 255 / 0.45)), transparent 60%),
-      radial-gradient(60% 60% at 10% 90%, var(--scene-b, rgb(34 211 238 / 0.25)), transparent 60%),
+      radial-gradient(60% 60% at 10% 90%, var(--scene-b, rgb(51 170 255 / 0.25)), transparent 60%),
       linear-gradient(160deg, #0a1a33, #050c18);
   }
   .float-card {
