@@ -149,9 +149,12 @@ export function ListView<R extends { id: string }>(p: {
       {p.above}
       {p.filters && <FilterBar filters={p.filters} values={p.values} hidden={p.hidden} />}
       {p.rows.length === 0 ? (
-        <div className="rounded-lg border border-line bg-ink-900">
-          <EmptyState title={filtered ? "Nothing matches these filters" : p.empty.title} description={filtered ? "Try removing a filter." : p.empty.description} action={filtered ? undefined : p.empty.action} />
-        </div>
+        <>
+          <div className="rounded-lg border border-line bg-ink-900">
+            <EmptyState title={p.total > 0 ? "This page is past the end" : filtered ? "Nothing matches these filters" : p.empty.title} description={p.total > 0 ? "There are results, just not on this page. Go to the last page below." : filtered ? "Try removing a filter." : p.empty.description} action={filtered || p.total > 0 ? undefined : p.empty.action} />
+          </div>
+          {p.total > 0 && <Pagination page={p.page} pages={pages} total={p.total} makeHref={(n) => `${p.basePath}${qs(p.values, { page: String(n) })}`} />}
+        </>
       ) : (
         <>
           <DataTable rows={p.rows} columns={p.columns} />
