@@ -97,7 +97,7 @@ export default async function NotificationsPage({ searchParams }: { searchParams
               </li>
             ))}
           </ul>
-          <Pagination page={page} pages={Math.max(1, Math.ceil(total / PAGE))} total={total} makeHref={(p) => `/admin/notifications?${view !== "all" ? `view=${view}&` : ""}page=${p}`} />
+          <Pagination page={page} pages={Math.max(1, Math.ceil(total / PAGE))} total={total} pageSize={PAGE} makeHref={(p) => `/admin/notifications?${view !== "all" ? `view=${view}&` : ""}page=${p}`} />
         </>
       )}
     </>
