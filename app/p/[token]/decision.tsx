@@ -14,8 +14,8 @@ export function PublicDecision({ accept, decline }: { accept: (s: S, f: FormData
   return (
     <div>
       <div className="mb-4 flex gap-2 text-sm">
-        <button type="button" onClick={() => setMode("accept")} className={`rounded-md px-3 py-1.5 ${mode === "accept" ? "bg-[#0b1424] text-white" : "border border-[#cfd6e1]"}`}>Accept</button>
-        <button type="button" onClick={() => setMode("decline")} className={`rounded-md px-3 py-1.5 ${mode === "decline" ? "bg-[#0b1424] text-white" : "border border-[#cfd6e1]"}`}>Decline</button>
+        <button type="button" onClick={() => setMode("accept")} className={`rounded-md px-3 py-1.5 ${mode === "accept" ? "bg-[#141414] text-white" : "border border-[#cfd6e1]"}`}>Accept</button>
+        <button type="button" onClick={() => setMode("decline")} className={`rounded-md px-3 py-1.5 ${mode === "decline" ? "bg-[#141414] text-white" : "border border-[#cfd6e1]"}`}>Decline</button>
       </div>
       {mode === "accept" ? (
         <form action={runA} className="space-y-3">
