@@ -54,7 +54,7 @@ export default async function AgentDetail({ params }: { params: Promise<{ slug: 
                 <label className="mt-4 block"><span className={labelCls}>Additional instructions (appended to the built-in guard-rails, which cannot be removed)</span><textarea name="systemPrompt" defaultValue={cfg.systemPrompt ?? ""} rows={5} maxLength={8000} className={`${inputCls} h-auto py-2`} /></label>
               </Panel>
               <Panel title="Tools">
-                <table className="w-full text-sm">
+                <div className="overflow-x-auto"><table className="w-full min-w-[640px] text-sm">
                   <thead><tr className="text-left text-[11.5px] text-dim uppercase"><th className="py-1">Tool</th><th>Type</th><th>Needs</th><th className="text-center">Enabled</th><th className="text-center">Autonomous</th><th className="text-center">Always approve</th></tr></thead>
                   <tbody>
                     {spec.tools.map((name) => {
@@ -73,7 +73,7 @@ export default async function AgentDetail({ params }: { params: Promise<{ slug: 
                       );
                     })}
                   </tbody>
-                </table>
+                </table></div>
                 <p className="mt-2 text-[11.5px] text-dim">Customer emails always require approval. Autonomous applies only in AUTONOMOUS mode, only to low-risk internal tools, and never to automation-triggered runs.</p>
               </Panel>
               <SubmitButton>Save agent</SubmitButton>
