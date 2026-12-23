@@ -13,16 +13,16 @@ import { fail, reqText, UserError, type ActionState } from "@/lib/os/action";
 export type InviteState = (ActionState & { link?: string }) | undefined;
 const INVITE_MS = 7 * 86400_000;
 
-async function issueInvite(portalUserId: string, email: string, name: string, clientName: string) {
+async function issueInvite(portalUserId: string, email: string, name: string, clientName: string, ttlMs = INVITE_MS) {
   const token = newToken();
   await db.portalToken.updateMany({ where: { portalUserId, usedAt: null }, data: { usedAt: new Date() } });
-  await db.portalToken.create({ data: { id: hashToken(token), portalUserId, purpose: "INVITE", expiresAt: new Date(Date.now() + INVITE_MS) } });
+  await db.portalToken.create({ data: { id: hashToken(token), portalUserId, purpose: "INVITE", expiresAt: new Date(Date.now() + ttlMs) } });
   const link = `${siteConfig.url}/client/set-password?token=${token}`;
   const r = await sendMail({
     to: email,
     subject: `Your ${siteConfig.name} client portal access`,
-    text: `Hello ${name},\n\nYou have been invited to the ${siteConfig.name} client portal for ${clientName}. Set your password here (valid for 7 days):\n${link}\n`,
-    html: `<p>Hello ${name.replace(/[<>&]/g, "")},</p><p>You have been invited to the ${siteConfig.name} client portal for <strong>${clientName.replace(/[<>&]/g, "")}</strong>.</p><p><a href="${link}">Set your password</a> (valid for 7 days).</p>`,
+    text: `Hello ${name},\n\nYou have been invited to the ${siteConfig.name} client portal for ${clientName}. Set your password here (valid for ${ttlMs >= 86400_000 ? "7 days" : "30 minutes"}):\n${link}\n`,
+    html: `<p>Hello ${name.replace(/[<>&]/g, "")},</p><p>You have been invited to the ${siteConfig.name} client portal for <strong>${clientName.replace(/[<>&]/g, "")}</strong>.</p><p><a href="${link}">Set your password</a> (valid for ${ttlMs >= 86400_000 ? "7 days" : "30 minutes"}).</p>`,
   });
   return { link, emailed: r.sent };
 }
@@ -40,7 +40,7 @@ export async function invitePortalUserAction(_: InviteState, form: FormData): Pr
     const { link, emailed } = await issueInvite(pu.id, pu.email, pu.name, client.name);
     await audit({ userId: user.id, action: "portal.user_invited", entity: "PortalUser", entityId: pu.id, metadata: { clientId: client.id, emailed } });
     revalidatePath("/admin/portal-users");
-    return { ok: emailed ? `Invitation emailed to ${pu.email}.` : "Portal user created. Email is not configured — send them the link below.", link };
+    return { ok: emailed ? `Invitation emailed to ${pu.email}.` : "Portal user created. Email is not configured — send them the link below.", link: emailed ? undefined : link };
   } catch (e) {
     return fail(e, "portal");
   }
@@ -51,9 +51,11 @@ export async function resendInviteAction(portalUserId: string): Promise<InviteSt
     const user = await authorizeAccess("portal:manage", "CLIENT_PORTAL");
     const pu = await db.portalUser.findUnique({ where: { id: portalUserId }, include: { client: true } });
     if (!pu || !pu.active) return { error: "Portal user not found or disabled." };
-    const { link, emailed } = await issueInvite(pu.id, pu.email, pu.name, pu.client.name);
+    // Existing account: this is a password-reset link, so 30 minutes, and never shown
+    // to the admin when it was emailed to the client.
+    const { link, emailed } = await issueInvite(pu.id, pu.email, pu.name, pu.client.name, 30 * 60_000);
     await audit({ userId: user.id, action: "portal.invite_resent", entity: "PortalUser", entityId: pu.id, metadata: { emailed } });
-    return { ok: emailed ? "New invitation emailed." : "New link created — copy it below.", link };
+    return { ok: emailed ? "Password link emailed to the client (valid 30 minutes)." : "Email is not configured — copy the link below (valid 30 minutes).", link: emailed ? undefined : link };
   } catch (e) {
     return fail(e, "portal");
   }
