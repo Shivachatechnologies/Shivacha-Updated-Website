@@ -11,7 +11,8 @@ import { FAQ } from "@/components/sections/FAQ";
 import { CTABand } from "@/components/sections/CTABand";
 import { DivisionBadge, JsonLd, LinkButton, Section, SectionHeader } from "@/components/ui/primitives";
 import { cn } from "@/lib/cn";
-import { DivisionArt, LogoBadge } from "@/components/graphics/DivisionArt";
+import { LogoBadge } from "@/components/graphics/DivisionArt";
+import { ProductPlatformArt } from "@/components/graphics/ProductPlatformArt";
 import { divisionTone } from "@/components/ui/division";
 import { ProductViewTracker } from "@/components/forms/ProductViewTracker";
 import { launchFor } from "@/data/launch";
@@ -73,7 +74,7 @@ export function ProductTemplate({ product }: { product: Product }) {
         title={launch ? launch.seoTitle : product.name}
         lede={launch ? `${product.name}: ${product.tagline}` : product.tagline}
         accent={tone.hex}
-        aside={<DivisionArt division={division.id} topic={product.name} priority />}
+        aside={<ProductPlatformArt product={{ slug: product.slug, name: product.name, preview: product.preview, category: product.category, modules: product.modules.map((m) => m.title) }} />}
       >
         <DemoButtons product={product} />
       </PageHero>
@@ -153,7 +154,7 @@ export function ProductTemplate({ product }: { product: Product }) {
               ))}
             </div>
           ) : (
-            <DivisionArt division={division.id} topic={product.name} label={`${product.name} illustration`} variant={2} />
+            <ProductPlatformArt product={{ slug: product.slug, name: product.name, preview: product.preview, category: product.category, modules: product.modules.map((m) => m.title).slice().reverse() }} />
           )}
         </div>
       </Section>
