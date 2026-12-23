@@ -14,7 +14,7 @@ export const STORIES: Record<string, Story> = {
     id: "exchange",
     title: "How a crypto exchange works",
     intro: "Every trade crosses identity, wallets, the matching engine, liquidity, the ledger and custody — each a system that must be correct under load.",
-    color: "#f5a524",
+    color: "#66bfff",
     steps: [
       { name: "User", detail: "Web, mobile or API client places an order." },
       { name: "Authentication", detail: "KYC tier, 2FA and device checks gate the account." },
@@ -29,7 +29,7 @@ export const STORIES: Record<string, Story> = {
     id: "card",
     title: "How a crypto card system works",
     intro: "A card payment funded from digital assets is decided in milliseconds — then converted, settled and reconciled across partners.",
-    color: "#14c8b0",
+    color: "#0195ff",
     steps: [
       { name: "User", detail: "Taps a virtual or physical card at checkout." },
       { name: "Wallet", detail: "Crypto or stablecoin balance checked and reserved." },
@@ -44,7 +44,7 @@ export const STORIES: Record<string, Story> = {
     id: "agents",
     title: "How AI agents work",
     intro: "Production agents are governed systems: they plan, use typed tools and permissioned data, and escalate to people before consequential actions.",
-    color: "#8b93ff",
+    color: "#0073cc",
     steps: [
       { name: "Input", detail: "A request, document or event arrives." },
       { name: "Agent", detail: "Plans the task and retrieves relevant policy." },
