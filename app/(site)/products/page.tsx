@@ -7,7 +7,7 @@ import { PageHero } from "@/components/sections/PageHero";
 import { CTABand } from "@/components/sections/CTABand";
 import { Section, SectionHeader, LinkButton } from "@/components/ui/primitives";
 import { ProductMarketplace } from "@/components/sections/ProductMarketplace";
-import { DashboardPreview } from "@/components/visuals/DashboardPreview";
+import { DivisionArt } from "@/components/graphics/DivisionArt";
 
 export const generateMetadata = () => withSeo(buildMetadata({
   title: "White-Label Products: Crypto Exchange, Wallet, Neobank, Crypto Card & AI Platforms",
@@ -23,7 +23,7 @@ export default function ProductsPage() {
         eyebrow={<span className="eyebrow">White-label · Ready to launch · {products.length} platforms</span>}
         title="White-label platforms. Launch without starting from zero."
         lede="Production-ready foundations for digital assets, FinTech, Web3 and AI — deployed into your environment, customised to your brand and business model, and extended by a dedicated engineering team."
-        aside={<DashboardPreview kind="exchange" name="White-Label Crypto Exchange" />}
+        aside={<DivisionArt division="digital-assets" topic="White-Label Crypto Exchange" priority />}
       >
         <LinkButton href="/request-demo" track="demo:products-index">
           Request Product Demo
