@@ -10,7 +10,7 @@ import { LinkCard, Section, SectionHeader } from "@/components/ui/primitives";
 import { GlobeHero } from "@/components/graphics/DivisionArt";
 
 export const generateMetadata = () => withSeo(buildMetadata({
-  title: "About Shivacha: FinTech, Enterprise AI & Web3 Engineering",
+  title: "About Shivacha: Enterprise AI, FinTech & Blockchain Engineering",
   description: "About Shivacha Technologies — our divisions, vision, mission, leadership, engineering standards, culture, global delivery and partner program.",
   path: "/company",
 }));
