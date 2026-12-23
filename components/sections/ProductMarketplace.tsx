@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, Search } from "lucide-react";
-import type { DivisionId } from "@/data/types";
+import type { DivisionId, PreviewKind } from "@/data/types";
+import { ProductPlatformArt } from "@/components/graphics/ProductPlatformArt";
 import { cn } from "@/lib/cn";
 import { divisionLabel, divisionTone } from "@/components/ui/division";
 
@@ -16,6 +17,8 @@ export interface ProductCard {
   live: boolean;
   /** Typical software implementation, for white-label products. */
   timeline?: string;
+  preview: PreviewKind;
+  modules: string[];
 }
 
 const tabs: { id: DivisionId | "all"; label: string }[] = [
@@ -87,7 +90,8 @@ export function ProductMarketplace({ items }: { items: ProductCard[] }) {
       )}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {list.map((p) => (
-          <Link key={p.slug} href={`/products/${p.slug}`} className="card card-hover group flex flex-col p-6">
+          <Link key={p.slug} href={`/products/${p.slug}`} className="card card-hover group flex flex-col overflow-hidden p-6">
+            <ProductPlatformArt product={{ slug: p.slug, name: p.name, preview: p.preview, category: p.category, modules: p.modules }} className="-mx-6 -mt-6 mb-5 aspect-[16/9] rounded-none border-0 shadow-none" compact />
             <div className="flex items-center justify-between gap-2">
               <span className={cn("inline-flex items-center gap-2 text-[11px]", divisionTone[p.division].text)}>
                 <span className={cn("size-1.5 rounded-full", divisionTone[p.division].dot)} />
