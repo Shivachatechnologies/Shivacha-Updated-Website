@@ -10,7 +10,7 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default function OG() {
-  const colors = ["#6b7cff", "#0195ff", "#14c8b0", "#22d3ee", "#5cc8ff"];
+  const colors = ["#005fa8", "#0195ff", "#0195ff", "#33aaff", "#66bfff"];
   const labels = ["AI", "Digital", "FinTech", "Web3", "Cloud"];
   return new ImageResponse(
     (
