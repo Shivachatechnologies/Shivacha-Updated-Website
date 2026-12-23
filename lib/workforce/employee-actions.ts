@@ -106,7 +106,16 @@ export async function saveEmployeeAction(id: string | null, _: ActionState, form
 export async function archiveEmployeeAction(id: string, archive: boolean, _s?: ActionState, _f?: FormData): Promise<ActionState> {
   try {
     const user = await authorize("employees:archive");
+    const emp = await db.employee.findUnique({ where: { id }, select: { userId: true } });
     await db.employee.update({ where: { id }, data: { archivedAt: archive ? new Date() : null } });
+    // Offboarding: archiving an employee must also switch off their login and end
+    // their sessions, or a person who left keeps full access. Super Admin is exempt.
+    if (archive && emp?.userId) {
+      const linked = await db.user.findUnique({ where: { id: emp.userId }, select: { role: true } });
+      if (linked && linked.role !== "SUPER_ADMIN") {
+        await db.$transaction([db.user.update({ where: { id: emp.userId }, data: { active: false } }), db.session.deleteMany({ where: { userId: emp.userId } })]);
+      }
+    }
     await audit({ userId: user.id, action: archive ? "employee.archived" : "employee.restored", entity: "Employee", entityId: id });
     return okThen(`/admin/employees/${id}`, archive ? "Employee archived." : "Employee restored.");
   } catch (e) {
