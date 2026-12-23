@@ -31,11 +31,11 @@ export function WorkListing({ items, active }: { items: CaseStudy[]; active?: Di
       <div className="grid gap-4 md:grid-cols-2">
         {items.map((c) => (
           <Link key={c.slug} href={`/work/${c.slug}`} className="card card-hover group flex flex-col overflow-hidden p-3">
-            <Cover kind={c.division} label={c.kind === "client" ? "Client case study" : "Reference architecture"} className="aspect-[21/9]" />
+            <Cover kind={c.division} label={c.kind === "client" ? "Client case study" : c.kind === "sample-case-study" ? "Sample case study" : "Reference architecture"} className="aspect-[21/9]" />
             <div className="flex flex-1 flex-col p-4 pt-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <DivisionBadge division={c.division} />
-              <span className="text-xs text-dim font-semibold">{c.kind === "client" ? "Client case study" : "Reference architecture"}</span>
+              <span className="text-xs text-dim font-semibold">{c.kind === "client" ? "Client case study" : c.kind === "sample-case-study" ? "Sample case study — fictional company" : "Reference architecture"}</span>
             </div>
             <h2 className="mt-6 text-xl font-semibold text-fg">{c.title}</h2>
             <p className="mt-3 text-sm leading-relaxed text-muted">{c.summary}</p>
