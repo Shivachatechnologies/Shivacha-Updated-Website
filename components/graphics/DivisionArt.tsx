@@ -1,28 +1,12 @@
-import Image from "next/image";
 import type { DivisionId } from "@/data/types";
 import { cn } from "@/lib/cn";
 import { SystemVisual, pickSystemVisual } from "@/components/visuals/SystemVisuals";
 import { DashboardPreview } from "@/components/visuals/DashboardPreview";
 
 /**
- * Division hero visuals (code-drawn system views, see components/visuals/SystemVisuals) and the office
- * globe (offline 3D render in public/graphics, source in scripts/graphics). No stock imagery.
+ * Division hero visuals (code-drawn system views, see components/visuals/SystemVisuals)
+ * and the office network panel. No raster renders, no stock or AI-generated imagery.
  */
-
-type RenderKey = "blockchain" | "fintech" | "ai" | "cloud" | "digital" | "tokens" | "security" | "exchange" | "api" | "globe";
-
-export const RENDERS: Record<RenderKey, { src: string; w: number; h: number; dark?: boolean }> = {
-  blockchain: { src: "/graphics/3d-blockchain.png", w: 1142, h: 752 },
-  fintech: { src: "/graphics/3d-fintech.png", w: 1192, h: 734 },
-  cloud: { src: "/graphics/3d-cloud.png", w: 959, h: 1087 },
-  digital: { src: "/graphics/3d-digital.png", w: 966, h: 751 },
-  tokens: { src: "/graphics/3d-tokens.png", w: 738, h: 865 },
-  security: { src: "/graphics/3d-security.png", w: 915, h: 563 },
-  exchange: { src: "/graphics/3d-exchange.png", w: 1214, h: 792 },
-  api: { src: "/graphics/3d-api.png", w: 1195, h: 693 },
-  ai: { src: "/graphics/3d-ai.jpg", w: 1600, h: 1200, dark: true },
-  globe: { src: "/graphics/3d-globe.jpg", w: 1600, h: 1200, dark: true },
-};
 
 /**
  * Hero visual for a division / topic: a system view that explains the kind of platform being built
@@ -37,21 +21,56 @@ export function DivisionArt({ division, topic, className }: { division: Division
   return <SystemVisual kind={pickSystemVisual(division, topic)} className={className} />;
 }
 
-/** Home / company hero: the globe with our three offices. Pin positions come from the render script. */
-export function GlobeHero({ className, priority }: { className?: string; priority?: boolean }) {
-  const pins = [
-    { label: "Dallas", sub: "USA", x: 19.2, y: 36.8 },
-    { label: "London", sub: "UK", x: 54.9, y: 47.6 },
-    { label: "Gurgaon", sub: "India · HQ", x: 80.9, y: 35 },
+/** Home / company hero: office network panel drawn in code — three offices, one engineering organisation. */
+export function GlobeHero({ className }: { className?: string; priority?: boolean }) {
+  const offices = [
+    { label: "Dallas", sub: "USA", x: 88, y: 128 },
+    { label: "London", sub: "UK", x: 252, y: 84 },
+    { label: "Gurgaon", sub: "India · HQ", x: 424, y: 140 },
   ];
   return (
-    <figure className={cn("relative isolate aspect-[4/3] w-full overflow-hidden rounded-[28px] border border-white/10 bg-[#050c18] text-white shadow-[0_40px_100px_-40px_rgb(1_40_90/0.6)]", className)}>
-      <Image src={RENDERS.globe.src} alt="Globe showing Shivacha offices in Dallas, London and Gurgaon" fill priority={priority} sizes="(min-width: 1024px) 620px, 92vw" className="object-cover" />
-      {pins.map((p) => (
-        <div key={p.label} aria-hidden className="absolute -translate-x-1/2 -translate-y-[calc(100%+14px)]" style={{ left: `${p.x}%`, top: `${p.y}%` }}>
+    <figure
+      aria-label="Shivacha offices in Dallas, London and Gurgaon"
+      className={cn(
+        "relative isolate aspect-[4/3] w-full overflow-hidden rounded-[28px] border border-white/10 bg-[#050c18] text-white shadow-[0_40px_100px_-40px_rgb(1_40_90/0.6)]",
+        className,
+      )}
+    >
+      {/* fine grid + light */}
+      <div
+        aria-hidden
+        className="absolute inset-0"
+        style={{
+          backgroundImage: "linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px)",
+          backgroundSize: "34px 34px",
+          maskImage: "radial-gradient(90% 90% at 50% 42%, black 30%, transparent 100%)",
+          WebkitMaskImage: "radial-gradient(90% 90% at 50% 42%, black 30%, transparent 100%)",
+        }}
+      />
+      <div aria-hidden className="absolute -top-24 left-1/2 size-72 -translate-x-1/2 rounded-full bg-[#0195ff]/20 blur-3xl" />
+      {/* network arcs */}
+      <svg aria-hidden viewBox="0 0 512 384" className="absolute inset-0 h-full w-full" fill="none" preserveAspectRatio="xMidYMid slice">
+        <path d="M88 128 Q170 40 252 84" stroke="#5cc8ff" strokeOpacity="0.65" strokeWidth="1.4" />
+        <path d="M252 84 Q340 44 424 140" stroke="#5cc8ff" strokeOpacity="0.65" strokeWidth="1.4" />
+        <path d="M88 128 Q256 216 424 140" stroke="#5cc8ff" strokeOpacity="0.3" strokeWidth="1" strokeDasharray="3 6" />
+        {offices.map((o) => (
+          <g key={o.label}>
+            <circle cx={o.x} cy={o.y} r="16" fill="#0195ff" fillOpacity="0.16" />
+            <circle cx={o.x} cy={o.y} r="5" fill="#5cc8ff" />
+            <circle cx={o.x} cy={o.y} r="2" fill="#ffffff" />
+          </g>
+        ))}
+      </svg>
+      {offices.map((o) => (
+        <div
+          key={o.label}
+          aria-hidden
+          className="absolute -translate-x-1/2"
+          style={{ left: `${(o.x / 512) * 100}%`, top: `calc(${(o.y / 384) * 100}% + 18px)` }}
+        >
           <div className="rounded-xl border border-white/15 bg-[#0d1b2e]/85 px-2.5 py-1.5 text-center shadow-xl backdrop-blur">
-            <p className="text-[11px] leading-tight font-semibold">{p.label}</p>
-            <p className="text-[9.5px] leading-tight text-white/60">{p.sub}</p>
+            <p className="text-[11px] leading-tight font-semibold">{o.label}</p>
+            <p className="text-[9.5px] leading-tight text-white/60">{o.sub}</p>
           </div>
         </div>
       ))}
