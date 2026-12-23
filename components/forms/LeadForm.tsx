@@ -72,11 +72,11 @@ const variants: Record<LeadType, { fields: FieldDef[]; cta: string; event: Analy
     fields: [F.name, F.email, F.company, F.country, F.role],
     cta: "Download Resource",
     event: "resource_request",
-    success: "Thank you. We will email the resource to your business address.",
+    success: "Thank you. Our team will email the resource to your business address shortly.",
   },
   newsletter: { fields: [F.email], cta: "Subscribe", event: "newsletter_signup", success: "Subscribed. Thank you." },
   job: {
-    fields: [F.name, F.email, F.phone, F.country, { name: "linkedin", label: "LinkedIn or portfolio URL", type: "url", half: true }, { ...F.message, label: "Why this role?", placeholder: "Relevant experience and what you want to work on.", rows: 5 }],
+    fields: [F.name, F.email, F.phone, F.country, { ...F.documents, label: "Upload CV (optional)" }, { name: "linkedin", label: "LinkedIn or portfolio URL", type: "url", half: true }, { ...F.message, label: "Why this role?", placeholder: "Relevant experience and what you want to work on.", rows: 5 }],
     cta: "Submit Application",
     event: "job_apply",
     success: "Thank you for applying. We review every application and will be in touch if there is a fit.",
