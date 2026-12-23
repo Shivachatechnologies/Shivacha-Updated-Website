@@ -47,7 +47,7 @@ const scoreColor = { Hot: ["#fde8e8", "#b42318"], Warm: ["#fff4e0", "#9a5b00"], 
 
 export function salesNotification(lead: LeadRecord, viewUrl?: string) {
   const service = lead.service || (lead.formType === "project" ? "General Inquiry" : formLabel(lead.formType));
-  const subject = `New Shivacha Lead — ${service} — ${lead.name}`;
+  const subject = `${lead.scoreLabel === "Hot" ? "[HOT] " : ""}New Shivacha Lead — ${service} — ${lead.name}`;
   const submitted = formatDateTime(lead.createdAt);
   const contactHref = `mailto:${lead.email}?subject=${encodeURIComponent(`Your project inquiry — Shivacha Technologies (${lead.id})`)}`;
   const waHref = lead.phone ? `https://wa.me/${waDigits(lead.phone)}` : "";
