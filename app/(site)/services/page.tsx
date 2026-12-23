@@ -17,7 +17,7 @@ export const generateMetadata = () => withSeo(buildMetadata({
   path: "/services",
 }));
 
-const anchor = (id: string) => (id === "cybersecurity" ? "cybersecurity" : id);
+const anchor = (id: string) => `group-${id}`; // prefixed: group ids can equal division ids (duplicate DOM id broke anchors)
 
 export default function ServicesPage() {
   return (
