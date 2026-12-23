@@ -243,7 +243,7 @@ export interface CaseStudy {
   slug: string;
   title: string;
   division: DivisionId;
-  kind: "reference-architecture" | "client";
+  kind: "reference-architecture" | "client" | "sample-case-study";
   /** Only set when the client relationship is verified and publicly approved. */
   client?: string;
   summary: string;
