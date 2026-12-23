@@ -68,7 +68,7 @@ export function Header({ nav, contact }: { nav: NavItem[]; contact: { email: str
         aria-hidden
         className={cn(
           "absolute inset-x-0 top-0 h-[var(--hdr-h)] border-b transition-[height,background-color,border-color] duration-300 ease-out",
-          scrolled || open || mobile ? "border-line bg-ink-950/85 backdrop-blur-xl" : "border-transparent",
+          scrolled || open || mobile ? "border-line bg-white/92 shadow-[0_12px_40px_-24px_rgb(11_20_36/0.35)] backdrop-blur-xl" : "border-line/60 bg-white/85 backdrop-blur-xl",
         )}
       />
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:rounded-md focus:bg-fg focus:px-3 focus:py-2 focus:text-ink-950">
@@ -115,6 +115,10 @@ export function Header({ nav, contact }: { nav: NavItem[]; contact: { email: str
           >
             <Search className="size-4" aria-hidden />
           </button>
+          <span className="hidden items-center gap-4 text-[13px] font-medium text-muted 2xl:flex">
+            <a href="tel:+918171133917" data-track="phone:header-in" className="hover:text-fg">Gurgaon <span className="font-semibold text-fg">+91 81711 33917</span></a>
+            <a href="tel:+13348469075" data-track="phone:header-us" className="hover:text-fg">USA <span className="font-semibold text-fg">+1 (334) 846-9075</span></a>
+          </span>
           <Link href="/contact" className="hidden px-2 text-[14px] font-medium text-muted transition-colors hover:text-fg lg:inline">
             Contact
           </Link>
