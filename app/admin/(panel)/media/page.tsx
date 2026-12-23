@@ -93,7 +93,7 @@ export default async function MediaPage({ searchParams }: { searchParams: Promis
           ))}
         </ul>
       )}
-      <Pagination page={page} pages={Math.max(1, Math.ceil(total / PAGE))} total={total} makeHref={(p) => `/admin/media?${new URLSearchParams({ ...(q && { q }), ...(sp.type && { type: sp.type }), page: String(p) })}`} />
+      <Pagination page={page} pages={Math.max(1, Math.ceil(total / PAGE))} total={total} pageSize={PAGE} makeHref={(p) => `/admin/media?${new URLSearchParams({ ...(q && { q }), ...(sp.type && { type: sp.type }), page: String(p) })}`} />
     </>
   );
 }
