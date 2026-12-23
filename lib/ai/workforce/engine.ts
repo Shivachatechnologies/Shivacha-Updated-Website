@@ -264,8 +264,8 @@ export async function executeTask(id: string, opts: { provider?: AIProvider | nu
 }
 
 /** Called after a person decides an approval: closes the task once nothing is pending and records the decision. */
-export async function onApprovalDecided(a: { id: string; taskId: string | null; agentSlug: string; tool: string; action: string }, outcome: "EXECUTED" | "REJECTED" | "FAILED", actorId: string, records?: string[]) {
-  await logEmployeeActivity({ agentSlug: a.agentSlug, taskId: a.taskId, type: outcome === "EXECUTED" ? "action.executed" : outcome === "REJECTED" ? "approval.rejected" : "action.failed", summary: `${outcome === "EXECUTED" ? "Approved and executed" : outcome === "REJECTED" ? "Rejected" : "Approved but failed"}: ${a.action}`, actorId, data: { tool: a.tool, approvalId: a.id, records } });
+export async function onApprovalDecided(a: { id: string; taskId: string | null; agentSlug: string; tool: string; action: string }, outcome: "EXECUTED" | "REJECTED" | "FAILED" | "EXPIRED", actorId: string, records?: string[]) {
+  await logEmployeeActivity({ agentSlug: a.agentSlug, taskId: a.taskId, type: outcome === "EXECUTED" ? "action.executed" : outcome === "REJECTED" ? "approval.rejected" : "action.failed", summary: `${outcome === "EXECUTED" ? "Approved and executed" : outcome === "REJECTED" ? "Rejected" : outcome === "EXPIRED" ? "Approval expired" : "Approved but failed"}: ${a.action}`, actorId, data: { tool: a.tool, approvalId: a.id, records } });
   if (!a.taskId) return;
   if (records?.length && outcome === "EXECUTED") {
     const t = await db.aITask.findUnique({ where: { id: a.taskId }, select: { recordsAffected: true } });
@@ -277,10 +277,12 @@ export async function onApprovalDecided(a: { id: string; taskId: string | null; 
     await db.aITask.updateMany({ where: { id: a.taskId, status: "AWAITING_APPROVAL" }, data: { currentStep: `Waiting for approval (${pending})` } });
     return;
   }
-  const closed = await db.aITask.updateMany({ where: { id: a.taskId, status: "AWAITING_APPROVAL" }, data: { status: "DONE", progress: 100, currentStep: null, completedAt: new Date() } });
+  const anyExecuted = await db.aIApproval.count({ where: { taskId: a.taskId, status: "EXECUTED" } });
+  const ok = outcome === "EXECUTED" || anyExecuted > 0;
+  const closed = await db.aITask.updateMany({ where: { id: a.taskId, status: "AWAITING_APPROVAL" }, data: ok ? { status: "DONE", progress: 100, currentStep: null, completedAt: new Date() } : { status: "FAILED", currentStep: null, completedAt: new Date(), error: `Approval ${outcome.toLowerCase()} - the proposed action was not carried out.` } });
   if (closed.count) {
     const t = await db.aITask.findUnique({ where: { id: a.taskId }, select: { title: true } });
-    await logEmployeeActivity({ agentSlug: a.agentSlug, taskId: a.taskId, type: "task.completed", summary: `Task completed after approvals: ${t?.title ?? ""}` });
+    await logEmployeeActivity({ agentSlug: a.agentSlug, taskId: a.taskId, type: ok ? "task.completed" : "task.failed", summary: `${ok ? "Task completed after approvals" : "Task closed without executing"}: ${t?.title ?? ""}` });
   }
 }
 
