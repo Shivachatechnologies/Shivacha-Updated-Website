@@ -7,7 +7,7 @@ import { PageHero } from "@/components/sections/PageHero";
 import { CTABand } from "@/components/sections/CTABand";
 import { Section, SectionHeader, LinkButton } from "@/components/ui/primitives";
 import { ProductMarketplace } from "@/components/sections/ProductMarketplace";
-import { DivisionArt } from "@/components/graphics/DivisionArt";
+import { ProductPlatformArt } from "@/components/graphics/ProductPlatformArt";
 
 export const generateMetadata = () => withSeo(buildMetadata({
   title: "White-Label Products: Crypto Exchange, Wallet, Neobank, Crypto Card & AI Platforms",
@@ -23,7 +23,7 @@ export default function ProductsPage() {
         eyebrow={<span className="eyebrow">White-label · Ready to launch · {products.length} platforms</span>}
         title="White-label platforms. Launch without starting from zero."
         lede="Production-ready foundations for digital assets, FinTech, Web3 and AI — deployed into your environment, customised to your brand and business model, and extended by a dedicated engineering team."
-        aside={<DivisionArt division="digital-assets" topic="White-Label Crypto Exchange" priority />}
+        aside={<ProductPlatformArt product={{ slug: "crypto-exchange", name: "White-Label Crypto Exchange", preview: "exchange", category: "Digital Assets", modules: ["Matching engine", "Wallets", "Liquidity", "Admin console"] }} />}
       >
         <LinkButton href="/request-demo" track="demo:products-index">
           Request Product Demo
@@ -42,7 +42,7 @@ export default function ProductsPage() {
       </Section>
       <Section id="marketplace">
         <SectionHeader eyebrow="All platforms" title="Browse every product." />
-        <ProductMarketplace items={products.map((p) => ({ slug: p.slug, name: launchFor(p.slug)?.seoTitle ?? p.name, division: p.division, category: p.category, tagline: p.tagline, live: hasLiveDemo(p), timeline: launchFor(p.slug)?.timeline }))} />
+        <ProductMarketplace items={products.map((p) => ({ slug: p.slug, name: launchFor(p.slug)?.seoTitle ?? p.name, division: p.division, category: p.category, tagline: p.tagline, live: hasLiveDemo(p), timeline: launchFor(p.slug)?.timeline, preview: p.preview, modules: p.modules.map((m) => m.title) }))} />
       </Section>
       <LaunchModel />
       <CTABand title="See a platform in action." lede="Get a tailored demo, an implementation timeline and a technical proposal for your launch." primary={{ label: "Request Product Demo", href: "/request-demo" }} />
