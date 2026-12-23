@@ -42,7 +42,7 @@ export const siteConfig = {
   /** Enquiry desks shown in the footer and on the contact page. */
   enquiries: [
     { id: "sales", label: "Sales enquiry", description: "Projects, products and partnerships", email: "sales@shivacha.com", phone: "+91 81711 33917", phoneHref: "tel:+918171133917" },
-    { id: "hr", label: "HR enquiry", description: "Careers and hiring", email: "hr@shivacha.com", phone: "+91 81711 33917", phoneHref: "tel:+918171133917" },
+    { id: "hr", label: "HR enquiry", description: "Careers and hiring", email: "career@shivacha.com", phone: "+91 81711 33917", phoneHref: "tel:+918171133917" },
     { id: "general", label: "General enquiry", description: "Everything else", email: "info@shivacha.com", phone: "+91 81711 33917", phoneHref: "tel:+918171133917" },
   ],
   /**
