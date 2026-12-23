@@ -48,7 +48,7 @@ export default async function SharedProposal({ params }: { params: Promise<{ tok
       <article className="mx-auto max-w-3xl rounded-xl border border-[#dfe4ec] bg-white p-6 shadow-sm sm:p-10">
         <header className="border-b border-[#e6eaf0] pb-6">
           <p className="text-sm font-semibold">{siteConfig.name}</p>
-          <p className="mt-6 font-mono text-xs tracking-wide text-[#2a5ce8] uppercase">Proposal {p.number} · v{p.version}</p>
+          <p className="mt-6 font-mono text-xs tracking-wide text-[#0073cc] uppercase">Proposal {p.number} · v{p.version}</p>
           <h1 className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">{p.title}</h1>
           <p className="mt-2 text-sm text-[#5b6577]">
             Prepared for {c.clientName || "you"}
