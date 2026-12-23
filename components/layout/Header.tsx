@@ -123,7 +123,7 @@ export function Header({ nav, contact }: { nav: NavItem[]; contact: { email: str
             Contact
           </Link>
           <Link href="/start-a-project" className="btn-primary hidden h-11 px-4 text-[13px] sm:inline-flex" data-track="cta:header-discuss-product">
-            Discuss Your Product
+            Start a Conversation
           </Link>
           <button
             type="button"
@@ -159,7 +159,7 @@ export function Header({ nav, contact }: { nav: NavItem[]; contact: { email: str
                     }}
                     className="inline-flex items-center gap-1.5 font-medium text-fg hover:text-brand-blue"
                   >
-                    Not sure where to start? Talk to a Solution Architect <ArrowRight className="size-3.5" />
+                    Speak to a Solution Architect <ArrowRight className="size-3.5" />
                   </Link>
                 </div>
               )}
@@ -383,7 +383,7 @@ function MobileMenu({ nav, contact }: { nav: NavItem[]; contact: { email: string
         </ul>
         <div className="mt-8 grid gap-3">
           <Link href="/start-a-project" className="btn-primary">
-            Discuss Your Product
+            Start a Conversation
           </Link>
           <BookCallButton label="Book a Call" variant="secondary" source="mobile_menu" />
         </div>
