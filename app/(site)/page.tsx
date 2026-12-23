@@ -18,23 +18,23 @@ import { Cover } from "@/components/graphics/Cover";
 import { BookCallButton } from "@/components/leads/BookCall";
 
 export const generateMetadata = () => withSeo(buildMetadata({
-  title: "Shivacha Technologies — Web3, FinTech, Digital Asset, AI & Cloud Infrastructure",
+  title: "Shivacha Technology practices — Web3, FinTech, Digital Asset, AI & Cloud Infrastructure",
   description:
     "Shivacha engineers the systems behind digital finance, Web3 and intelligent technology: white-label crypto exchanges, wallets, neobanks, crypto card infrastructure, tokenization and AI agent platforms, plus custom engineering and dedicated teams.",
   path: "/",
 }));
 
 const engagement = [
-  { n: "01", title: "White-label platforms", text: "Start from a production-ready foundation and customise it to your brand, workflows and partners.", href: "/products" },
-  { n: "02", title: "Custom engineering", text: "Platforms engineered around your business when no foundation fits. You own the code and infrastructure.", href: "/services" },
-  { n: "03", title: "Dedicated teams", text: "Senior engineers who work inside your roadmap, tools and time zone.", href: "/dedicated-teams" },
-  { n: "04", title: "Enterprise deployment", text: "Multi-region, compliance-aware deployment and operations for systems that cannot go down.", href: "/capabilities/cloud" },
+  { n: "01", title: "White-label platforms", text: "Accelerate with proven platform foundations, tailored to your brand, workflows and partner ecosystem.", href: "/products" },
+  { n: "02", title: "Custom engineering", text: "Bespoke platforms engineered around your strategy, with full ownership of code and infrastructure.", href: "/services" },
+  { n: "03", title: "Dedicated teams", text: "Senior engineering teams embedded in your roadmap, operating in your time zone.", href: "/dedicated-teams" },
+  { n: "04", title: "Enterprise deployment", text: "Multi-region, compliance-aware deployment and operations for mission-critical systems.", href: "/capabilities/cloud" },
 ];
 
 const principles = [
-  { icon: Layers, title: "One engineering organisation", text: "Web3, digital asset, FinTech, AI and cloud engineers on one team — no hand-offs between vendors." },
-  { icon: ShieldCheck, title: "Security from day one", text: "Threat modelling, least-privilege access and audit-ready engineering on every engagement." },
-  { icon: KeyRound, title: "Your IP, your cloud", text: "Code and infrastructure live in your accounts. No lock-in to us." },
+  { icon: Layers, title: "One engineering organisation", text: "FinTech, AI, digital asset and cloud specialists working as one integrated organisation." },
+  { icon: ShieldCheck, title: "Security from day one", text: "Security architecture, least-privilege access and audit readiness built into every programme." },
+  { icon: KeyRound, title: "Your IP, your cloud", text: "Your intellectual property and infrastructure remain in your control. Always." },
 ];
 
 export default function HomePage() {
@@ -49,21 +49,21 @@ export default function HomePage() {
         <div className="container-x relative">
           <div className="grid gap-8 pb-12 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] lg:items-end lg:gap-16 lg:pb-16">
             <div className="min-w-0">
-              <p className="eyebrow mb-6">Global product engineering · FinTech · AI · Web3</p>
+              <p className="eyebrow mb-6">Shivacha Technology practices · Global Engineering</p>
               <h1 className="text-[2.9rem] leading-[0.98] font-semibold tracking-[-0.045em] text-balance text-fg sm:text-[4.2rem] lg:text-[5.2rem] xl:text-[6rem]">
-                We engineer the platforms behind <span className="text-brand-blue">modern finance.</span>
+                Engineering the future of <span className="text-brand-blue">finance and intelligent enterprise.</span>
               </h1>
             </div>
             <div className="min-w-0 lg:pb-2">
               <p className="lede">
-                Launch your own Neobank, Card, Exchange or AI platform — production-ready, customised to your brand, and delivered by one senior engineering organisation.
+                We partner with ambitious organisations to design, build and operate the digital platforms that define their next decade — from neobanks and branded cards to enterprise AI and tokenized assets.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
-                <LinkButton href="/book-a-meeting" track="cta:hero-book-meeting">Book a Meeting</LinkButton>
-                <LinkButton href="/products" variant="secondary" track="cta:hero-platforms">Explore Platforms</LinkButton>
+                <LinkButton href="/book-a-meeting" track="cta:hero-book-meeting">Start a Conversation</LinkButton>
+                <LinkButton href="/products" variant="secondary" track="cta:hero-platforms">Explore Our Platforms</LinkButton>
               </div>
               <p className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">
-                <span className="inline-flex items-center gap-2 font-semibold text-fg"><Phone className="size-4 text-brand-blue" aria-hidden /> Talk to our team</span>
+                <span className="inline-flex items-center gap-2 font-semibold text-fg"><Phone className="size-4 text-brand-blue" aria-hidden /> Speak with our team</span>
                 {siteConfig.offices.slice(0, 2).map((o) => (
                   <a key={o.city} href={o.phoneHref} data-track={`phone:hero-${o.countryCode.toLowerCase()}`} className="hover:text-fg">
                     {o.label.replace(", Texas", "")}: <span className="font-semibold text-fg">{o.phone}</span>
@@ -82,8 +82,8 @@ export default function HomePage() {
           </figure>
           <dl className="grid grid-cols-1 gap-y-4 border-b border-line py-7 sm:grid-cols-3 sm:gap-x-8">
             <div><dt className="label-tech">Divisions</dt><dd className="mt-1.5 text-[15px] font-medium text-fg">Web3 · FinTech · Digital Assets · AI · Cloud</dd></div>
-            <div><dt className="label-tech">Engagement</dt><dd className="mt-1.5 text-[15px] font-medium text-fg">White-label · Custom · Dedicated teams</dd></div>
-            <div><dt className="label-tech">Delivery</dt><dd className="mt-1.5 text-[15px] font-medium text-fg">Your IP, your cloud, your roadmap</dd></div>
+            <div><dt className="label-tech">Engagement</dt><dd className="mt-1.5 text-[15px] font-medium text-fg">Platforms · Engineering · Managed teams</dd></div>
+            <div><dt className="label-tech">Delivery</dt><dd className="mt-1.5 text-[15px] font-medium text-fg">Owned by you. Operated with us.</dd></div>
           </dl>
         </div>
       </section>
@@ -92,10 +92,10 @@ export default function HomePage() {
       <section className="border-y border-line bg-white/[0.015]" data-tone="plain" aria-label="Shivacha at a glance">
         <div className="container-x grid grid-cols-2 lg:grid-cols-4">
           {[
-            [`${products.length}+`, "White-label products", "/products"],
-            [`${services.length}+`, "Engineering services", "/services"],
-            [`${technologies.length}+`, "Technologies", "/technologies"],
-            [`${industries.length}`, "Industries served", "/industries"],
+            [`${products.length}+`, "Platforms", "/products"],
+            [`${services.length}+`, "Services", "/services"],
+            [`${technologies.length}+`, "Technology practices", "/technologies"],
+            [`${industries.length}`, "Industries", "/industries"],
           ].map(([v, l, h], i) => (
             <Link key={String(l)} href={String(h)} className={`group px-2 py-8 text-center sm:py-10 ${i > 0 ? "border-l border-line" : ""} ${i >= 2 ? "border-t border-line lg:border-t-0" : ""}`}>
               <span className="block bg-gradient-to-r from-[#0195ff] to-[#14c8b0] bg-clip-text text-4xl font-bold tracking-tight text-transparent sm:text-5xl">{v}</span>
@@ -110,17 +110,17 @@ export default function HomePage() {
         <div className="container-x">
           <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="eyebrow mb-3">Flagship platforms</p>
-              <h2 className="text-3xl font-semibold tracking-tight text-fg sm:text-4xl">Ready to launch under your brand.</h2>
+              <p className="eyebrow mb-3">Platforms</p>
+              <h2 className="text-3xl font-semibold tracking-tight text-fg sm:text-4xl">Built for scale. Ready for your brand.</h2>
             </div>
             <Link href="/products" className="text-sm font-semibold text-brand-blue hover:text-fg">All {products.length} products →</Link>
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { slug: "neobank", photo: "/photos/card-payment.webp", alt: "Customer paying with a branded bank card",  title: "Neobank + Card", text: "Accounts, branded cards, payments and a full operations console.", color: "#14c8b0", icon: CreditCard, points: ["Branded Visa / Mastercard cards", "Accounts & payments", "Operations console"] },
-              { slug: "ai-agent-platform", photo: "/photos/developers.webp", alt: "Engineers building enterprise AI software",  title: "Enterprise AI Solution", text: "AI employees that do real work, with human approval on every action.", color: "#8b93ff", icon: Bot, points: ["AI employees, named & accountable", "Human approval on actions", "Full audit trail"] },
-              { slug: "stablecoin-payment", photo: "/photos/card-terminal.webp", alt: "Card payment at a retail terminal",  title: "Stablecoin Platform", text: "Stablecoin accounts, payments and settlement for your business.", color: "#22d3ee", icon: Coins, points: ["Stablecoin accounts", "Payments & settlement", "Treasury controls"] },
-              { slug: "rwa-platform", photo: "/photos/trading-desk.webp", alt: "Trader monitoring tokenized asset markets",  title: "RWA Tokenization", text: "Tokenize real-world assets with compliance-aware infrastructure.", color: "#f5a524", icon: Landmark, points: ["Asset issuance", "Compliance-aware flows", "Investor management"] },
+              { slug: "neobank", photo: "/photos/card-payment.webp", alt: "Customer paying with a branded bank card",  title: "Neobank + Card", text: "Digital accounts, branded cards and payments — governed from a single operations console.", color: "#14c8b0", icon: CreditCard, points: ["Branded Visa / Mastercard cards", "Accounts & payments", "Operations console"] },
+              { slug: "ai-agent-platform", photo: "/photos/developers.webp", alt: "Engineers building enterprise AI software",  title: "Enterprise AI Solution", text: "Intelligent agents that execute real work, under human governance at every step.", color: "#8b93ff", icon: Bot, points: ["AI employees, named & accountable", "Human approval on actions", "Full audit trail"] },
+              { slug: "stablecoin-payment", photo: "/photos/card-terminal.webp", alt: "Card payment at a retail terminal",  title: "Stablecoin Platform", text: "Stablecoin accounts, payments and settlement infrastructure for global business.", color: "#22d3ee", icon: Coins, points: ["Stablecoin accounts", "Payments & settlement", "Treasury controls"] },
+              { slug: "rwa-platform", photo: "/photos/trading-desk.webp", alt: "Trader monitoring tokenized asset markets",  title: "RWA Tokenization", text: "Tokenization infrastructure for real-world assets, designed for regulated markets.", color: "#f5a524", icon: Landmark, points: ["Asset issuance", "Compliance-aware flows", "Investor management"] },
             ].map((p) => (
               <Link key={p.slug} href={`/products/${p.slug}`} data-track={`cta:hero-product-${p.slug}`} className="group relative flex flex-col overflow-hidden rounded-3xl border border-line bg-white p-6 shadow-[0_18px_50px_-30px_rgb(11_20_36/0.35)] transition-all duration-300 hover:-translate-y-1 hover:border-line-strong  hover:shadow-[0_24px_60px_-24px_rgb(1_149_255/0.35)]">
                 <span className="relative -mx-6 -mt-6 mb-6 block h-44 overflow-hidden">
@@ -142,7 +142,7 @@ export default function HomePage() {
                     </li>
                   ))}
                 </ul>
-                <span className="mt-6 text-sm font-semibold text-brand-blue">Explore platform →</span>
+                <span className="mt-6 text-sm font-semibold text-brand-blue">Discover the platform →</span>
               </Link>
             ))}
           </div>
@@ -155,17 +155,17 @@ export default function HomePage() {
           <div className="mb-10 grid gap-4 lg:grid-cols-2 lg:items-end">
             <div>
               <p className="eyebrow mb-3">What we do</p>
-              <h2 className="text-3xl font-semibold tracking-tight text-fg sm:text-5xl">Five divisions. One accountable team.</h2>
+              <h2 className="text-3xl font-semibold tracking-tight text-fg sm:text-5xl">Capabilities that move organisations forward.</h2>
             </div>
-            <p className="lede lg:justify-self-end lg:text-right">No hand-offs between vendors. Strategy, engineering, security and operations stay under one roof.</p>
+            <p className="lede lg:justify-self-end lg:text-right">Strategy, engineering, security and operations — integrated under one accountable organisation.</p>
           </div>
           <ol className="border-t border-line">
             {[
-              ["01", "FinTech", "Neobanks, branded cards, payments, ledgers and reconciliation.", "/capabilities/fintech"],
-              ["02", "Enterprise AI", "AI employees that do real work, with human approval and a full audit trail.", "/capabilities/ai"],
-              ["03", "Web3 & Digital Assets", "Exchanges, wallets, stablecoin platforms and RWA tokenization.", "/capabilities/web3"],
-              ["04", "Cloud & Security", "Multi-region deployment, least-privilege access and audit-ready operations.", "/capabilities/cloud"],
-              ["05", "Product Engineering", "Custom platforms and dedicated senior teams inside your roadmap.", "/services"],
+              ["01", "FinTech", "Digital banking, card programmes, payments, ledgers and reconciliation at scale.", "/capabilities/fintech"],
+              ["02", "Enterprise AI", "Enterprise AI systems with human governance, accountability and a complete audit trail.", "/capabilities/ai"],
+              ["03", "Web3 & Digital Assets", "Digital asset exchanges, wallets, stablecoin infrastructure and tokenization.", "/capabilities/web3"],
+              ["04", "Cloud & Security", "Resilient cloud architecture, security engineering and audit-ready operations.", "/capabilities/cloud"],
+              ["05", "Product Engineering", "Bespoke platforms and senior engineering teams embedded in your organisation.", "/services"],
             ].map(([n, t, d, h]) => (
               <li key={n} className="border-b border-line">
                 <Link href={h} className="group grid items-center gap-2 py-6 sm:grid-cols-[64px_1fr_1.2fr_40px] sm:gap-6 sm:py-7">
@@ -186,11 +186,11 @@ export default function HomePage() {
         <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-[#04101f] via-[#04101f]/80 to-transparent" />
         <div className="container-x relative py-16 sm:py-24">
           <p className="eyebrow mb-4">Global delivery</p>
-          <h2 className="max-w-3xl text-3xl font-semibold tracking-tight text-balance sm:text-5xl">Built in Gurgaon. Delivered to the world.</h2>
-          <p className="lede mt-5 max-w-2xl">Offices in {offices}, with delivery across North America, Europe, the Middle East, Africa and Asia-Pacific time zones.</p>
+          <h2 className="max-w-3xl text-3xl font-semibold tracking-tight text-balance sm:text-5xl">Global reach. Local accountability.</h2>
+          <p className="lede mt-5 max-w-2xl">With offices in {offices} and delivery across North America, Europe, the Middle East, Africa and Asia-Pacific, our teams work where our clients operate.</p>
           <div className="mt-10 flex flex-wrap gap-3">
-            <LinkButton href="/book-a-meeting" track="cta:global-book">Book a Meeting</LinkButton>
-            <LinkButton href="/company" variant="secondary" track="cta:global-company">About Shivacha</LinkButton>
+            <LinkButton href="/book-a-meeting" track="cta:global-book">Start a Conversation</LinkButton>
+            <LinkButton href="/company" variant="secondary" track="cta:global-company">Our Company</LinkButton>
           </div>
           <p className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
             {siteConfig.offices.slice(0, 2).map((o) => (
@@ -205,7 +205,7 @@ export default function HomePage() {
         <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-center">
           <div>
             <p className="eyebrow mb-4">Why Shivacha</p>
-            <h2 className="h-section text-fg">Built by engineers who have to run what they ship.</h2>
+            <h2 className="h-section text-fg">Accountable for what we build. Responsible for how it runs.</h2>
             <ul className="mt-8 divide-y divide-line border-y border-line">
               {principles.map((p) => (
                 <li key={p.title} className="flex gap-4 py-5">
@@ -224,7 +224,7 @@ export default function HomePage() {
             <figure className="relative overflow-hidden rounded-[28px] border border-line">
               <Image src="/photos/developers-review.webp" alt="Shivacha engineers reviewing a production system together" width={1200} height={800} sizes="(max-width: 1024px) 100vw, 600px" className="aspect-[3/2] w-full object-cover" loading="lazy" />
               <figcaption className="absolute bottom-4 left-4 rounded-full bg-[#050c18]/55 px-3.5 py-1.5 text-[12.5px] font-semibold text-white backdrop-blur">
-                Senior engineers, one team
+                One organisation, end to end
               </figcaption>
             </figure>
             <ul className="mt-4 grid grid-cols-2 border-t border-line sm:grid-cols-4">
@@ -248,7 +248,7 @@ export default function HomePage() {
 
       {/* ENGAGEMENT */}
       <Section>
-        <SectionHeader eyebrow="Engagement models" title="Four ways to work with Shivacha." />
+        <SectionHeader eyebrow="Engagement models" title="Engagement models for ambitious organisations." />
         <ol className="grid border-t border-line sm:grid-cols-2 lg:grid-cols-4">
           {engagement.map((w) => (
             <li key={w.n} className="border-b border-line lg:border-b-0">
@@ -265,15 +265,15 @@ export default function HomePage() {
         </ol>
         <div className="mt-10 flex flex-wrap gap-3">
           <LinkButton href="/start-a-project" track="cta:engagement-discuss">
-            Discuss Your Product
+            Start a Conversation
           </LinkButton>
-          <BookCallButton label="Talk to a Solution Architect" variant="secondary" source="engagement" />
+          <BookCallButton label="Speak to an Architect" variant="secondary" source="engagement" />
         </div>
       </Section>
 
       {/* INDUSTRIES */}
       <Section>
-        <SectionHeader eyebrow="Industries" title="Built for regulated, high-stakes industries." action={{ label: "All industries", href: "/industries" }} />
+        <SectionHeader eyebrow="Industries" title="Where trust, scale and regulation matter most." action={{ label: "All industries", href: "/industries" }} />
         <ul className="grid grid-cols-2 border-t border-l border-line sm:grid-cols-3 lg:grid-cols-5">
           {industries.slice(0, 10).map((i) => (
             <li key={i.slug} className="border-r border-b border-line">
@@ -288,7 +288,7 @@ export default function HomePage() {
 
       {/* INSIGHTS */}
       <Section>
-        <SectionHeader eyebrow="Insights" title="Notes from our engineers." action={{ label: "All insights", href: "/insights" }} />
+        <SectionHeader eyebrow="Insights" title="Perspectives on what comes next." action={{ label: "All insights", href: "/insights" }} />
         <div className="grid gap-8 md:grid-cols-3 md:gap-6">
           {latest.map((a) => (
             <Link key={a.slug} href={`/insights/${a.slug}`} className="group flex flex-col">
@@ -302,7 +302,7 @@ export default function HomePage() {
         </div>
       </Section>
 
-      <FAQ items={generalFaqs} title="Questions about Shivacha" eyebrow="Company FAQ" />
+      <FAQ items={generalFaqs} title="Frequently asked questions" eyebrow="Company FAQ" />
       <CTABand />
     </>
   );
