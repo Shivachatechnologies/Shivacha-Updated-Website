@@ -11,7 +11,7 @@ export { AgentAvatar, ago };
 const STATUS: Record<EmployeeStatus, { label: string; dot: string; cls: string }> = {
   ONLINE: { label: "Online", dot: "bg-emerald-500", cls: "bg-emerald-500/12 text-emerald-700" },
   WORKING: { label: "Working", dot: "bg-brand-blue os-pulse", cls: "bg-brand-blue/10 text-brand-blue" },
-  WAITING: { label: "Waiting", dot: "bg-sky-500", cls: "bg-sky-500/12 text-sky-700" },
+  WAITING: { label: "Waiting", dot: "bg-blue-500", cls: "bg-blue-500/12 text-blue-700" },
   AWAITING_APPROVAL: { label: "Awaiting approval", dot: "bg-amber-500 os-pulse", cls: "bg-amber-500/15 text-amber-700" },
   OFFLINE: { label: "Offline", dot: "bg-slate-400", cls: "bg-ink-800 text-muted" },
   ERROR: { label: "Error", dot: "bg-red-500", cls: "bg-red-500/12 text-red-700" },
