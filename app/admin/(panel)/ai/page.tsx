@@ -57,12 +57,12 @@ export default async function AICommandCenter({ searchParams }: { searchParams: 
         <Kpi label="Open insights" value={visible.length} href="/admin/ai/insights" />
       </KpiGrid>
 
-      <OpsPanel dark eyebrow="AI workforce" title={`${workforce.length} agents · ${online} online now`} className="mt-5 border-violet-400/15" actions={<Link href="/admin/ai/agents" className="text-xs font-medium text-violet-200 hover:underline">Configure agents</Link>}>
+      <OpsPanel dark eyebrow="AI workforce" title={`${workforce.length} agents · ${online} online now`} className="mt-5 border-blue-400/15" actions={<Link href="/admin/ai/agents" className="text-xs font-medium text-blue-200 hover:underline">Configure agents</Link>}>
         <AgentGrid agents={workforce} now={now} />
         <div className="mt-5 border-t border-white/[0.06] pt-4">
           <div className="mb-3 flex items-center justify-between">
             <p className="font-mono text-[10px] tracking-[0.16em] text-[#6f86a6] uppercase">AI operations · Agent → Task → Tool → Result</p>
-            <Link href="/admin/ai/logs" className="text-xs text-violet-200 hover:underline">All logs</Link>
+            <Link href="/admin/ai/logs" className="text-xs text-blue-200 hover:underline">All logs</Link>
           </div>
           <AIOperationsFlow ops={ops} names={Object.fromEntries(workforce.map((a) => [a.slug, a.name]))} now={now} />
         </div>
