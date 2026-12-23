@@ -92,7 +92,7 @@ export default async function RedirectsPage({ searchParams }: { searchParams: Pr
           </tbody>
         </TableWrap>
       )}
-      <Pagination page={page} pages={Math.max(1, Math.ceil(total / PAGE))} total={total} makeHref={(p) => `/admin/redirects?${new URLSearchParams({ ...(q && { q }), page: String(p) })}`} />
+      <Pagination page={page} pages={Math.max(1, Math.ceil(total / PAGE))} total={total} pageSize={PAGE} makeHref={(p) => `/admin/redirects?${new URLSearchParams({ ...(q && { q }), page: String(p) })}`} />
     </>
   );
 }
