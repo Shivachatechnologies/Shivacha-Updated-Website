@@ -47,7 +47,7 @@ export function Footer({ nav = footerNav }: { nav?: NavColumn[] }) {
   return (
     <footer data-theme="dark" className="band-brand relative overflow-hidden pt-16 pb-28 text-fg sm:pb-10 lg:pt-20">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/brand/shivacha-mark.svg" alt="" aria-hidden className="pointer-events-none absolute -top-40 -right-40 size-[560px] opacity-[0.04]" />
+      <img src="/brand/shivacha-mark.svg?v=5" alt="" aria-hidden className="pointer-events-none absolute -top-40 -right-40 size-[560px] opacity-[0.04]" />
       <div className="container-x relative">
         <div className="flex flex-col gap-6 border-b border-line pb-14 lg:flex-row lg:items-end lg:justify-between">
           <div>
