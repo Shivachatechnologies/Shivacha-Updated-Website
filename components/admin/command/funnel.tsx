@@ -9,7 +9,7 @@ export interface FunnelStage {
   value: number;
 }
 
-const SHADES = ["#0b73d9", "#1f68d1", "#3a5cc9", "#5451c0", "#1b8f63"];
+const SHADES = ["#0073cc", "#0073cc", "#0073cc", "#005fa8", "#1b8f63"];
 const compact = (n: number) => new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 }).format(n);
 
 /**
@@ -80,7 +80,7 @@ const money = (v: number, cur: string) => {
 /** Open deals per stage as a segmented bar plus a compact legend table. */
 export function DealStageBar({ rows }: { rows: DealStageRow[] }) {
   const total = rows.reduce((n, r) => n + r.count, 0);
-  const shades = ["#9cc8f2", "#6aaeee", "#3d93e3", "#1a78d3", "#5451c0", "#3b3aa6"];
+  const shades = ["#99d4ff", "#66bfff", "#33aaff", "#0195ff", "#005fa8", "#004a85"];
   if (!total) return <p className="text-sm text-dim">No open deals.</p>;
   return (
     <div>
