@@ -11,9 +11,8 @@ import { FAQ } from "@/components/sections/FAQ";
 import { CTABand } from "@/components/sections/CTABand";
 import { DivisionBadge, JsonLd, LinkButton, Section, SectionHeader } from "@/components/ui/primitives";
 import { cn } from "@/lib/cn";
-import { DivisionArt } from "@/components/graphics/DivisionArt";
+import { DivisionArt, LogoBadge } from "@/components/graphics/DivisionArt";
 import { divisionTone } from "@/components/ui/division";
-import { DashboardPreview } from "@/components/visuals/DashboardPreview";
 import { ProductViewTracker } from "@/components/forms/ProductViewTracker";
 import { launchFor } from "@/data/launch";
 import { LaunchPanel } from "@/components/sections/Launch";
@@ -74,7 +73,7 @@ export function ProductTemplate({ product }: { product: Product }) {
         title={launch ? launch.seoTitle : product.name}
         lede={launch ? `${product.name}: ${product.tagline}` : product.tagline}
         accent={tone.hex}
-        aside={product.heroImage ? <Image src={product.heroImage} alt={`${product.name} interface`} width={1200} height={800} className="rounded-2xl border border-line" priority /> : <Stage><DashboardPreview kind={product.preview} name={product.name} /></Stage>}
+        aside={<DivisionArt division={division.id} topic={product.name} priority />}
       >
         <DemoButtons product={product} />
       </PageHero>
@@ -147,11 +146,14 @@ export function ProductTemplate({ product }: { product: Product }) {
           {product.screenshots.length ? (
             <div className="grid gap-4">
               {product.screenshots.map((src, i) => (
-                <Image key={src} src={src} alt={`${product.name} screenshot ${i + 1}`} width={1200} height={800} className="rounded-2xl border border-line" loading="lazy" />
+                <figure key={src} className="relative overflow-hidden rounded-2xl border border-line">
+                  <Image src={src} alt={`${product.name} screenshot ${i + 1}`} width={1200} height={800} className="w-full" loading="lazy" />
+                  <LogoBadge />
+                </figure>
               ))}
             </div>
           ) : (
-            <DivisionArt division={division.id} topic={product.name} label={`${product.name} illustration`} />
+            <DivisionArt division={division.id} topic={product.name} label={`${product.name} illustration`} variant={2} />
           )}
         </div>
       </Section>
@@ -224,10 +226,3 @@ function SpecCard({ icon, title, items }: { icon: React.ReactNode; title: string
   );
 }
 
-function Stage({ children }: { children: React.ReactNode }) {
-  return (
-    <div data-theme="dark" className="scene rounded-3xl border border-white/10 p-5 sm:p-8">
-      {children}
-    </div>
-  );
-}
