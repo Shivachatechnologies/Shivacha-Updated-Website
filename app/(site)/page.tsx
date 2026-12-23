@@ -57,19 +57,19 @@ export default function HomePage() {
         <div aria-hidden className="grid-bg grid-fade pointer-events-none absolute inset-0 opacity-70" />
         <div className="container-x relative grid items-center gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-[clamp(2.5rem,4vw,5rem)]">
           <div className="min-w-0">
-            <p className="eyebrow mb-7">Global technology infrastructure</p>
-            <h1 className="text-[2.2rem] leading-[1.05] font-medium tracking-[-0.04em] text-balance text-fg sm:text-[3rem] lg:text-[3.35rem] xl:text-[3.75rem] 2xl:text-[4.15rem]">
-              Engineering the systems behind the next generation of <span className="text-brand-blue">digital finance, Web3 and intelligent technology.</span>
+            <p className="eyebrow mb-7">White-label FinTech · Web3 · Enterprise AI</p>
+            <h1 className="text-[2.6rem] leading-[1.02] font-semibold tracking-[-0.04em] text-balance text-fg sm:text-[3.6rem] lg:text-[4rem] xl:text-[4.5rem] 2xl:text-[5rem]">
+              Launch your own <span className="text-brand-blue">Neobank, Card, Exchange or AI platform.</span>
             </h1>
             <p className="lede mt-6 max-w-xl 2xl:max-w-2xl">
-              Shivacha designs, builds and operates Web3, FinTech, digital asset, AI and cloud platforms — from white-label foundations to fully custom infrastructure — for companies across the USA, UK, Europe, the Middle East and Asia-Pacific.
+              Production-ready platforms, customised to your brand and launched with a dedicated engineering team — Neobank + Branded Card, Enterprise AI, Stablecoin and RWA Tokenization, without building from zero.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <LinkButton href="/start-a-project" track="cta:hero-discuss-product">
-                Discuss Your Product
+              <LinkButton href="/book-a-meeting" track="cta:hero-book-meeting">
+                Book a Meeting
               </LinkButton>
-              <LinkButton href="/capabilities" variant="secondary" track="cta:hero-capabilities">
-                Explore Capabilities
+              <LinkButton href="/products" variant="secondary" track="cta:hero-platforms">
+                Explore Platforms
               </LinkButton>
             </div>
             <dl className="mt-12 grid max-w-xl grid-cols-1 2xl:max-w-2xl gap-y-4 border-t border-line pt-6 sm:grid-cols-3 sm:gap-x-6">
@@ -88,6 +88,30 @@ export default function HomePage() {
             </dl>
           </div>
           <InfrastructureVisual className="min-w-0" />
+        </div>
+      </section>
+
+      {/* FLAGSHIP PRODUCTS */}
+      <section className="border-y border-line py-10" data-tone="plain">
+        <div className="container-x">
+          <p className="label-tech mb-5">Flagship platforms — ready to launch under your brand</p>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { slug: "neobank", title: "Neobank + Card", text: "Accounts, branded cards, payments and a full operations console.", color: "#14c8b0" },
+              { slug: "ai-agent-platform", title: "Enterprise AI Solution", text: "AI employees that do real work, with human approval on every action.", color: "#8b93ff" },
+              { slug: "stablecoin-payment", title: "Stablecoin Platform", text: "Stablecoin accounts, payments and settlement for your business.", color: "#22d3ee" },
+              { slug: "rwa-platform", title: "RWA Tokenization", text: "Tokenize real-world assets with compliance-aware infrastructure.", color: "#f5a524" },
+            ].map((p) => (
+              <Link key={p.slug} href={`/products/${p.slug}`} data-track={`cta:hero-product-${p.slug}`} className="group rounded-2xl border border-line bg-white/[0.02] p-5 transition hover:border-line-strong hover:bg-white/[0.04]">
+                <span aria-hidden className="mb-4 block h-1 w-10 rounded-full" style={{ background: p.color }} />
+                <span className="flex items-center justify-between gap-2 text-[17px] font-semibold text-fg">
+                  {p.title}
+                  <ArrowUpRight className="size-4 shrink-0 text-muted transition group-hover:text-brand-blue" aria-hidden />
+                </span>
+                <span className="mt-2 block text-sm leading-relaxed text-muted">{p.text}</span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
