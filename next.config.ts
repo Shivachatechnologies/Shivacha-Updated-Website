@@ -76,8 +76,21 @@ const nextConfig: NextConfig = {
   // it is inlined as a public value because wa.me links are rendered in the browser.
   env: { NEXT_PUBLIC_WHATSAPP_SALES_NUMBER: process.env.WHATSAPP_SALES_NUMBER || process.env.NEXT_PUBLIC_WHATSAPP_SALES_NUMBER || "" },
   // Media uploads go through a Server Action; stay under Vercel's 4.5 MB function request limit.
-  experimental: { serverActions: { bodySizeLimit: "4.5mb" } },
-  images: { formats: ["image/avif", "image/webp"] },
+  experimental: {
+    serverActions: { bodySizeLimit: "4.5mb" },
+    // Tree-shake the big icon packs so only the icons actually used ship.
+    optimizePackageImports: ["lucide-react", "simple-icons"],
+  },
+  images: {
+    formats: ["image/avif", "image/webp"],
+    // Content column caps at 1600px; 2048/3840 variants only made the
+    // optimizer (and every first visit) slower for no visible gain.
+    deviceSizes: [640, 750, 828, 1080, 1200, 1600, 1920],
+    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
+    // Optimised variants are immutable per source+width: cache them for 30 days
+    // instead of re-optimising on the VPS after the short default TTL.
+    minimumCacheTTL: 2592000,
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
