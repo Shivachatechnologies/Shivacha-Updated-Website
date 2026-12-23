@@ -21,6 +21,13 @@ export function WorkListing({ items, active }: { items: CaseStudy[]; active?: Di
           </Link>
         ))}
       </nav>
+      {items.length === 0 ? (
+        <div className="card p-8 text-center">
+          <p className="text-base font-semibold text-fg">Nothing published here yet.</p>
+          <p className="mx-auto mt-2 max-w-md text-sm text-muted">Verified client case studies are published with client approval. Browse all work and reference architectures instead.</p>
+          <Link href="/work" className="btn btn-primary mt-5 inline-flex">View all work</Link>
+        </div>
+      ) : (
       <div className="grid gap-4 md:grid-cols-2">
         {items.map((c) => (
           <Link key={c.slug} href={`/work/${c.slug}`} className="card card-hover group flex flex-col overflow-hidden p-3">
@@ -37,6 +44,7 @@ export function WorkListing({ items, active }: { items: CaseStudy[]; active?: Di
           </Link>
         ))}
       </div>
+      )}
     </>
   );
 }
