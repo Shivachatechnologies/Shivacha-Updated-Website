@@ -135,7 +135,7 @@ function RailBrand({ collapsed, onToggle }: { collapsed: boolean; onToggle?: () 
     <div className={cn("flex h-14 shrink-0 items-center border-b border-white/[0.06]", collapsed ? "justify-center px-2" : "justify-between gap-2 pr-2.5 pl-4")}>
       <Link href="/admin/dashboard" className="flex min-w-0 items-center gap-2.5" aria-label="Shivacha OS home">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/brand/shivacha-mark.svg" alt="" className="size-7 shrink-0" />
+        <img src="/brand/shivacha-mark.svg?v=5" alt="" className="size-7 shrink-0" />
         {!collapsed && (
           <span className="min-w-0 leading-tight">
             <span className="block truncate text-[14px] font-semibold tracking-[-0.01em] text-fg">Shivacha</span>
