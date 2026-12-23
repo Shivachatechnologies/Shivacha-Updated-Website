@@ -22,7 +22,7 @@ export const siteConfig = {
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://shivacha.com").replace(/\/$/, ""),
   tagline: "Build. Customize. Launch. Scale.",
   description:
-    "Shivacha is a global enterprise technology company across three divisions — Enterprise AI, FinTech and Blockchain — building and operating AI systems, digital banking and card platforms, and tokenization infrastructure for enterprises and institutions.",
+    "Shivacha engineers enterprise AI systems, digital banking and card platforms, and blockchain infrastructure for banks, fintechs and global enterprises.",
   shortDescription: "Enterprise AI. FinTech. Blockchain.",
   founded: "2024",
   contact: {
