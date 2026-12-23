@@ -8,14 +8,16 @@ export type LeadStatusName = (typeof LEAD_STATUSES)[number];
 export type LeadPriorityName = (typeof LEAD_PRIORITIES)[number];
 export const PAGE_SIZE = 25;
 
-export type LeadFilters = Partial<Record<"q" | "status" | "priority" | "country" | "service" | "product" | "source" | "assigned" | "from" | "to" | "archived" | "sort" | "page" | "lifecycle" | "tag", string>>;
+export type LeadFilters = Partial<Record<"q" | "status" | "priority" | "country" | "service" | "product" | "source" | "assigned" | "from" | "to" | "archived" | "sort" | "page" | "lifecycle" | "tag" | "kind", string>>;
+/** Job applications are candidates, not sales leads. They share the table but never the list. */
+export const isCandidate = (f: LeadFilters) => f.kind === "candidate";
 const LIFECYCLE = ["LEAD", "MQL", "SQL", "OPPORTUNITY", "CUSTOMER", "EVANGELIST", "DISQUALIFIED"];
 
 const clip = (v?: string, n = 120) => (v ? v.slice(0, n) : undefined);
 
 /** Builds a Prisma filter from URL search params (all values validated/whitelisted). */
 export function leadWhere(f: LeadFilters): Prisma.LeadWhereInput {
-  const where: Prisma.LeadWhereInput = { archivedAt: f.archived === "1" ? { not: null } : null };
+  const where: Prisma.LeadWhereInput = { archivedAt: f.archived === "1" ? { not: null } : null, formType: isCandidate(f) ? "job" : { not: "job" } };
   const q = clip(f.q?.trim(), 80);
   if (q) where.OR = [{ name: { contains: q, mode: "insensitive" } }, { email: { contains: q, mode: "insensitive" } }, { company: { contains: q, mode: "insensitive" } }, { ref: { contains: q, mode: "insensitive" } }, { phone: { contains: q } }];
   if (f.status && (LEAD_STATUSES as readonly string[]).includes(f.status)) where.status = f.status as LeadStatusName;
@@ -45,24 +47,33 @@ export const SORTS: Record<string, Prisma.LeadOrderByWithRelationInput[]> = {
 
 export async function listLeads(f: LeadFilters) {
   const where = leadWhere(f);
-  const page = Math.max(1, Math.min(10_000, Number(f.page) || 1));
-  const [total, rows] = await Promise.all([
-    db.lead.count({ where }),
-    db.lead.findMany({
-      where,
-      orderBy: SORTS[f.sort ?? ""] ?? SORTS.newest,
-      skip: (page - 1) * PAGE_SIZE,
-      take: PAGE_SIZE,
-      select: { id: true, ref: true, name: true, company: true, email: true, country: true, service: true, product: true, budget: true, source: true, status: true, priority: true, score: true, createdAt: true, nextFollowUpAt: true, assignedTo: { select: { id: true, name: true } } },
-    }),
+  const total = await db.lead.count({ where });
+  const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  // Clamp to the last real page: a stale ?page=999 must show the last page, not an empty list.
+  const page = Math.min(Math.max(1, Math.min(10_000, Number(f.page) || 1)), pages);
+  const rows = await db.lead.findMany({
+    where,
+    orderBy: SORTS[f.sort ?? ""] ?? SORTS.newest,
+    skip: (page - 1) * PAGE_SIZE,
+    take: PAGE_SIZE,
+    select: { id: true, ref: true, name: true, company: true, email: true, country: true, service: true, product: true, budget: true, source: true, status: true, priority: true, score: true, createdAt: true, nextFollowUpAt: true, formType: true, extra: true, assignedTo: { select: { id: true, name: true } } },
+  });
+  return { total, rows, page, pages };
+}
+
+/** Tab counts: sales leads vs job candidates (active, not archived). */
+export async function leadKindCounts() {
+  const [leads, candidates] = await Promise.all([
+    db.lead.count({ where: { archivedAt: null, formType: { not: "job" } } }),
+    db.lead.count({ where: { archivedAt: null, formType: "job" } }),
   ]);
-  return { total, rows, page, pages: Math.max(1, Math.ceil(total / PAGE_SIZE)) };
+  return { leads, candidates };
 }
 
 /** Distinct values for filter dropdowns (top 100 each, index-backed). */
-export async function leadFilterOptions() {
+export async function leadFilterOptions(kind?: string) {
   const pick = (field: "country" | "service" | "product" | "source") =>
-    db.lead.groupBy({ by: [field], where: { [field]: { not: null } }, _count: { _all: true }, orderBy: { _count: { [field]: "desc" } }, take: 100 }).then((r) => r.map((x) => String(x[field])));
+    db.lead.groupBy({ by: [field], where: { [field]: { not: null }, formType: kind === "candidate" ? "job" : { not: "job" } }, _count: { _all: true }, orderBy: { _count: { [field]: "desc" } }, take: 100 }).then((r) => r.map((x) => String(x[field])));
   const [countries, services, products, sources, users] = await Promise.all([pick("country"), pick("service"), pick("product"), pick("source"), db.user.findMany({ where: { active: true }, select: { id: true, name: true, role: true }, orderBy: { name: "asc" } })]);
   return { countries, services, products, sources, users };
 }
