@@ -31,7 +31,7 @@ const money = (v: number, cur: string, compact = true) => {
 };
 const lastDay = (k: string) => new Date(Date.UTC(Number(k.slice(0, 4)), Number(k.slice(5, 7)), 0)).toISOString().slice(0, 10);
 
-const C = { actual: "#0b73d9", previous: "#94a3b8", forecast: "#6d4fe0", target: "#c27a07" };
+const C = { actual: "#0073cc", previous: "#94a3b8", forecast: "#005fa8", target: "#c27a07" };
 
 /**
  * Monthly collected revenue vs the same month a year earlier, the configured target and the weighted pipeline
