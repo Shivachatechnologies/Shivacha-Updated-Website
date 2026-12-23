@@ -41,7 +41,7 @@ export default async function Page({ params }: P) {
   if (isCategory(slug)) {
     const division = slug === "case-studies" ? undefined : getDivision(slug as DivisionId);
     const all = await allCaseStudies();
-    const items = division ? all.filter((c) => c.division === division.id) : all;
+    const items = division ? all.filter((c) => c.division === division.id) : all.filter((c) => c.kind === "client");
     return (
       <>
         <PageHero
