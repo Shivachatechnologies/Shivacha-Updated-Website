@@ -45,19 +45,19 @@ export default function HomePage() {
   return (
     <>
       {/* HERO — global enterprise editorial */}
-      <section className="relative overflow-hidden bg-white pt-28 sm:pt-36 lg:pt-40">
+      <section className="relative overflow-hidden bg-white pt-20 sm:pt-24">
         <div aria-hidden className="pointer-events-none absolute top-0 right-0 h-[420px] w-[720px] rounded-full bg-[#0195ff]/10 blur-[130px]" />
         <div className="container-x relative">
-          <div className="grid gap-8 pb-12 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] lg:items-end lg:gap-16 lg:pb-16">
+          <div className="grid gap-6 pb-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] lg:items-end lg:gap-12 lg:pb-10">
             <div className="min-w-0">
               <p className="eyebrow mb-6">AI · FinTech · Blockchain — Enterprise Technology Company</p>
               <h1 className="text-[2.9rem] leading-[0.98] font-semibold tracking-[-0.045em] text-balance text-fg sm:text-[4.2rem] lg:text-[5.2rem] xl:text-[6rem]">
-                We build <span className="text-brand-blue">AI, FinTech and blockchain platforms</span> for enterprises.
+                Enterprise AI. Fintech. <span className="text-brand-blue">Blockchain.</span>
               </h1>
             </div>
             <div className="min-w-0 lg:pb-2">
               <p className="lede">
-                Shivacha is an enterprise technology company. We design, build and operate neobanks and branded cards, enterprise AI systems, stablecoin payments and RWA tokenization — for banks, fintechs and large organisations launching regulated digital platforms.
+                Shivacha is an enterprise technology company — not a general agency. We build and operate neobanks and branded cards, enterprise AI systems, stablecoin payments and RWA tokenization for banks, fintechs and large organisations.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <LinkButton href="/book-a-meeting" track="cta:hero-book-meeting">Book a Meeting</LinkButton>
@@ -73,6 +73,19 @@ export default function HomePage() {
               </p>
             </div>
           </div>
+          <div className="grid gap-px overflow-hidden rounded-3xl border border-line bg-line pb-0 sm:grid-cols-3" aria-label="What Shivacha does">
+            {[
+              ["Enterprise AI", "AI employees that do real work — sales, support, operations — with human approval and a full audit trail.", "/capabilities/ai"],
+              ["Fintech", "Neobanks, branded Visa/Mastercard cards, payments and ledgers — built for regulated markets.", "/capabilities/fintech"],
+              ["Blockchain", "Stablecoin payments, RWA tokenization, wallets and digital-asset infrastructure.", "/capabilities/web3"],
+            ].map(([t, d, h]) => (
+              <Link key={t} href={h} className="group bg-white p-5 sm:p-6">
+                <span className="flex items-center justify-between text-xl font-semibold tracking-tight text-fg group-hover:text-brand-blue">{t}<ArrowUpRight className="size-5 text-muted group-hover:text-brand-blue" aria-hidden /></span>
+                <span className="mt-2 block text-sm leading-relaxed text-muted">{d}</span>
+              </Link>
+            ))}
+          </div>
+          <div className="h-6" />
           <figure className="relative overflow-hidden rounded-t-[28px] sm:rounded-[28px]">
             <Image src="/photos/team-meeting.webp" alt="Engineering team planning a platform launch" width={1600} height={900} priority sizes="100vw" className="aspect-[16/10] w-full object-cover sm:aspect-[21/9]" />
             <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#04101f]/70 via-transparent to-transparent" />
@@ -107,9 +120,9 @@ export default function HomePage() {
       </section>
 
       {/* FLAGSHIP PRODUCTS */}
-      <section className="bg-[#f6f8fb] py-16 sm:py-24" data-tone="plain">
+      <section className="bg-[#f6f8fb] py-10 sm:py-14" data-tone="plain">
         <div className="container-x">
-          <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="eyebrow mb-3">What we build</p>
               <h2 className="text-3xl font-semibold tracking-tight text-fg sm:text-4xl">Four platforms. One enterprise partner.</h2>
@@ -151,9 +164,9 @@ export default function HomePage() {
       </section>
 
       {/* CAPABILITIES — enterprise index */}
-      <section className="bg-white py-16 sm:py-24" data-tone="plain">
+      <section className="bg-white py-10 sm:py-14" data-tone="plain">
         <div className="container-x">
-          <div className="mb-10 grid gap-4 lg:grid-cols-2 lg:items-end">
+          <div className="mb-6 grid gap-4 lg:grid-cols-2 lg:items-end">
             <div>
               <p className="eyebrow mb-3">What we do</p>
               <h2 className="text-3xl font-semibold tracking-tight text-fg sm:text-5xl">Capabilities that move organisations forward.</h2>
@@ -182,9 +195,9 @@ export default function HomePage() {
       </section>
 
       {/* PROOF — reference architectures, honestly labelled */}
-      <section className="bg-[#f6f8fb] py-16 sm:py-24" data-tone="plain">
+      <section className="bg-[#f6f8fb] py-10 sm:py-14" data-tone="plain">
         <div className="container-x">
-          <div className="mb-10 grid gap-4 lg:grid-cols-2 lg:items-end">
+          <div className="mb-6 grid gap-4 lg:grid-cols-2 lg:items-end">
             <div>
               <p className="eyebrow mb-3">Proof, not promises</p>
               <h2 className="text-3xl font-semibold tracking-tight text-fg sm:text-5xl">See how we engineer, before you engage us.</h2>
@@ -212,9 +225,9 @@ export default function HomePage() {
       </section>
 
       {/* DELIVERY PROCESS */}
-      <section className="bg-white py-16 sm:py-24" data-tone="plain">
+      <section className="bg-white py-10 sm:py-14" data-tone="plain">
         <div className="container-x">
-          <div className="mb-10 max-w-3xl">
+          <div className="mb-6 max-w-3xl">
             <p className="eyebrow mb-3">How we deliver</p>
             <h2 className="text-3xl font-semibold tracking-tight text-fg sm:text-5xl">One accountable path, from first conversation to operations.</h2>
           </div>
@@ -240,7 +253,7 @@ export default function HomePage() {
       <section data-theme="dark" className="relative overflow-hidden bg-[#04101f] text-fg">
         <Image src="/photos/skyline-night.webp" alt="" aria-hidden width={1600} height={900} sizes="100vw" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-35" />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-[#04101f] via-[#04101f]/80 to-transparent" />
-        <div className="container-x relative py-16 sm:py-24">
+        <div className="container-x relative py-10 sm:py-14">
           <p className="eyebrow mb-4">Global delivery</p>
           <h2 className="max-w-3xl text-3xl font-semibold tracking-tight text-balance sm:text-5xl">Global reach. Local accountability.</h2>
           <p className="lede mt-5 max-w-2xl">With offices in {offices} and delivery across North America, Europe, the Middle East, Africa and Asia-Pacific, our teams work where our clients operate.</p>
