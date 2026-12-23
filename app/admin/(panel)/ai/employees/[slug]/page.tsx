@@ -313,7 +313,7 @@ async function KnowledgeTab({ slug, capabilities, hasKb, hasWeb }: { slug: strin
 function ToolsTab({ tools, enabled }: { tools: string[]; enabled: Map<string, boolean> }) {
   return (
     <Panel title="Tools" bodyClassName="p-0">
-      <table className="w-full text-sm">
+      <div className="overflow-x-auto"><table className="w-full min-w-[560px] text-sm">
         <thead><tr className="text-left text-[11.5px] text-dim uppercase"><th className="px-4 py-2">Tool</th><th>Does</th><th>Type</th><th>Status</th></tr></thead>
         <tbody>
           {tools.map((name) => {
@@ -328,7 +328,7 @@ function ToolsTab({ tools, enabled }: { tools: string[]; enabled: Map<string, bo
             );
           })}
         </tbody>
-      </table>
+      </table></div>
     </Panel>
   );
 }
