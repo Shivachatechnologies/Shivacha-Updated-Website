@@ -42,13 +42,13 @@ const variants: Record<LeadType, { fields: FieldDef[]; cta: string; event: Analy
     fields: [F.name, F.email, { ...F.phone, label: "WhatsApp / Phone" }, F.company, F.service, F.budget, F.message],
     cta: "Submit Project Inquiry",
     event: "start_project",
-    success: "Thank you. A Shivacha lead will review your project and reply within two business days.",
+    success: "Thank you. A Shivacha lead will review your project and reply within one business day.",
   },
   contact: {
     fields: [F.name, F.email, F.company, F.phone, F.country, { ...F.message, label: "Message", placeholder: "How can we help?" }],
     cta: "Send Message",
     event: "contact_submit",
-    success: "Thank you for reaching out. We will reply within two business days.",
+    success: "Thank you for reaching out. We will reply within one business day.",
   },
   demo: {
     fields: [F.name, F.email, F.company, F.role, F.country, { name: "product", label: "Product", type: "text", half: true }, { ...F.message, label: "What would you like to see?", placeholder: "Your use case, markets and any integration requirements.", rows: 4 }],
