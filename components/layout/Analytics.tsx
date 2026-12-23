@@ -1,7 +1,7 @@
 "use client";
 
 import Script from "next/script";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { track } from "@/lib/analytics";
 import { recordPageView } from "@/lib/attribution";
@@ -16,6 +16,19 @@ const LINKEDIN = process.env.NEXT_PUBLIC_LINKEDIN_PARTNER_ID;
  */
 export function Analytics() {
   const pathname = usePathname();
+  // Third-party analytics load only with consent (same cookie the consent banner sets),
+  // or when the site is configured to not require consent.
+  const [consented, setConsented] = useState(false);
+  useEffect(() => {
+    let alive = true;
+    const granted = () => /(?:^|;\s*)shivacha_consent=granted/.test(document.cookie);
+    const raf = requestAnimationFrame(() => { if (granted()) setConsented(true); });
+    fetch("/api/v/config").then((r) => (r.ok ? r.json() : null)).then((c) => {
+      if (alive && c && c.consentRequired === false) setConsented(true);
+    }).catch(() => undefined);
+    const t = setInterval(() => { if (granted()) { setConsented(true); clearInterval(t); } }, 2000);
+    return () => { alive = false; cancelAnimationFrame(raf); clearInterval(t); };
+  }, []);
 
   // Engagement: page views (for lead scoring), service/hire page views and scroll depth per page.
   useEffect(() => {
@@ -63,7 +76,7 @@ export function Analytics() {
 
   return (
     <>
-      {GA && (
+      {consented && GA && (
         <>
           <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA}`} strategy="afterInteractive" />
           <Script id="ga-init" strategy="afterInteractive">
@@ -71,12 +84,12 @@ export function Analytics() {
           </Script>
         </>
       )}
-      {PIXEL && (
+      {consented && PIXEL && (
         <Script id="meta-pixel" strategy="lazyOnload">
           {`!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${PIXEL}');fbq('track','PageView');`}
         </Script>
       )}
-      {LINKEDIN && (
+      {consented && LINKEDIN && (
         <Script id="linkedin-insight" strategy="lazyOnload">
           {`window._linkedin_partner_id="${LINKEDIN}";window._linkedin_data_partner_ids=window._linkedin_data_partner_ids||[];window._linkedin_data_partner_ids.push(window._linkedin_partner_id);(function(l){if(!l){window.lintrk=function(a,b){window.lintrk.q.push([a,b])};window.lintrk.q=[]}var s=document.getElementsByTagName("script")[0];var b=document.createElement("script");b.type="text/javascript";b.async=true;b.src="https://snap.licdn.com/li.lms-analytics/insight.min.js";s.parentNode.insertBefore(b,s);})(window.lintrk);`}
         </Script>
