@@ -139,7 +139,7 @@ export function TalkToShivacha() {
                 <X className="size-4" />
               ) : (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src="/brand/shivacha-mark.svg" alt="" className="size-5 brightness-0 invert" />
+                <img src="/brand/shivacha-mark.svg?v=5" alt="" className="size-5 brightness-0 invert" />
               )}
             </span>
             <span className="text-[15px]">Talk to Shivacha</span>
