@@ -23,7 +23,7 @@ export const generalFaqs = faqs([
 ]);
 
 export const contactFaqs = faqs([
-  ["How quickly will you respond?", "We aim to respond to project enquiries within two business days."],
+  ["How quickly will you respond?", "We aim to respond to project enquiries within one business day."],
   ["What information should I include?", "Your goals, current situation, timeline, budget range and any relevant documents. The more context, the more useful our first conversation."],
   ["Can we start with a small engagement?", "Yes. Discovery sprints, architecture reviews and prototypes are common starting points."],
 ]);
