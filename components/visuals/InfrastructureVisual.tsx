@@ -11,11 +11,11 @@ const W = 640;
 const H = 470;
 const CORE = { x: 320, y: 235, w: 196, h: 76 };
 const NODES: Node[] = [
-  { id: "web3", title: "Web3", sub: "Contracts · L2 · Index", x: 116, y: 92, color: "#22d3ee" },
-  { id: "fintech", title: "FinTech", sub: "Ledger · Cards · Rails", x: 524, y: 92, color: "#14c8b0" },
-  { id: "assets", title: "Digital Assets", sub: "Matching · Custody", x: 536, y: 352, color: "#f5a524" },
-  { id: "ai", title: "AI", sub: "Agents · Tools · Approval", x: 104, y: 352, color: "#8b93ff" },
-  { id: "cloud", title: "Cloud", sub: "K8s · Multi-region", x: 320, y: 418, color: "#5cc8ff" },
+  { id: "web3", title: "Web3", sub: "Contracts · L2 · Index", x: 116, y: 92, color: "#33aaff" },
+  { id: "fintech", title: "FinTech", sub: "Ledger · Cards · Rails", x: 524, y: 92, color: "#0195ff" },
+  { id: "assets", title: "Digital Assets", sub: "Matching · Custody", x: 536, y: 352, color: "#66bfff" },
+  { id: "ai", title: "AI", sub: "Agents · Tools · Approval", x: 104, y: 352, color: "#0073cc" },
+  { id: "cloud", title: "Cloud", sub: "K8s · Multi-region", x: 320, y: 418, color: "#66bfff" },
 ];
 const NW = 184;
 const NH = 54;
@@ -111,8 +111,8 @@ export function InfrastructureVisual({ className }: { className?: string }) {
       </svg>
       <div className="grid grid-cols-1 gap-px border-t border-white/10 bg-white/10 font-mono text-[10.5px] text-white/60 @md:grid-cols-3">
         <p className="truncate bg-[#050d19] px-4 py-2.5"><span className="text-emerald-400">●</span> settlement.confirmed</p>
-        <p className="hidden truncate bg-[#050d19] px-4 py-2.5 @md:block"><span className="text-[#8b93ff]">●</span> agent.action.approved</p>
-        <p className="hidden truncate bg-[#050d19] px-4 py-2.5 @md:block"><span className="text-[#22d3ee]">●</span> block.indexed · reorg-safe</p>
+        <p className="hidden truncate bg-[#050d19] px-4 py-2.5 @md:block"><span className="text-[#0073cc]">●</span> agent.action.approved</p>
+        <p className="hidden truncate bg-[#050d19] px-4 py-2.5 @md:block"><span className="text-[#33aaff]">●</span> block.indexed · reorg-safe</p>
       </div>
     </figure>
   );
