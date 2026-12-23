@@ -11,16 +11,16 @@ export default async function PortalDashboard() {
   const u = await requirePortalUser();
   const d = await portalDashboard(u);
   const now = new Date();
-  const outstanding = byCurrency(d.invoices, (i) => i.currency, (i) => i.balanceDue);
-  const overdue = d.invoices.filter((i) => i.dueDate && i.dueDate < now);
+  const outstanding = byCurrency(d.openInvoices, (i) => i.currency, (i) => i.balanceDue);
+  const overdue = d.openInvoices.filter((i) => i.dueDate && i.dueDate < now);
   return (
     <>
       <PageHeader title={`Welcome, ${u.name.split(" ")[0]}`} description="Your projects, documents, invoices and support with Shivacha." />
       <KpiGrid cols={4}>
-        <Kpi label="Active projects" value={d.projects.length} href="/client/projects" />
-        <Kpi label="Outstanding" value={fmtMulti(outstanding, true)} hint={`${d.invoices.length} open invoice${d.invoices.length === 1 ? "" : "s"}`} href="/client/invoices" tone={overdue.length ? "red" : undefined} />
+        <Kpi label="Active projects" value={d.projectCount} href="/client/projects" />
+        <Kpi label="Outstanding" value={fmtMulti(outstanding, true)} hint={`${d.openInvoices.length} open invoice${d.openInvoices.length === 1 ? "" : "s"}`} href="/client/invoices" tone={overdue.length ? "red" : undefined} />
         <Kpi label="Open tickets" value={d.tickets} href="/client/support" />
-        <Kpi label="Proposals to review" value={d.proposals.length} href="/client/proposals" tone={d.proposals.length ? "amber" : undefined} />
+        <Kpi label="Proposals to review" value={d.proposalCount} href="/client/proposals" tone={d.proposalCount ? "amber" : undefined} />
       </KpiGrid>
       <div className="mt-6 grid gap-5 lg:grid-cols-2">
         <Panel title="Projects">
