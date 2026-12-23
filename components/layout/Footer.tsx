@@ -54,8 +54,8 @@ export function Footer({ nav = footerNav }: { nav?: NavColumn[] }) {
             <p className="max-w-2xl text-4xl font-semibold tracking-tight text-balance text-fg sm:text-6xl">Let&apos;s build what&apos;s next.</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Link href="/book-a-meeting" data-track="cta:footer-book" className="btn-primary">Book a Meeting</Link>
-            <Link href="/products" data-track="cta:footer-platforms" className="btn-secondary">Explore Platforms</Link>
+            <Link href="/book-a-meeting" data-track="cta:footer-book" className="btn-primary">Start a Conversation</Link>
+            <Link href="/products" data-track="cta:footer-platforms" className="btn-secondary">Explore Our Platforms</Link>
           </div>
         </div>
         {/* Brand + enquiry desks */}
@@ -212,8 +212,8 @@ export function Footer({ nav = footerNav }: { nav?: NavColumn[] }) {
         {/* Newsletter */}
         <div className="flex flex-col gap-6 border-b border-line py-10 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <p className="font-medium text-fg">Engineering notes, once a month</p>
-            <p className="mt-1 text-sm text-muted">Web3, digital assets, FinTech, AI and cloud. No filler, unsubscribe any time.</p>
+            <p className="font-medium text-fg">Perspectives, once a month</p>
+            <p className="mt-1 text-sm text-muted">Insights on finance, AI, digital assets and cloud. No filler, unsubscribe any time.</p>
           </div>
           <div className="w-full lg:max-w-md">
             <NewsletterForm />
