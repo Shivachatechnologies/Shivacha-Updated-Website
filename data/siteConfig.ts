@@ -27,22 +27,23 @@ export const siteConfig = {
   founded: "2024",
   contact: {
     email: "info@shivacha.com",
-    phone: "+91 98188 30015",
-    phoneHref: "tel:+919818830015",
+    phone: "+91 81711 33917",
+    phoneHref: "tel:+918171133917",
     get whatsapp() {
       return `https://wa.me/${siteConfig.whatsappLines[0].number}`;
     },
   },
   /** Single source of WhatsApp numbers for the whole site. Each can be overridden with an env var (digits only). */
   whatsappLines: [
-    { id: "in", country: "India", countryCode: "IN", number: waNumber(process.env.NEXT_PUBLIC_WHATSAPP_SALES_NUMBER, "919818830015"), display: waDisplay(process.env.NEXT_PUBLIC_WHATSAPP_SALES_NUMBER, "+91 98188 30015") },
+    { id: "in", country: "India", countryCode: "IN", number: waNumber(process.env.NEXT_PUBLIC_WHATSAPP_SALES_NUMBER, "918171133917"), display: waDisplay(process.env.NEXT_PUBLIC_WHATSAPP_SALES_NUMBER, "+91 81711 33917") },
+    { id: "us", country: "USA", countryCode: "US", number: waNumber(process.env.NEXT_PUBLIC_WHATSAPP_US_NUMBER, "13348469075"), display: waDisplay(process.env.NEXT_PUBLIC_WHATSAPP_US_NUMBER, "+1 (334) 846-9075") },
     { id: "uk", country: "UK", countryCode: "GB", number: waNumber(process.env.NEXT_PUBLIC_WHATSAPP_UK_NUMBER, "447446971836"), display: waDisplay(process.env.NEXT_PUBLIC_WHATSAPP_UK_NUMBER, "+44 7446 971836") },
   ],
   /** Enquiry desks shown in the footer and on the contact page. */
   enquiries: [
-    { id: "sales", label: "Sales enquiry", description: "Projects, products and partnerships", email: "sales@shivacha.com", phone: "+91 98188 30015", phoneHref: "tel:+919818830015" },
-    { id: "hr", label: "HR enquiry", description: "Careers and hiring", email: "hr@shivacha.com", phone: "+91 98188 30015", phoneHref: "tel:+919818830015" },
-    { id: "general", label: "General enquiry", description: "Everything else", email: "info@shivacha.com", phone: "+91 98188 30015", phoneHref: "tel:+919818830015" },
+    { id: "sales", label: "Sales enquiry", description: "Projects, products and partnerships", email: "sales@shivacha.com", phone: "+91 81711 33917", phoneHref: "tel:+918171133917" },
+    { id: "hr", label: "HR enquiry", description: "Careers and hiring", email: "hr@shivacha.com", phone: "+91 81711 33917", phoneHref: "tel:+918171133917" },
+    { id: "general", label: "General enquiry", description: "Everything else", email: "info@shivacha.com", phone: "+91 81711 33917", phoneHref: "tel:+918171133917" },
   ],
   /**
    * Offices confirmed by Shivacha. `market` links an office to its market page.
@@ -59,8 +60,8 @@ export const siteConfig = {
       region: "Haryana",
       postalCode: "122018",
       street: "8th Floor, Tower-B4, Spaze Itech Park, Sector-49",
-      phone: "+91 98188 30015",
-      phoneHref: "tel:+919818830015",
+      phone: "+91 81711 33917",
+      phoneHref: "tel:+918171133917",
       headquarters: true,
       market: undefined,
     },
@@ -75,8 +76,8 @@ export const siteConfig = {
       region: "TX",
       postalCode: "75204",
       street: "3699 McKinney Ave",
-      phone: "+91 98188 30015",
-      phoneHref: "tel:+919818830015",
+      phone: "+1 (334) 846-9075",
+      phoneHref: "tel:+13348469075",
       headquarters: false,
       market: "usa",
     },
