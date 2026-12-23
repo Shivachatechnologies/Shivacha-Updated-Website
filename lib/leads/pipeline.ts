@@ -92,7 +92,7 @@ function rememberLead(id: string, email: string, phone: string, now: Date) {
 }
 
 export const salesInbox = () => process.env.LEAD_NOTIFY_TO || "sales@shivacha.com";
-export const hrInbox = () => process.env.HR_NOTIFY_TO || "hr@shivacha.com";
+export const hrInbox = () => process.env.HR_NOTIFY_TO || "career@shivacha.com";
 
 /**
  * Save → notify sales → confirm to visitor. A lead is accepted when at least one durable channel
