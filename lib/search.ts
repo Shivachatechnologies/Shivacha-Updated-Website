@@ -10,6 +10,9 @@ import { insights } from "@/data/insights";
 import { resources } from "@/data/resources";
 import { teams } from "@/data/teams";
 import { markets } from "@/data/markets";
+import { jobs } from "@/data/careers";
+import { glossary } from "@/data/glossary";
+import { hireRoles } from "@/data/hire";
 
 export interface SearchEntry {
   /** title */
@@ -40,5 +43,8 @@ export function buildSearchIndex(): SearchEntry[] {
     ...insights.map((i) => ({ t: i.title, h: `/insights/${i.slug}`, k: "Insight", d: i.excerpt, x: i.tags.join(" ") })),
     ...resources.map((r) => ({ t: r.title, h: `/resources/${r.category}/${r.slug}`, k: "Resource", d: r.summary })),
     ...markets.map((m) => ({ t: m.name, h: `/markets/${m.slug}`, k: "Market", d: m.summary })),
+    ...jobs.map((j) => ({ t: j.title, h: `/careers/${j.slug}`, k: "Career", d: j.summary, x: `job hiring career ${j.department} ${j.location}` })),
+    ...glossary.map((g) => ({ t: g.term, h: `/glossary#${g.slug}`, k: "Glossary", d: g.definition, x: g.category })),
+    ...hireRoles.map((r) => ({ t: `Hire ${r.role}`, h: `/${r.slug}`, k: "Hire", d: r.summary, x: "hire developer dedicated" })),
   ];
 }
