@@ -98,7 +98,7 @@ export default function HomePage() {
             [`${industries.length}`, "Industries", "/industries"],
           ].map(([v, l, h], i) => (
             <Link key={String(l)} href={String(h)} className={`group px-2 py-8 text-center sm:py-10 ${i > 0 ? "border-l border-line" : ""} ${i >= 2 ? "border-t border-line lg:border-t-0" : ""}`}>
-              <span className="block bg-gradient-to-r from-[#0195ff] to-[#14c8b0] bg-clip-text text-4xl font-bold tracking-tight text-transparent sm:text-5xl">{v}</span>
+              <span className="block bg-gradient-to-r from-[#0195ff] to-[#005fa8] bg-clip-text text-4xl font-bold tracking-tight text-transparent sm:text-5xl">{v}</span>
               <span className="mt-2 block text-[13px] font-medium tracking-wide text-muted transition-colors group-hover:text-fg">{l}</span>
             </Link>
           ))}
@@ -117,10 +117,10 @@ export default function HomePage() {
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { slug: "neobank", photo: "/photos/card-payment.webp", alt: "Customer paying with a branded bank card",  title: "Neobank + Card", text: "Digital accounts, branded cards and payments — governed from a single operations console.", color: "#14c8b0", icon: CreditCard, points: ["Branded Visa / Mastercard cards", "Accounts & payments", "Operations console"] },
-              { slug: "ai-agent-platform", photo: "/photos/developers.webp", alt: "Engineers building enterprise AI software",  title: "Enterprise AI Solution", text: "Intelligent agents that execute real work, under human governance at every step.", color: "#8b93ff", icon: Bot, points: ["AI employees, named & accountable", "Human approval on actions", "Full audit trail"] },
-              { slug: "stablecoin-payment", photo: "/photos/card-terminal.webp", alt: "Card payment at a retail terminal",  title: "Stablecoin Platform", text: "Stablecoin accounts, payments and settlement infrastructure for global business.", color: "#22d3ee", icon: Coins, points: ["Stablecoin accounts", "Payments & settlement", "Treasury controls"] },
-              { slug: "rwa-platform", photo: "/photos/trading-desk.webp", alt: "Trader monitoring tokenized asset markets",  title: "RWA Tokenization", text: "Tokenization infrastructure for real-world assets, designed for regulated markets.", color: "#f5a524", icon: Landmark, points: ["Asset issuance", "Compliance-aware flows", "Investor management"] },
+              { slug: "neobank", photo: "/photos/card-payment.webp", alt: "Customer paying with a branded bank card",  title: "Neobank + Card", text: "Digital accounts, branded cards and payments — governed from a single operations console.", color: "#0195ff", icon: CreditCard, points: ["Branded Visa / Mastercard cards", "Accounts & payments", "Operations console"] },
+              { slug: "ai-agent-platform", photo: "/photos/developers.webp", alt: "Engineers building enterprise AI software",  title: "Enterprise AI Solution", text: "Intelligent agents that execute real work, under human governance at every step.", color: "#0073cc", icon: Bot, points: ["AI employees, named & accountable", "Human approval on actions", "Full audit trail"] },
+              { slug: "stablecoin-payment", photo: "/photos/card-terminal.webp", alt: "Card payment at a retail terminal",  title: "Stablecoin Platform", text: "Stablecoin accounts, payments and settlement infrastructure for global business.", color: "#33aaff", icon: Coins, points: ["Stablecoin accounts", "Payments & settlement", "Treasury controls"] },
+              { slug: "rwa-platform", photo: "/photos/trading-desk.webp", alt: "Trader monitoring tokenized asset markets",  title: "RWA Tokenization", text: "Tokenization infrastructure for real-world assets, designed for regulated markets.", color: "#66bfff", icon: Landmark, points: ["Asset issuance", "Compliance-aware flows", "Investor management"] },
             ].map((p) => (
               <Link key={p.slug} href={`/products/${p.slug}`} data-track={`cta:hero-product-${p.slug}`} className="group relative flex flex-col overflow-hidden rounded-3xl border border-line bg-white p-6 shadow-[0_18px_50px_-30px_rgb(11_20_36/0.35)] transition-all duration-300 hover:-translate-y-1 hover:border-line-strong  hover:shadow-[0_24px_60px_-24px_rgb(1_149_255/0.35)]">
                 <span className="relative -mx-6 -mt-6 mb-6 block h-44 overflow-hidden">
