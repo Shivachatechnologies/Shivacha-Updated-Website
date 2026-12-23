@@ -44,8 +44,10 @@ export function CommandPalette() {
     loaded.current = true;
     try {
       const res = await fetch("/search-index.json");
+      if (!res.ok) throw new Error(String(res.status));
       setIndex(await res.json());
     } catch {
+      loaded.current = false; // allow retry on next open instead of dead search
       setIndex([]);
     }
   }, []);
