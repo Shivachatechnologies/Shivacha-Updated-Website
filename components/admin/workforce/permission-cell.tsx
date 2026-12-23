@@ -22,7 +22,7 @@ export function PermissionCell({ role, permission, value, isDefault, locked }: {
       onClick={() => set(isDefault ? (value ? "revoke" : "grant") : "default")}
       aria-label={`${permission} for ${role}: ${value ? "granted" : "not granted"}${isDefault ? "" : " (override)"}`}
       title={isDefault ? "Default — click to override" : "Override — click to restore default"}
-      className={cn("inline-flex size-6 items-center justify-center rounded text-xs", value ? "bg-emerald-500/15 text-emerald-700" : "bg-ink-800 text-dim", !isDefault && "ring-2 ring-indigo-500/60", pending && "opacity-50")}
+      className={cn("inline-flex size-6 items-center justify-center rounded text-xs", value ? "bg-emerald-500/15 text-emerald-700" : "bg-ink-800 text-dim", !isDefault && "ring-2 ring-blue-500/60", pending && "opacity-50")}
     >
       {value ? "✓" : "·"}
     </button>
