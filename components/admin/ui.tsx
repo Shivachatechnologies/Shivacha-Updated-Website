@@ -54,7 +54,7 @@ const tones: Record<string, string> = {
   green: "bg-emerald-500/12 text-emerald-700",
   amber: "bg-amber-500/15 text-amber-700",
   red: "bg-red-500/12 text-red-700",
-  violet: "bg-indigo-500/12 text-indigo-700",
+  violet: "bg-blue-500/12 text-blue-700",
 };
 
 export function Badge({ tone = "gray", children, className }: { tone?: keyof typeof tones; children: ReactNode; className?: string }) {
@@ -91,22 +91,38 @@ export function TableWrap({ children }: { children: ReactNode }) {
 export const th = "border-b border-line bg-ink-850 px-3 py-2.5 text-[11.5px] font-semibold tracking-wide text-dim uppercase whitespace-nowrap";
 export const td = "border-b border-line px-3 py-2.5 align-middle text-fg";
 
-export function Pagination({ page, pages, total, makeHref }: { page: number; pages: number; total: number; makeHref: (p: number) => string }) {
-  if (pages <= 1) return <p className="mt-3 text-xs text-dim">{total.toLocaleString()} result{total === 1 ? "" : "s"}</p>;
+export function Pagination({ page, pages, total, makeHref, pageSize = 25 }: { page: number; pages: number; total: number; makeHref: (p: number) => string; pageSize?: number }) {
+  const last = Math.max(1, pages);
+  const current = Math.min(Math.max(1, page), last);
+  const from = total === 0 ? 0 : (current - 1) * pageSize + 1;
+  const to = Math.min(total, current * pageSize);
+  if (last <= 1) return <p className="mt-3 text-xs text-dim">{total.toLocaleString()} result{total === 1 ? "" : "s"}</p>;
+  // Numbered window: first, last and current ±2, with ellipses for the gaps.
+  const nums = [...new Set([1, current - 2, current - 1, current, current + 1, current + 2, last].filter((n) => n >= 1 && n <= last))].sort((a, b) => a - b);
+  const items: (number | "…")[] = [];
+  nums.forEach((n, i) => { if (i > 0 && n - nums[i - 1] > 1) items.push("…"); items.push(n); });
+  const btn = "btn-secondary h-8 min-w-8 justify-center px-2 text-[13px] tabular-nums";
   return (
-    <div className="mt-3 flex items-center justify-between gap-3 text-sm">
+    <nav aria-label="Pagination" className="mt-3 flex flex-wrap items-center justify-between gap-3 text-sm">
       <p className="text-xs text-dim">
-        {total.toLocaleString()} results · page {page} of {pages}
+        Showing {from.toLocaleString()}–{to.toLocaleString()} of {total.toLocaleString()} · page {current} of {last}
       </p>
-      <div className="flex gap-1.5">
-        <Link aria-disabled={page <= 1} href={makeHref(Math.max(1, page - 1))} className={cn("btn-secondary h-8 px-2.5", page <= 1 && "pointer-events-none opacity-40")} aria-label="Previous page">
+      <div className="flex flex-wrap items-center gap-1.5">
+        <Link aria-disabled={current <= 1} href={makeHref(1)} className={cn(btn, current <= 1 && "pointer-events-none opacity-40")} aria-label="First page">First</Link>
+        <Link aria-disabled={current <= 1} href={makeHref(Math.max(1, current - 1))} className={cn(btn, current <= 1 && "pointer-events-none opacity-40")} aria-label="Previous page">
           <ChevronLeft className="size-4" />
         </Link>
-        <Link aria-disabled={page >= pages} href={makeHref(Math.min(pages, page + 1))} className={cn("btn-secondary h-8 px-2.5", page >= pages && "pointer-events-none opacity-40")} aria-label="Next page">
+        {items.map((n, i) => n === "…" ? (
+          <span key={`gap-${i}`} className="px-1 text-dim" aria-hidden>…</span>
+        ) : (
+          <Link key={n} href={makeHref(n)} aria-current={n === current ? "page" : undefined} aria-label={`Page ${n}`} className={cn(btn, n === current && "border-brand-blue bg-brand-blue/10 font-semibold text-fg")}>{n}</Link>
+        ))}
+        <Link aria-disabled={current >= last} href={makeHref(Math.min(last, current + 1))} className={cn(btn, current >= last && "pointer-events-none opacity-40")} aria-label="Next page">
           <ChevronRight className="size-4" />
         </Link>
+        <Link aria-disabled={current >= last} href={makeHref(last)} className={cn(btn, current >= last && "pointer-events-none opacity-40")} aria-label="Last page">Last</Link>
       </div>
-    </div>
+    </nav>
   );
 }
 
