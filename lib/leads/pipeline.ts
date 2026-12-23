@@ -14,7 +14,7 @@ const LABELS: Record<string, string> = {
   utm_term: "UTM Term", utm_content: "UTM Content", first_source: "First-touch source", first_medium: "First-touch medium", first_campaign: "First-touch campaign",
   first_landing: "First landing page", first_referrer: "First referrer", first_seen: "First visit (UTC)", device: "Device", visits: "Visits", pages_viewed: "Pages viewed", intent_pages: "High-intent pages viewed", role: "Role", product: "Product", team: "Team needed", teamSize: "Team size", timeline: "Timeline", preferredTime: "Preferred time", division: "Division", resource: "Resource", job: "Role applied for", linkedin: "LinkedIn / portfolio", country: "Country (stated)", website: "Website", companySize: "Company size", industry: "Industry", requirement: "Requirement" };
 
-export function buildLead(type: LeadType, v: Record<string, string>, files: LeadRecord["attachments"], ctx: { country: string; referer: string; userAgent?: string }): LeadRecord {
+export function buildLead(type: LeadType, v: Record<string, string>, files: LeadRecord["attachments"], ctx: { country: string; referer: string; userAgent?: string; ip?: string }): LeadRecord {
   const now = new Date();
   const lead = {
     email: v.email ?? "",
@@ -33,6 +33,8 @@ export function buildLead(type: LeadType, v: Record<string, string>, files: Lead
   const extra: Record<string, string> = {};
   if (!v.device && ctx.userAgent) extra.Device = /Mobi|Android|iPhone/i.test(ctx.userAgent) ? "Mobile" : /iPad|Tablet/i.test(ctx.userAgent) ? "Tablet" : "Desktop";
   for (const [k, val] of Object.entries(v)) if (!CORE.has(k) && val) extra[LABELS[k] ?? k] = val;
+  extra["Consent"] = `Submitted the ${type} form on shivacha.com at ${now.toISOString()}`;
+  if (ctx.ip && ctx.ip !== "unknown") extra["IP address"] = ctx.ip;
   const dup = findDuplicate(v.email ?? "", v.phone ?? "", now);
   if (dup) extra["Possible duplicate"] = `Same ${dup.by} as ${dup.id} (${dup.at.slice(0, 10)}) — merge in the sheet rather than treating as new`;
   const id = newLeadId(now);
