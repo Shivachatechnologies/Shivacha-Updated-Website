@@ -33,7 +33,7 @@ export const metadata = { title: "Dashboard" };
 const STATUSES = ["NEW", "CONTACTED", "QUALIFIED", "MEETING", "PROPOSAL_SENT", "NEGOTIATION", "WON", "LOST", "ON_HOLD"] as const;
 
 async function breakdown(field: "country" | "service" | "product" | "source") {
-  const rows = await db.lead.groupBy({ by: [field], where: { archivedAt: null, [field]: { not: null } }, _count: { _all: true }, orderBy: { _count: { [field]: "desc" } }, take: 8 });
+  const rows = await db.lead.groupBy({ by: [field], where: { archivedAt: null, formType: { not: "job" }, [field]: { not: null } }, _count: { _all: true }, orderBy: { _count: { [field]: "desc" } }, take: 8 });
   return rows.map((r) => ({ label: String(r[field] ?? "—"), value: r._count._all }));
 }
 
@@ -89,13 +89,13 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
     when(see.deals && !!prev, () => newPipelineBetween(prev!), []),
     when(see.deals, () => dealCountByMonth(), []),
     when(see.deals, () => dealStages(), []),
-    when(see.leads, () => db.lead.count({ where: { archivedAt: null, createdAt: inPeriod } }), 0),
-    when(see.leads && !!prev, () => db.lead.count({ where: { archivedAt: null, createdAt: inPrev } }), 0),
-    when(see.leads, () => db.lead.count({ where: { archivedAt: null, createdAt: inPeriod, status: "WON" } }), 0),
-    when(see.leads && !!prev, () => db.lead.count({ where: { archivedAt: null, createdAt: inPrev, status: "WON" } }), 0),
+    when(see.leads, () => db.lead.count({ where: { archivedAt: null, formType: { not: "job" }, createdAt: inPeriod } }), 0),
+    when(see.leads && !!prev, () => db.lead.count({ where: { archivedAt: null, formType: { not: "job" }, createdAt: inPrev } }), 0),
+    when(see.leads, () => db.lead.count({ where: { archivedAt: null, formType: { not: "job" }, createdAt: inPeriod, status: "WON" } }), 0),
+    when(see.leads && !!prev, () => db.lead.count({ where: { archivedAt: null, formType: { not: "job" }, createdAt: inPrev, status: "WON" } }), 0),
     when(see.leads, () => leadsByMonth(), []),
     when(see.leads, () => wonLeadsByMonth(), []),
-    when(see.leads, () => db.lead.count({ where: { archivedAt: null, createdAt: inPeriod, OR: [{ status: { in: ["QUALIFIED", "MEETING", "PROPOSAL_SENT", "NEGOTIATION", "WON"] } }, { lifecycleStage: { in: ["SQL", "OPPORTUNITY", "CUSTOMER"] } }] } }), 0),
+    when(see.leads, () => db.lead.count({ where: { archivedAt: null, formType: { not: "job" }, createdAt: inPeriod, OR: [{ status: { in: ["QUALIFIED", "MEETING", "PROPOSAL_SENT", "NEGOTIATION", "WON"] } }, { lifecycleStage: { in: ["SQL", "OPPORTUNITY", "CUSTOMER"] } }] } }), 0),
     when(see.leads, () => leadFunnel(period), []),
     when(see.projects, () => db.project.count({ where: { deletedAt: null, status: "ACTIVE" } }), 0),
     when(see.projects, () => db.project.count({ where: { deletedAt: null, status: { in: ["ACTIVE", "PLANNED"] }, OR: [{ health: "RED" }, { targetDate: { lt: now } }] } }), 0),
@@ -214,9 +214,9 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
   /* ───────── existing CRM & content detail ───────── */
   const seeLeads = see.leads;
   const [statusRows, total, thisMonth, pubServices, pubProducts, pubPosts, weekly, byCountry, byService, byProduct, bySource, recent, activity, overdue] = await Promise.all([
-    seeLeads ? db.lead.groupBy({ by: ["status"], where: { archivedAt: null }, _count: { _all: true } }) : Promise.resolve([]),
-    seeLeads ? db.lead.count({ where: { archivedAt: null } }) : Promise.resolve(0),
-    seeLeads ? db.lead.count({ where: { archivedAt: null, createdAt: { gte: monthStart } } }) : Promise.resolve(0),
+    seeLeads ? db.lead.groupBy({ by: ["status"], where: { archivedAt: null, formType: { not: "job" } }, _count: { _all: true } }) : Promise.resolve([]),
+    seeLeads ? db.lead.count({ where: { archivedAt: null, formType: { not: "job" } } }) : Promise.resolve(0),
+    seeLeads ? db.lead.count({ where: { archivedAt: null, formType: { not: "job" }, createdAt: { gte: monthStart } } }) : Promise.resolve(0),
     db.service.count({ where: { status: "PUBLISHED" } }),
     db.product.count({ where: { status: "PUBLISHED" } }),
     db.blogPost.count({ where: { status: "PUBLISHED" } }),
@@ -321,11 +321,11 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
           dark
           eyebrow="AI workforce"
           title="Agent command center"
-          className="border-violet-400/15"
+          className="border-blue-400/15"
           actions={
             <>
               {approvals > 0 && <Link href="/admin/ai/approvals" className="inline-flex items-center gap-1.5 rounded-md border border-amber-400/30 bg-amber-500/10 px-2.5 py-1 text-xs font-medium text-amber-200"><ShieldCheck className="size-3.5" />{approvals} to approve</Link>}
-              <Link href="/admin/ai" className="inline-flex items-center gap-1.5 rounded-md border border-violet-400/30 bg-violet-500/10 px-2.5 py-1 text-xs font-medium text-violet-100 hover:bg-violet-500/20"><Activity className="size-3.5" />Open command center</Link>
+              <Link href="/admin/ai" className="inline-flex items-center gap-1.5 rounded-md border border-blue-400/30 bg-blue-500/10 px-2.5 py-1 text-xs font-medium text-blue-100 hover:bg-blue-500/20"><Activity className="size-3.5" />Open command center</Link>
             </>
           }
         >
@@ -333,7 +333,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
           <div className="mt-5 border-t border-white/[0.06] pt-4">
             <div className="mb-3 flex items-center justify-between">
               <p className="font-mono text-[10px] tracking-[0.16em] text-[#6f86a6] uppercase">AI operations · Agent → Task → Tool → Result</p>
-              <Link href="/admin/ai/logs" className="text-xs text-violet-200 hover:underline">All logs</Link>
+              <Link href="/admin/ai/logs" className="text-xs text-blue-200 hover:underline">All logs</Link>
             </div>
             <AIOperationsFlow ops={ops} names={agentNames} now={now} />
           </div>
@@ -438,7 +438,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
 }
 
 function HeaderStat({ label: l, value, detail, tone, href }: { label: string; value: string; detail: string; tone: "good" | "warn" | "bad" | "ai" | "neutral"; href?: string }) {
-  const dot = { good: "bg-emerald-400", warn: "bg-amber-400", bad: "bg-red-500", ai: "bg-violet-400", neutral: "bg-[#56657d]" }[tone];
+  const dot = { good: "bg-emerald-400", warn: "bg-amber-400", bad: "bg-red-500", ai: "bg-blue-400", neutral: "bg-[#56657d]" }[tone];
   const body = (
     <>
       <p className="flex items-center gap-1.5 font-mono text-[9.5px] tracking-[0.16em] text-[#6f86a6] uppercase">
