@@ -172,6 +172,58 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/*
+ * Responsive safety net (phone → iPad → laptop → ultrawide), website + admin + portals.
+ * `overflow-x: clip` stops sideways page scroll from decorative/absolute elements without
+ * breaking position: sticky (unlike overflow-x: hidden on body in some browsers).
+ */
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+@layer base {
+  img,
+  video,
+  iframe,
+  canvas {
+    max-width: 100%;
+  }
+  /* Long emails, URLs and IDs must wrap instead of pushing the layout sideways. */
+  p,
+  li,
+  td,
+  th,
+  dd,
+  dt,
+  h1,
+  h2,
+  h3,
+  h4 {
+    overflow-wrap: break-word;
+  }
+  a {
+    overflow-wrap: anywhere;
+  }
+  pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  /* Grid/flex children may shrink below their content size (utilities can still override). */
+  .grid > *,
+  .flex > * {
+    min-width: 0;
+  }
+  /* iOS Safari zooms into focused fields under 16px; keep admin/portal forms zoom-free on phones. */
+  @media (max-width: 639px) {
+    input,
+    select,
+    textarea {
+      font-size: 16px;
+    }
+  }
+}
+
 ::selection {
   background: rgb(1 149 255 / 0.35);
   color: var(--color-fg);
@@ -217,13 +269,13 @@ body {
     @apply font-mono text-[11px] font-medium tracking-[0.08em] text-dim uppercase;
   }
   .h-display {
-    @apply text-[2.4rem] leading-[1.03] font-medium tracking-[-0.04em] text-balance sm:text-[3.5rem] lg:text-[4.1rem] xl:text-[4.5rem] 2xl:text-[5rem];
+    @apply text-[clamp(1.95rem,9vw,2.4rem)] leading-[1.03] font-medium tracking-[-0.04em] text-balance sm:text-[3.5rem] lg:text-[4.1rem] xl:text-[4.5rem] 2xl:text-[5rem];
   }
   .h-page {
-    @apply text-[2.1rem] leading-[1.06] font-medium tracking-[-0.035em] text-balance sm:text-[2.9rem] lg:text-[3.35rem] 2xl:text-[3.75rem];
+    @apply text-[clamp(1.8rem,8vw,2.1rem)] leading-[1.06] font-medium tracking-[-0.035em] text-balance sm:text-[2.9rem] lg:text-[3.35rem] 2xl:text-[3.75rem];
   }
   .h-section {
-    @apply text-[1.8rem] leading-[1.1] font-medium tracking-[-0.03em] text-balance sm:text-[2.35rem] lg:text-[2.7rem] 2xl:text-[3rem];
+    @apply text-[clamp(1.55rem,7vw,1.8rem)] leading-[1.1] font-medium tracking-[-0.03em] text-balance sm:text-[2.35rem] lg:text-[2.7rem] 2xl:text-[3rem];
   }
   .h-card {
     @apply text-lg leading-snug font-semibold tracking-[-0.01em];
@@ -239,13 +291,13 @@ body {
     @apply hover:border-line-strong hover:bg-ink-900;
   }
   .btn {
-    @apply inline-flex h-11 items-center justify-center gap-2 rounded-lg px-5 text-sm font-medium whitespace-nowrap transition-colors duration-200 select-none;
+    @apply inline-flex h-11 max-w-full items-center justify-center gap-2 rounded-lg px-5 text-center text-sm font-medium transition-colors duration-200 select-none;
   }
   .btn-primary {
-    @apply inline-flex h-11 items-center justify-center gap-2 rounded-lg px-5 text-sm font-medium whitespace-nowrap transition-colors duration-200 select-none bg-[var(--btn-bg)] text-[var(--btn-fg)] hover:bg-[var(--btn-bg-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue;
+    @apply inline-flex h-11 max-w-full items-center justify-center gap-2 rounded-lg px-5 text-center text-sm font-medium transition-colors duration-200 select-none bg-[var(--btn-bg)] text-[var(--btn-fg)] hover:bg-[var(--btn-bg-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue;
   }
   .btn-secondary {
-    @apply inline-flex h-11 items-center justify-center gap-2 rounded-lg px-5 text-sm font-medium whitespace-nowrap transition-colors duration-200 select-none border border-line-strong bg-transparent text-fg hover:border-tint/30 hover:bg-tint/[0.04] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue;
+    @apply inline-flex h-11 max-w-full items-center justify-center gap-2 rounded-lg px-5 text-center text-sm font-medium transition-colors duration-200 select-none border border-line-strong bg-transparent text-fg hover:border-tint/30 hover:bg-tint/[0.04] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue;
   }
   .btn-ghost {
     @apply inline-flex h-11 items-center justify-center gap-2 rounded-lg px-3 text-sm font-medium whitespace-nowrap text-muted transition-colors hover:text-fg;
