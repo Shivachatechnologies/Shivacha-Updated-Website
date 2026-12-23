@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Download } from "lucide-react";
 import { requirePermission } from "@/lib/auth/session";
 import { can } from "@/lib/auth/permissions";
-import { LEAD_PRIORITIES, LEAD_STATUSES, filtersToQuery, leadFilterOptions, listLeads, type LeadFilters } from "@/lib/admin/leads";
+import { LEAD_PRIORITIES, LEAD_STATUSES, filtersToQuery, isCandidate, leadFilterOptions, leadKindCounts, listLeads, type LeadFilters } from "@/lib/admin/leads";
 import { bulkLeadsAction } from "@/lib/admin/lead-actions";
 import { Badge, EmptyState, LEAD_STATUS_TONE, PRIORITY_TONE, PageHeader, Pagination, TableWrap, fmtDate, inputCls, label, td, th } from "@/components/admin/ui";
 import { AutoSubmit } from "@/components/admin/client";
@@ -14,37 +14,40 @@ import { getFlags } from "@/lib/os/flags";
 
 export const metadata = { title: "Leads" };
 
-const KEYS = ["q", "status", "priority", "country", "service", "product", "source", "assigned", "from", "to", "archived", "sort", "page", "lifecycle", "tag"] as const;
+const KEYS = ["q", "status", "priority", "country", "service", "product", "source", "assigned", "from", "to", "archived", "sort", "page", "lifecycle", "tag", "kind"] as const;
 
 export default async function LeadsPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const user = await requirePermission("leads:view");
   const sp = await searchParams;
   const f: LeadFilters = Object.fromEntries(KEYS.map((k) => [k, typeof sp[k] === "string" ? (sp[k] as string) : undefined]).filter(([, v]) => v));
-  const [{ rows, total, page, pages }, opts, views, flags] = await Promise.all([
+  const candidate = isCandidate(f);
+  const [{ rows, total, page, pages }, opts, views, flags, counts] = await Promise.all([
     listLeads(f),
-    leadFilterOptions(),
+    leadFilterOptions(f.kind),
     db.savedView.findMany({ where: { module: "leads", OR: [{ userId: user.id }, { shared: true }] }, orderBy: { name: "asc" }, take: 40 }),
     getFlags(),
+    leadKindCounts(),
   ]);
   const currentQuery = filtersToQuery(f, { page: undefined });
   const caps = { edit: can(user.role, "leads:edit"), assign: can(user.role, "leads:assign"), archive: can(user.role, "leads:archive"), export: can(user.role, "leads:export") };
   const bulk = caps.edit || caps.assign || caps.archive;
   const archived = f.archived === "1";
   const sel = "h-9 rounded-md border border-line-strong bg-ink-900 px-2 text-[13px] text-fg min-w-0";
-  const filtered = KEYS.some((k) => k !== "page" && k !== "sort" && f[k]);
+  const filtered = KEYS.some((k) => k !== "page" && k !== "sort" && k !== "kind" && f[k]);
+  const kindQs = candidate ? "?kind=candidate" : "";
 
   return (
     <>
       <PageHeader
-        title={archived ? "Archived leads" : "Leads"}
-        description="Every enquiry from the website's contact, project, demo and estimator forms."
-        crumbs={[{ label: "Leads" }]}
+        title={candidate ? (archived ? "Archived job candidates" : "Job candidates") : archived ? "Archived leads" : "Leads"}
+        description={candidate ? "People who applied for a job on the website. Kept separate from sales leads." : "Every enquiry from the website's contact, project, demo and estimator forms. Job candidates are in their own tab."}
+        crumbs={[{ label: candidate ? "Job candidates" : "Leads" }]}
         actions={
           <>
             {flags.ADVANCED_CRM && (
               <Link href="/admin/crm/pipeline" className="btn-secondary h-9 px-3 text-[13px]">Pipeline</Link>
             )}
-            <Link href={archived ? "/admin/leads" : "/admin/leads?archived=1"} className="btn-secondary h-9 px-3 text-[13px]">
+            <Link href={archived ? `/admin/leads${kindQs}` : `/admin/leads?archived=1${candidate ? "&kind=candidate" : ""}`} className="btn-secondary h-9 px-3 text-[13px]">
               {archived ? "Active leads" : "Archived"}
             </Link>
             {caps.export && (
@@ -59,7 +62,12 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
         }
       />
 
-      {flags.ADVANCED_CRM && (
+      <div className="mb-4 flex gap-1.5" role="tablist" aria-label="Leads or job candidates">
+        <Link href="/admin/leads" role="tab" aria-selected={!candidate} className={`btn-secondary h-9 px-3.5 text-[13px] ${!candidate ? "border-brand-blue bg-brand-blue/10 font-semibold text-fg" : ""}`}>Sales leads ({counts.leads.toLocaleString()})</Link>
+        <Link href="/admin/leads?kind=candidate" role="tab" aria-selected={candidate} className={`btn-secondary h-9 px-3.5 text-[13px] ${candidate ? "border-brand-blue bg-brand-blue/10 font-semibold text-fg" : ""}`}>Job candidates ({counts.candidates.toLocaleString()})</Link>
+      </div>
+
+      {flags.ADVANCED_CRM && !candidate && (
         <div className="mb-3 flex flex-wrap items-center gap-1.5" aria-label="Saved views">
           <span className="text-xs text-dim">Views:</span>
           {views.length === 0 && <span className="text-xs text-dim">none yet</span>}
@@ -86,6 +94,7 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
       <form method="get" className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6" role="search" aria-label="Filter leads">
         <AutoSubmit />
         {archived && <input type="hidden" name="archived" value="1" />}
+        {candidate && <input type="hidden" name="kind" value="candidate" />}
         <input name="q" defaultValue={f.q} placeholder="Search name, email, company, ref…" aria-label="Search leads" className={`${inputCls} col-span-2 sm:col-span-3 lg:col-span-2`} />
         <select name="status" defaultValue={f.status ?? ""} aria-label="Status" className={sel}>
           <option value="">All statuses</option>
@@ -145,7 +154,7 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
         <div className="col-span-2 flex items-center gap-2 sm:col-span-1 lg:col-span-4">
           <button type="submit" className="btn-secondary h-9 px-3 text-[13px]">Search</button>
           {filtered && (
-            <Link href={archived ? "/admin/leads?archived=1" : "/admin/leads"} className="text-[13px] text-muted hover:text-fg">
+            <Link href={`/admin/leads?${filtersToQuery({ kind: f.kind, archived: f.archived })}`} className="text-[13px] text-muted hover:text-fg">
               Clear filters
             </Link>
           )}
@@ -154,7 +163,7 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
 
       {rows.length === 0 ? (
         <div className="rounded-lg border border-line bg-ink-900">
-          <EmptyState title={filtered ? "No leads match these filters" : archived ? "No archived leads" : "No leads yet"} description={filtered ? "Try removing a filter or widening the date range." : "Enquiries submitted through the website forms appear here automatically."} />
+          <EmptyState title={filtered ? `No ${candidate ? "candidates" : "leads"} match these filters` : archived ? `No archived ${candidate ? "candidates" : "leads"}` : candidate ? "No job candidates yet" : "No leads yet"} description={filtered ? "Try removing a filter or widening the date range." : candidate ? "Job applications submitted through the careers pages appear here automatically." : "Enquiries submitted through the website forms appear here automatically."} />
         </div>
       ) : (
         <>
@@ -172,7 +181,7 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
                   </th>
                 )}
                 <th className={th}>Lead</th>
-                <th className={th}>Interest</th>
+                <th className={th}>{candidate ? "Role applied for" : "Interest"}</th>
                 <th className={th}>Country</th>
                 <th className={th}>Budget</th>
                 <th className={th}>Source</th>
@@ -196,7 +205,7 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
                     </Link>
                     <span className="block truncate text-xs text-dim">{[l.company, l.email].filter(Boolean).join(" · ")}</span>
                   </td>
-                  <td className={`${td} max-w-[200px] truncate text-muted`}>{l.product ?? l.service ?? "—"}</td>
+                  <td className={`${td} max-w-[200px] truncate text-muted`}>{candidate ? String((l.extra && typeof l.extra === "object" && !Array.isArray(l.extra) ? (l.extra as Record<string, unknown>)["Role applied for"] ?? (l.extra as Record<string, unknown>).job : null) ?? l.service ?? "—") : l.product ?? l.service ?? "—"}</td>
                   <td className={`${td} text-muted`}>{l.country ?? "—"}</td>
                   <td className={`${td} whitespace-nowrap text-muted`}>{l.budget ?? "—"}</td>
                   <td className={`${td} max-w-[140px] truncate text-muted`}>{l.source ?? "—"}</td>
