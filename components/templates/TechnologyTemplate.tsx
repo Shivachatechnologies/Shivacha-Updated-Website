@@ -5,7 +5,7 @@ import { techCategories } from "@/data/technologies";
 import { pick, productsForTechnology, relatedInsights, servicesForTechnology, teamsForTechnology } from "@/lib/relations";
 import { PageHero } from "@/components/sections/PageHero";
 import { CheckList, PointsGrid, RelatedSection, TechGrid } from "@/components/sections/blocks";
-import { TechOrbit } from "@/components/graphics/TechOrbit";
+import { DivisionArt } from "@/components/graphics/DivisionArt";
 import { CTABand } from "@/components/sections/CTABand";
 import { DivisionBadge, LinkButton, Section, SectionHeader } from "@/components/ui/primitives";
 import { toInsightItem, toProductItem, toServiceItem, toTeamItem } from "./mappers";
@@ -32,7 +32,7 @@ export function TechnologyTemplate({ tech }: { tech: Technology }) {
         }
         title={`${tech.name} at Shivacha`}
         lede={tech.summary}
-        aside={<TechOrbit tech={tech} pairs={pairs} />}
+        aside={<DivisionArt division={tech.divisions[0] ?? "digital"} topic={`${tech.name} engineering`} priority />}
       >
         <LinkButton href={`/start-a-project?technology=${tech.slug}`} track={`cta:tech-${tech.slug}`}>
           Start a {tech.name} project
