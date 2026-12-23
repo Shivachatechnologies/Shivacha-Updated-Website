@@ -159,7 +159,7 @@ export function LaunchModel() {
 
         <div id="white-label-advantage">
           <h3 className="text-[1.45rem] font-medium tracking-[-0.025em] text-fg">Why build everything from zero?</h3>
-          <table className="mt-6 w-full border-y border-line text-left text-[14.5px]">
+          <div className="mt-6 overflow-x-auto"><table className="w-full min-w-[560px] border-y border-line text-left text-[14.5px]">
             <caption className="sr-only">Building from zero compared with a Shivacha white-label foundation</caption>
             <thead>
               <tr className="border-b border-line">
@@ -181,7 +181,7 @@ export function LaunchModel() {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         </div>
       </div>
     </Section>
