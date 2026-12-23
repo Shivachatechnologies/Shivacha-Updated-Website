@@ -23,7 +23,7 @@ export function Logo({ className, size = "md" }: { className?: string; size?: "m
       {(["dark", "light"] as const).map((t) => (
         <Image
           key={t}
-          src={t === "dark" ? "/brand/shivacha-logo.svg?v=4" : "/brand/shivacha-logo-dark.svg?v=4"}
+          src={t === "dark" ? "/brand/shivacha-logo.svg?v=5" : "/brand/shivacha-logo-dark.svg?v=5"}
           alt="Shivacha Technologies"
           width={lg ? 211 : 151}
           height={lg ? 56 : 40}
