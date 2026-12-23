@@ -156,7 +156,7 @@ const groupBadge = (g: ShellNavGroup, badges: Record<string, number>) => g.items
 
 function NavBadge({ n, ai }: { n: number; ai?: boolean }) {
   if (!n) return null;
-  return <span className={cn("ml-auto min-w-5 rounded-full px-1.5 text-center font-mono text-[10px] leading-[18px] font-semibold tabular-nums", ai ? "bg-violet-500/25 text-violet-200" : "bg-amber-400/20 text-amber-200")}>{n > 99 ? "99+" : n}</span>;
+  return <span className={cn("ml-auto min-w-5 rounded-full px-1.5 text-center font-mono text-[10px] leading-[18px] font-semibold tabular-nums", ai ? "bg-blue-500/25 text-blue-200" : "bg-amber-400/20 text-amber-200")}>{n > 99 ? "99+" : n}</span>;
 }
 
 function ExpandedNav({ groups, activeHref, badges, aiRunning }: { groups: ShellNavGroup[]; activeHref?: string; badges: Record<string, number>; aiRunning: number }) {
@@ -177,11 +177,11 @@ function ExpandedNav({ groups, activeHref, badges, aiRunning }: { groups: ShellN
                     aria-current={on ? "page" : undefined}
                     className={cn(
                       "group/item relative flex items-center gap-2.5 rounded-md py-[7px] pr-2 pl-2.5 text-[13px] transition-colors",
-                      on ? (ai ? "bg-violet-500/[0.14] font-medium text-white" : "bg-white/[0.07] font-medium text-white") : "text-[#a3aec2] hover:bg-white/[0.04] hover:text-white",
+                      on ? (ai ? "bg-blue-500/[0.14] font-medium text-white" : "bg-white/[0.07] font-medium text-white") : "text-[#a3aec2] hover:bg-white/[0.04] hover:text-white",
                     )}
                   >
-                    {on && <span aria-hidden className={cn("absolute top-1.5 bottom-1.5 w-[3px]", nested ? "-left-[10px] rounded-full" : "-left-2.5 rounded-r-full", ai ? "bg-violet-400" : "bg-brand-blue")} />}
-                    <AdminIcon name={it.icon} className={cn("size-[15px] shrink-0", on ? (ai ? "text-violet-300" : "text-brand-sky") : "text-[#7d889c] group-hover/item:text-[#c9d2e0]")} />
+                    {on && <span aria-hidden className={cn("absolute top-1.5 bottom-1.5 w-[3px]", nested ? "-left-[10px] rounded-full" : "-left-2.5 rounded-r-full", ai ? "bg-blue-400" : "bg-brand-blue")} />}
+                    <AdminIcon name={it.icon} className={cn("size-[15px] shrink-0", on ? (ai ? "text-blue-300" : "text-brand-sky") : "text-[#7d889c] group-hover/item:text-[#c9d2e0]")} />
                     <span className="truncate">{it.label}</span>
                     <NavBadge n={badges[it.href] ?? 0} ai={ai} />
                   </Link>
@@ -193,11 +193,11 @@ function ExpandedNav({ groups, activeHref, badges, aiRunning }: { groups: ShellN
         if (!g.title || g.title === "Overview") return <div key={g.title ?? gi}>{list}</div>;
         const n = groupBadge(g, badges);
         return (
-          <details key={g.title} open={hasActive || undefined} className={cn("group/nav", ai && "os-ai-group my-1.5 rounded-lg border border-violet-400/15 bg-gradient-to-b from-violet-500/[0.07] to-transparent px-1 pb-0.5")}>
-            <summary className={cn("flex cursor-pointer list-none items-center gap-2 rounded-md px-2 py-1.5 select-none [&::-webkit-details-marker]:hidden", ai ? "text-violet-200 hover:text-white" : "text-[#93a0b5] hover:text-white")}>
+          <details key={g.title} open={hasActive || undefined} className={cn("group/nav", ai && "os-ai-group my-1.5 rounded-lg border border-blue-400/15 bg-gradient-to-b from-blue-500/[0.07] to-transparent px-1 pb-0.5")}>
+            <summary className={cn("flex cursor-pointer list-none items-center gap-2 rounded-md px-2 py-1.5 select-none [&::-webkit-details-marker]:hidden", ai ? "text-blue-200 hover:text-white" : "text-[#93a0b5] hover:text-white")}>
               {ai ? <Sparkles className="size-[15px] shrink-0" aria-hidden /> : g.icon ? <AdminIcon name={g.icon} className="size-[15px] shrink-0 opacity-80" /> : null}
               <span className={cn("text-[12.5px] font-medium", ai && "font-semibold tracking-[0.01em]")}>{g.title}</span>
-              {ai && aiRunning > 0 && <span className="os-pulse size-1.5 rounded-full bg-violet-300" aria-label={`${aiRunning} agents running`} />}
+              {ai && aiRunning > 0 && <span className="os-pulse size-1.5 rounded-full bg-blue-300" aria-label={`${aiRunning} agents running`} />}
               {n > 0 && <span className="ml-auto group-open/nav:hidden"><NavBadge n={n} ai={ai} /></span>}
               <ChevronRight className={cn("size-3 shrink-0 transition-transform group-open/nav:rotate-90", n > 0 ? "group-open/nav:ml-auto" : "ml-auto")} aria-hidden />
             </summary>
@@ -246,11 +246,11 @@ function CollapsedNav({ groups, activeHref, badges, aiRunning }: { groups: Shell
           const n = groupBadge(g, badges);
           return (
             <li key={g.title} onMouseEnter={(ev) => open(e.gi, ev.currentTarget)} onMouseLeave={close}>
-              <Link href={g.items[0]!.href} aria-label={g.title} onFocus={(ev) => open(e.gi, ev.currentTarget)} onBlur={close} className={cn("relative flex h-10 w-full items-center justify-center rounded-md transition-colors", on ? (ai ? "bg-violet-500/20 text-violet-100" : "bg-white/[0.08] text-white") : ai ? "text-violet-300 hover:bg-violet-500/15" : "text-[#8b97ab] hover:bg-white/[0.05] hover:text-white", ai && "ring-1 ring-violet-400/25")}>
-                {on && <span aria-hidden className={cn("absolute top-2 bottom-2 -left-2.5 w-[3px] rounded-r-full", ai ? "bg-violet-400" : "bg-brand-blue")} />}
+              <Link href={g.items[0]!.href} aria-label={g.title} onFocus={(ev) => open(e.gi, ev.currentTarget)} onBlur={close} className={cn("relative flex h-10 w-full items-center justify-center rounded-md transition-colors", on ? (ai ? "bg-blue-500/20 text-blue-100" : "bg-white/[0.08] text-white") : ai ? "text-blue-300 hover:bg-blue-500/15" : "text-[#8b97ab] hover:bg-white/[0.05] hover:text-white", ai && "ring-1 ring-blue-400/25")}>
+                {on && <span aria-hidden className={cn("absolute top-2 bottom-2 -left-2.5 w-[3px] rounded-r-full", ai ? "bg-blue-400" : "bg-brand-blue")} />}
                 <AdminIcon name={g.icon ?? g.items[0]!.icon} className="size-[18px]" />
-                {ai && aiRunning > 0 && <span className="os-pulse absolute right-1.5 bottom-1.5 size-1.5 rounded-full bg-violet-300" aria-hidden />}
-                {n > 0 && <span className={cn("absolute top-1.5 right-1.5 size-2 rounded-full", ai ? "bg-violet-300" : "bg-amber-400")} aria-hidden />}
+                {ai && aiRunning > 0 && <span className="os-pulse absolute right-1.5 bottom-1.5 size-1.5 rounded-full bg-blue-300" aria-hidden />}
+                {n > 0 && <span className={cn("absolute top-1.5 right-1.5 size-2 rounded-full", ai ? "bg-blue-300" : "bg-amber-400")} aria-hidden />}
               </Link>
             </li>
           );
@@ -265,7 +265,7 @@ function CollapsedNav({ groups, activeHref, badges, aiRunning }: { groups: Shell
           style={{ top: Math.min(fly.top - 6, (typeof window !== "undefined" ? window.innerHeight : 800) - (flyGroup.items.length * 34 + 52)) }}
           className="fixed left-[64px] z-50 w-56 rounded-lg border border-white/10 bg-[#0b1626] p-1.5 shadow-[0_18px_40px_-12px_rgb(0_0_0/0.6)]"
         >
-          <p className={cn("px-2 pt-1 pb-1.5 font-mono text-[10px] tracking-[0.14em] uppercase", flyGroup.title === AI_GROUP ? "text-violet-300" : "text-dim")}>{flyGroup.title}</p>
+          <p className={cn("px-2 pt-1 pb-1.5 font-mono text-[10px] tracking-[0.14em] uppercase", flyGroup.title === AI_GROUP ? "text-blue-300" : "text-dim")}>{flyGroup.title}</p>
           {flyGroup.items.map((it) => (
             <Link key={it.href} role="menuitem" href={it.href} onClick={() => setFly(null)} className={cn("flex items-center gap-2.5 rounded-md px-2 py-[7px] text-[13px]", it.href === activeHref ? "bg-white/[0.08] text-white" : "text-[#a3aec2] hover:bg-white/[0.05] hover:text-white")}>
               <AdminIcon name={it.icon} className="size-[15px] shrink-0" />
@@ -383,7 +383,7 @@ function HealthDot({ status }: { status: ShellProps["status"] }) {
 function AIIndicator({ running, pending, connected }: { running: number; pending: number; connected: boolean }) {
   const label = !connected ? "AI provider not connected" : running ? `${running} agent run${running === 1 ? "" : "s"} in progress` : pending ? `${pending} AI action${pending === 1 ? "" : "s"} awaiting approval` : "AI workforce idle";
   return (
-    <Link href={pending ? "/admin/ai/approvals" : "/admin/ai"} className={cn("relative hidden h-9 items-center gap-1.5 rounded-md border px-2.5 text-[12px] font-medium transition-colors sm:flex", running ? "border-violet-500/40 bg-violet-500/[0.07] text-violet-800" : "border-line text-muted hover:border-line-strong hover:text-fg")} aria-label={label} title={label}>
+    <Link href={pending ? "/admin/ai/approvals" : "/admin/ai"} className={cn("relative hidden h-9 items-center gap-1.5 rounded-md border px-2.5 text-[12px] font-medium transition-colors sm:flex", running ? "border-blue-500/40 bg-blue-500/[0.07] text-blue-800" : "border-line text-muted hover:border-line-strong hover:text-fg")} aria-label={label} title={label}>
       <Bot className="size-4" aria-hidden />
       {running > 0 ? (
         <>
@@ -393,7 +393,7 @@ function AIIndicator({ running, pending, connected }: { running: number; pending
       ) : pending > 0 ? (
         <span className="rounded bg-amber-500/15 px-1 font-mono text-[10.5px] text-amber-800 tabular-nums">{pending}</span>
       ) : (
-        <span className={cn("size-1.5 rounded-full", connected ? "bg-violet-500" : "bg-dim")} aria-hidden />
+        <span className={cn("size-1.5 rounded-full", connected ? "bg-blue-500" : "bg-dim")} aria-hidden />
       )}
     </Link>
   );
