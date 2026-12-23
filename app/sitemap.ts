@@ -7,11 +7,10 @@ export const revalidate = 3600;
 
 /** Built-in routes plus published CMS content; URLs marked noindex in the SEO module are left out. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const now = new Date().toISOString();
   const [seo, entries, svc, prod, posts, cases, pages, help] = await Promise.all([getSeoSettings(), getSeoEntries(), getCmsServices(), getCmsProducts(), getCmsPosts(), getCmsCaseStudies(), getCmsPageSlugs(), getHelpArticles()]);
   if (!seo.allowIndexing) return [];
   const iso = (d: Date | string) => new Date(d).toISOString();
-  const routes = new Map(allRoutes().map((r) => [r.path, { path: r.path, priority: r.priority, lastModified: r.lastModified ?? now }]));
+  const routes = new Map<string, { path: string; priority: number; lastModified?: string }>(allRoutes().map((r) => [r.path, { path: r.path, priority: r.priority, lastModified: r.lastModified }]));
   const add = (path: string, priority: number, updated: Date | string) => routes.set(path, { path, priority: routes.get(path)?.priority ?? priority, lastModified: iso(updated) });
   svc.forEach((s) => add(`/services/${s.slug}`, 0.8, s.updatedAt));
   prod.forEach((p) => add(`/products/${p.slug}`, 0.8, p.updatedAt));
@@ -24,8 +23,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     .filter((r) => !entries[r.path]?.noindex)
     .map((r) => ({
       url: `${siteConfig.url}${r.path === "/" ? "" : r.path}`,
-      lastModified: r.lastModified,
-      changeFrequency: r.priority >= 0.8 ? "weekly" : "monthly",
-      priority: r.priority,
+      ...(r.lastModified ? { lastModified: r.lastModified } : {}),
     }));
 }
