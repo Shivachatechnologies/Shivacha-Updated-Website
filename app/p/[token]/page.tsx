@@ -44,7 +44,7 @@ export default async function SharedProposal({ params }: { params: Promise<{ tok
   const lines = (s: string) => s.split("\n").map((x) => x.trim()).filter(Boolean);
   const sections: [string, string, boolean][] = [["Scope of work", c.scope, false], ["Deliverables", c.deliverables, true], ["Timeline", c.timeline, true], ["Milestones", c.milestones, true], ["Assumptions", c.assumptions, true], ["Payment schedule", c.paymentSchedule, true], ["Terms", c.terms, true]];
   return (
-    <main className="min-h-screen bg-[#f6f8fb] px-4 py-10 text-[#0b1424]">
+    <main className="min-h-screen bg-[#f2f8ff] px-4 py-10 text-[#141414]">
       <article className="mx-auto max-w-3xl rounded-xl border border-[#dfe4ec] bg-white p-6 shadow-sm sm:p-10">
         <header className="border-b border-[#e6eaf0] pb-6">
           <p className="text-sm font-semibold">{siteConfig.name}</p>
