@@ -60,7 +60,7 @@ export function WorldOpsMap({ markets, hasData, unmapped }: { markets: MapMarket
       <div className="relative min-w-0">
         <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label="World map of Shivacha operating markets">
           <path d={paths["#"]} fill="#1d3150" />
-          {markets.map((m) => paths[m.code] && <path key={m.key} d={paths[m.code]} fill={hover === m.key ? "#5cc8ff" : "#2f6fb5"} className="transition-[fill] duration-200" />)}
+          {markets.map((m) => paths[m.code] && <path key={m.key} d={paths[m.code]} fill={hover === m.key ? "#66bfff" : "#0073cc"} className="transition-[fill] duration-200" />)}
           {markets.map((m) => {
             const x = px(m.at[1]);
             const y = py(m.at[0]);
@@ -69,9 +69,9 @@ export function WorldOpsMap({ markets, hasData, unmapped }: { markets: MapMarket
             const on = hover === m.key;
             return (
               <g key={m.key} onMouseEnter={() => setHover(m.key)} onMouseLeave={() => setHover(null)} className="cursor-pointer">
-                <circle cx={x} cy={y} r={r} fill="#5cc8ff" className="os-ping" style={{ animationDelay: `${(m.at[1] + 180) * 8}ms` }} />
+                <circle cx={x} cy={y} r={r} fill="#66bfff" className="os-ping" style={{ animationDelay: `${(m.at[1] + 180) * 8}ms` }} />
                 <circle cx={x} cy={y} r={r + 7} fill="transparent" />
-                <circle cx={x} cy={y} r={r} fill={on ? "#ffffff" : "#5cc8ff"} stroke="#07111f" strokeWidth="1.5" />
+                <circle cx={x} cy={y} r={r} fill={on ? "#ffffff" : "#66bfff"} stroke="#07111f" strokeWidth="1.5" />
                 <text x={x + r + 4} y={y + 3.5} fontSize="10.5" fill={on ? "#ffffff" : "#9fb4cf"} fontFamily="var(--font-mono)" className="pointer-events-none select-none">
                   {m.name}
                 </text>
@@ -112,7 +112,7 @@ export function WorldOpsMap({ markets, hasData, unmapped }: { markets: MapMarket
             const row = (
               <>
                 <span className="flex min-w-0 items-center gap-2">
-                  <span className={cn("size-1.5 shrink-0 rounded-full", m.leads + m.clients + m.openDeals ? "bg-[#5cc8ff]" : "bg-[#35507a]")} />
+                  <span className={cn("size-1.5 shrink-0 rounded-full", m.leads + m.clients + m.openDeals ? "bg-[#66bfff]" : "bg-[#35507a]")} />
                   <span className="truncate text-[12.5px] text-[#dfe6f1]">{m.name}</span>
                   <span suppressHydrationWarning className="hidden font-mono text-[10px] text-[#6f7b90] sm:inline">{localTime(m.tz)}</span>
                 </span>
