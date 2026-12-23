@@ -5,8 +5,9 @@ import path from "node:path";
 
 /**
  * Business document storage (contracts, proposals, receipts, ticket attachments).
- * - Production: Vercel Blob under an unguessable key. The blob URL is stored server-side only; downloads always go
- *   through an authenticated route that re-checks permissions (admin) or tenant ownership (client portal).
+ * - Production: Vercel Blob with PRIVATE access (falls back to an unguessable public key only if the
+ *   store does not support private blobs). Downloads always go through an authenticated route that
+ *   re-checks permissions (admin) or tenant ownership (client portal).
  * - Development: files are written to .data/documents (git-ignored, never publicly served).
  */
 export const MAX_DOCUMENT_BYTES = 4 * 1024 * 1024; // stays under Vercel's 4.5 MB request limit
@@ -56,8 +57,14 @@ export async function storeDocument(buf: Buffer, mime: string, ext: string): Pro
   const mode = documentStorageMode();
   if (mode === "blob") {
     const { put } = await import("@vercel/blob");
-    const r = await put(`documents/${id}`, buf, { access: "public", contentType: mime, addRandomSuffix: true });
-    return { key: r.pathname, url: r.url };
+    try {
+      const r = await put(`documents/${id}`, buf, { access: "private", contentType: mime, addRandomSuffix: true });
+      return { key: `private:${r.pathname}`, url: r.url };
+    } catch (e) {
+      console.warn("[documents] private blob unavailable, using unguessable key", (e as Error).message);
+      const r = await put(`documents/${id}`, buf, { access: "public", contentType: mime, addRandomSuffix: true });
+      return { key: r.pathname, url: r.url };
+    }
   }
   if (mode === "local") {
     await mkdir(LOCAL_DIR, { recursive: true });
@@ -70,6 +77,12 @@ export async function storeDocument(buf: Buffer, mime: string, ext: string): Pro
 /** Reads a stored document for an authorised download. */
 export async function readDocument(doc: { key: string; url: string }): Promise<Buffer> {
   if (doc.key.startsWith("local/")) return readFile(path.join(LOCAL_DIR, path.basename(doc.key)));
+  if (doc.key.startsWith("private:")) {
+    const { get } = await import("@vercel/blob");
+    const r = await get(doc.key.slice("private:".length), { access: "private", useCache: false });
+    if (!r || r.statusCode !== 200 || !r.stream) throw new Error("File not found in storage");
+    return Buffer.from(await new Response(r.stream).arrayBuffer());
+  }
   const res = await fetch(doc.url, { cache: "no-store", signal: AbortSignal.timeout(15000) });
   if (!res.ok) throw new Error(`Storage responded ${res.status}`);
   return Buffer.from(await res.arrayBuffer());
