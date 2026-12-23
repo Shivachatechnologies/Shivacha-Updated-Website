@@ -2,7 +2,7 @@ import { faqs } from "./_helpers";
 
 export const generalFaqs = faqs([
   ["What is Shivacha Technologies?", "Shivacha Technologies is a global technology development and engineering partner headquartered in Gurgaon, India, with offices in Dallas (USA) and London (UK). It operates through Shivacha Technologies Solution Private Limited (India), Shivacha Technologies LLC (USA) and Shivacha Technologies Limited (UK)."],
-  ["What does Shivacha do?", "Shivacha Technologies helps companies launch production-ready Web3, digital asset, FinTech, AI and cloud products faster. It offers white-label platforms (crypto exchanges, crypto wallets, P2P trading, neobanks, crypto card infrastructure, payment gateways, RWA tokenization, DeFi and AI agent platforms), custom engineering and dedicated development teams."],
+  ["What does Shivacha do?", "Shivacha Technologies engineers and operates platforms for digital finance and intelligent enterprise: digital banks and branded cards, enterprise AI systems, stablecoin payments, tokenized assets, exchanges and wallets — alongside custom engineering and dedicated senior teams."],
   ["How long does a white-label platform take to implement?", "Typical software implementation ranges from one to six weeks depending on the product and the depth of customization — for example, a white-label crypto wallet in two to three weeks or a white-label crypto exchange in three to four weeks for a defined configuration. Licences, banking and card-issuer onboarding, custody and liquidity agreements and audits are separate and may take longer."],
   ["Where is Shivacha based?", "Shivacha Technologies is headquartered in Gurgaon, India, with offices in Dallas and London. We work with companies across North America, Europe, the Middle East, Africa and Asia-Pacific."],
   ["What engagement models do you offer?", "Fixed-scope projects, time-and-materials delivery, dedicated teams and pods, product squads and managed engineering with service levels. We recommend a model based on how well-defined your requirements are."],
@@ -17,9 +17,9 @@ export const generalFaqs = faqs([
   ["Which technologies does Shivacha use?", "Common choices include TypeScript, React and Next.js, Node.js, Python, Go, Rust, Solidity, PostgreSQL, Kubernetes and the major clouds (AWS, Azure, Google Cloud). The stack is chosen per project to fit your team and constraints."],
   ["How much does a project cost?", "Shivacha does not publish fixed prices, because cost depends on scope, integrations, compliance and team. You can get an indicative timeline and team shape from the project estimator, and a written estimate after a short discovery call."],
   ["How long does a typical project take?", "MVPs commonly take 8–14 weeks; regulated FinTech or institutional Web3 platforms usually take four to nine months. Timelines are confirmed after discovery."],
-  ["Can we hire dedicated developers?", "Yes. You can hire dedicated blockchain, Web3, Solidity, AI, FinTech, React, Node.js and Python developers or a full squad. You interview every engineer before they join."],
+  ["Can we hire dedicated developers?", "Yes. Dedicated senior teams and product squads are available across blockchain, AI, FinTech and cloud engineering. Every engineer is interviewed and approved by your team before joining."],
   ["Do you work with agencies?", "Yes. Shivacha offers white-label development for agencies and consultancies, under NDA and without contacting your clients."],
-  ["How do we start?", "Start a project, book a call or message the sales team on WhatsApp. We begin with a discovery conversation, then propose scope, team and approach."],
+  ["How do we start?", "Start a project, book a call or contact our team. We begin with a discovery conversation, then propose scope, team and approach."],
 ]);
 
 export const contactFaqs = faqs([
