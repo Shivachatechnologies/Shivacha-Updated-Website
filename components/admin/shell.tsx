@@ -123,7 +123,7 @@ export function AdminShell({ groups, user, status, badges, quickCreate, initialC
         <StatusStrip status={status} />
       </header>
 
-      <main id="admin-main" className="mx-auto w-full max-w-[1480px] px-4 py-6 sm:px-6 lg:py-7">{children}</main>
+      <main id="admin-main" className="mx-auto w-full min-w-0 max-w-[1480px] px-3 py-5 sm:px-6 sm:py-6 lg:py-7 xl:px-8 2xl:max-w-[1680px]">{children}</main>
     </div>
   );
 }
