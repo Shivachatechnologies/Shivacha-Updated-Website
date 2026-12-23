@@ -71,12 +71,12 @@ function Chip({ children, className }: { children: ReactNode; className?: string
 
 const LAYERS: { icon: LucideIcon; name: string; items: string[]; color: string }[] = [
   { icon: Users, name: "Users", items: ["Customers", "Operators", "Partners"], color: "#9aa5b8" },
-  { icon: AppWindow, name: "Applications", items: ["Web", "iOS", "Android", "Admin"], color: "#5cc8ff" },
-  { icon: Bot, name: "AI agents", items: ["Assistants", "Agents", "Evals", "Approvals"], color: "#8b93ff" },
+  { icon: AppWindow, name: "Applications", items: ["Web", "iOS", "Android", "Admin"], color: "#66bfff" },
+  { icon: Bot, name: "AI agents", items: ["Assistants", "Agents", "Evals", "Approvals"], color: "#0073cc" },
   { icon: Webhook, name: "API & orchestration", items: ["REST", "GraphQL", "Events", "Webhooks"], color: "#0195ff" },
-  { icon: Landmark, name: "FinTech & payments", items: ["Ledger", "Cards", "Payouts", "KYC"], color: "#14c8b0" },
-  { icon: Link2, name: "Blockchain & assets", items: ["Wallets", "Contracts", "Indexer"], color: "#22d3ee" },
-  { icon: Cloud, name: "Cloud infrastructure", items: ["Kubernetes", "Databases", "Observability"], color: "#6ea8ff" },
+  { icon: Landmark, name: "FinTech & payments", items: ["Ledger", "Cards", "Payouts", "KYC"], color: "#0195ff" },
+  { icon: Link2, name: "Blockchain & assets", items: ["Wallets", "Contracts", "Indexer"], color: "#33aaff" },
+  { icon: Cloud, name: "Cloud infrastructure", items: ["Kubernetes", "Databases", "Observability"], color: "#33aaff" },
 ];
 
 export function EcosystemVisual({ className }: { className?: string }) {
@@ -104,8 +104,8 @@ export function EcosystemVisual({ className }: { className?: string }) {
       </div>
       <div className="mt-4 grid gap-1 rounded-xl border border-white/[0.07] bg-black/20 p-3 font-mono text-[10.5px] leading-relaxed text-white/60">
         <p><span className="text-emerald-400">●</span> payment.captured → ledger.posted</p>
-        <p><span className="text-[#8b93ff]">●</span> agent.run → approval.requested</p>
-        <p className="truncate"><span className="text-[#22d3ee]">●</span> tx.confirmed · indexer.synced → api.cache.updated</p>
+        <p><span className="text-[#0073cc]">●</span> agent.run → approval.requested</p>
+        <p className="truncate"><span className="text-[#33aaff]">●</span> tx.confirmed · indexer.synced → api.cache.updated</p>
       </div>
     </Frame>
   );
@@ -187,7 +187,7 @@ export function FintechFlowVisual({ className }: { className?: string }) {
     <Frame title="Payment · pay_8F2k" label="FinTech payment flow: client, API, identity, risk, gateway, ledger and settlement with a balanced ledger entry" className={className} status={<StatusPill tone="ok">Captured</StatusPill>}>
       <div className="grid gap-4 @lg:grid-cols-[1fr_1.05fr]">
         <div className="flex gap-3">
-          <Rail color="#14c8b0" />
+          <Rail color="#0195ff" />
           <ol className="min-w-0 flex-1 space-y-1.5">
             {PAY_STEPS.map((s) => (
               <li key={s.name} className="flex items-center gap-2.5 rounded-lg border border-line px-2.5 py-1.5">
@@ -259,7 +259,7 @@ export function Web3PipelineVisual({ className }: { className?: string }) {
     <Frame title="Contract events · EVM network" label="Web3 pipeline: wallet, smart contract, blockchain, indexer, API and application, with blocks and contract events" className={className} status={<StatusPill tone="ok">Indexer in sync</StatusPill>}>
       <div className="grid gap-4 @lg:grid-cols-[1fr_1.05fr]">
         <div className="flex gap-3">
-          <Rail color="#22d3ee" />
+          <Rail color="#33aaff" />
           <ol className="min-w-0 flex-1 space-y-1.5">
             {W3_STEPS.map((s) => (
               <li key={s.name} className="flex items-center gap-2.5 rounded-lg border border-line px-2.5 py-1.5">
