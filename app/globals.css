@@ -131,28 +131,29 @@
 
 [data-theme="light"] {
   color-scheme: light;
-  --btn-bg: #0b1424;
+  /* Exact logo colours: blue #0195FF, wordmark black #141414, white.
+     Surfaces are tints of the logo blue, text is the logo black. */
+  --btn-bg: #0195ff;
   --btn-fg: #ffffff;
-  --btn-bg-hover: #0068b3;
-  --color-ink-950: #f6f8fb;
+  --btn-bg-hover: #0073cc;
+  --color-ink-950: #f2f8ff;
   --color-ink-900: #ffffff;
-  --color-ink-850: #eef2f7;
-  --color-ink-800: #e6ecf4;
-  --color-ink-700: #d8e1ec;
-  --color-ink-600: #c5d1e0;
-  --color-fg: #0b1424;
-  --color-muted: #475569;
-  --color-dim: #5b6678;
-  --color-tint: #0b1424;
-  --color-line: rgb(11 20 36 / 0.09);
-  --color-line-strong: rgb(11 20 36 / 0.16);
-  /* Accents darkened for AA text contrast on light surfaces */
-  --color-brand-300: #0068b3;
-  --color-brand-blue: #0068b3;
-  --color-brand-indigo: #005fa8;
-  --color-brand-cyan: #0068b3;
-  --color-brand-teal: #0068b3;
-  --color-brand-sky: #0068b3;
+  --color-ink-850: #e6f3ff;
+  --color-ink-800: #d6ebff;
+  --color-ink-700: #b8dcff;
+  --color-ink-600: #8fc9ff;
+  --color-fg: #141414;
+  --color-muted: #3d4a57;
+  --color-dim: #5a6a78;
+  --color-tint: #141414;
+  --color-line: rgb(1 149 255 / 0.14);
+  --color-line-strong: rgb(1 149 255 / 0.28);
+  --color-brand-300: #0073cc;
+  --color-brand-blue: #0195ff;
+  --color-brand-indigo: #0073cc;
+  --color-brand-cyan: #0195ff;
+  --color-brand-teal: #0195ff;
+  --color-brand-sky: #33aaff;
 }
 
 [data-theme="light"] .card {
@@ -352,13 +353,13 @@ body {
     background:
       radial-gradient(60% 80% at 85% 0%, rgb(1 149 255 / 0.28), transparent 60%),
       radial-gradient(50% 60% at 0% 100%, rgb(51 170 255 / 0.12), transparent 60%),
-      #04101f;
+      #101418;
   }
   .scene {
     background:
       radial-gradient(70% 60% at 80% 10%, var(--scene-a, rgb(1 149 255 / 0.45)), transparent 60%),
       radial-gradient(60% 60% at 10% 90%, var(--scene-b, rgb(51 170 255 / 0.25)), transparent 60%),
-      linear-gradient(160deg, #0a1a33, #050c18);
+      linear-gradient(160deg, #141414, #0a0d10);
   }
   .float-card {
     @apply rounded-xl border border-white/10 bg-[#0d1b2e]/95 shadow-[0_24px_60px_-20px_rgb(0_0_0/0.7)];
