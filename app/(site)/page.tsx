@@ -6,6 +6,7 @@ import { services } from "@/data/services";
 import { technologies } from "@/data/technologies";
 import { industries } from "@/data/industries";
 import { insights } from "@/data/insights";
+import { caseStudies } from "@/data/caseStudies";
 import { siteConfig } from "@/data/siteConfig";
 import { buildMetadata } from "@/lib/seo";
 import { withSeo } from "@/lib/cms/seo";
@@ -18,9 +19,9 @@ import { Cover } from "@/components/graphics/Cover";
 import { BookCallButton } from "@/components/leads/BookCall";
 
 export const generateMetadata = () => withSeo(buildMetadata({
-  title: "Shivacha Technology practices — Web3, FinTech, Digital Asset, AI & Cloud Infrastructure",
+  title: "Shivacha Technologies — FinTech, Enterprise AI, Web3 & Cloud Engineering",
   description:
-    "Shivacha engineers the systems behind digital finance, Web3 and intelligent technology: white-label crypto exchanges, wallets, neobanks, crypto card infrastructure, tokenization and AI agent platforms, plus custom engineering and dedicated teams.",
+    "Shivacha designs, builds and operates the platforms behind digital finance and intelligent enterprise: neobanks and branded cards, enterprise AI, stablecoin and tokenization infrastructure, plus custom engineering and dedicated teams.",
   path: "/",
 }));
 
@@ -73,7 +74,7 @@ export default function HomePage() {
             </div>
           </div>
           <figure className="relative overflow-hidden rounded-t-[28px] sm:rounded-[28px]">
-            <Image src="/photos/team-meeting.webp" alt="Shivacha engineers planning a platform launch with a client team" width={1600} height={900} priority sizes="100vw" className="aspect-[16/10] w-full object-cover sm:aspect-[21/9]" />
+            <Image src="/photos/team-meeting.webp" alt="Engineering team planning a platform launch" width={1600} height={900} priority sizes="100vw" className="aspect-[16/10] w-full object-cover sm:aspect-[21/9]" />
             <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#04101f]/70 via-transparent to-transparent" />
             <figcaption className="absolute right-4 bottom-4 left-4 flex flex-wrap items-end justify-between gap-3 sm:right-6 sm:bottom-6 sm:left-6">
               <span className="max-w-md text-lg leading-snug font-semibold text-white sm:text-2xl">Neobank · Branded Cards · Enterprise AI · Stablecoin · RWA Tokenization</span>
@@ -180,6 +181,61 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* PROOF — reference architectures, honestly labelled */}
+      <section className="bg-[#f6f8fb] py-16 sm:py-24" data-tone="plain">
+        <div className="container-x">
+          <div className="mb-10 grid gap-4 lg:grid-cols-2 lg:items-end">
+            <div>
+              <p className="eyebrow mb-3">Proof, not promises</p>
+              <h2 className="text-3xl font-semibold tracking-tight text-fg sm:text-5xl">See how we engineer, before you engage us.</h2>
+            </div>
+            <p className="lede lg:justify-self-end lg:text-right">
+              Our reference architectures show the design, controls and trade-offs behind each class of system. Client case studies are published only with verified client approval — never invented.
+            </p>
+          </div>
+          <div className="grid gap-4 md:grid-cols-3">
+            {caseStudies.slice(0, 3).map((c) => (
+              <Link key={c.slug} href={`/work/${c.slug}`} className="group flex flex-col rounded-3xl border border-line bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_-24px_rgb(1_149_255/0.35)] sm:p-7">
+                <span className="inline-flex w-fit rounded-full bg-brand-blue/10 px-3 py-1 text-[11.5px] font-semibold tracking-wide text-brand-blue uppercase">Reference architecture</span>
+                <span className="mt-5 text-xl leading-snug font-semibold tracking-tight text-fg">{c.title}</span>
+                <span className="mt-3 text-[14.5px] leading-relaxed text-muted">{c.summary}</span>
+                <span className="mt-auto pt-6 text-sm font-semibold text-brand-blue">Read the architecture →</span>
+              </Link>
+            ))}
+          </div>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <LinkButton href="/work" variant="secondary" track="cta:proof-work">All reference architectures</LinkButton>
+            <LinkButton href="/security" variant="secondary" track="cta:proof-security">Security &amp; governance</LinkButton>
+            <LinkButton href="/request-demo" track="cta:proof-demo">Request a live demo</LinkButton>
+          </div>
+        </div>
+      </section>
+
+      {/* DELIVERY PROCESS */}
+      <section className="bg-white py-16 sm:py-24" data-tone="plain">
+        <div className="container-x">
+          <div className="mb-10 max-w-3xl">
+            <p className="eyebrow mb-3">How we deliver</p>
+            <h2 className="text-3xl font-semibold tracking-tight text-fg sm:text-5xl">One accountable path, from first conversation to operations.</h2>
+          </div>
+          <ol className="grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
+            {[
+              ["01", "Discover", "We map the business outcome, constraints and regulatory context before any technology choice."],
+              ["02", "Architect", "Reference architecture, security model and delivery plan — reviewed with your team, in writing."],
+              ["03", "Build", "Senior engineers ship in short cycles, with demos you can test, not slideware."],
+              ["04", "Govern", "Human approval, least-privilege access and a complete audit trail on every critical action."],
+              ["05", "Operate", "We run, monitor and improve the platform with you. Your IP and cloud stay yours."],
+            ].map(([n, t, d]) => (
+              <li key={n} className="bg-white p-6 sm:p-7">
+                <span className="font-mono text-sm text-brand-blue">{n}</span>
+                <span className="mt-4 block text-lg font-semibold tracking-tight text-fg">{t}</span>
+                <span className="mt-2 block text-[14px] leading-relaxed text-muted">{d}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
       {/* GLOBAL DELIVERY */}
       <section data-theme="dark" className="relative overflow-hidden bg-[#04101f] text-fg">
         <Image src="/photos/skyline-night.webp" alt="" aria-hidden width={1600} height={900} sizes="100vw" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-35" />
@@ -222,22 +278,22 @@ export default function HomePage() {
           </div>
           <div className="min-w-0">
             <figure className="relative overflow-hidden rounded-[28px] border border-line">
-              <Image src="/photos/developers-review.webp" alt="Shivacha engineers reviewing a production system together" width={1200} height={800} sizes="(max-width: 1024px) 100vw, 600px" className="aspect-[3/2] w-full object-cover" loading="lazy" />
+              <Image src="/photos/developers-review.webp" alt="Engineers reviewing a production system together" width={1200} height={800} sizes="(max-width: 1024px) 100vw, 600px" className="aspect-[3/2] w-full object-cover" loading="lazy" />
               <figcaption className="absolute bottom-4 left-4 rounded-full bg-[#050c18]/55 px-3.5 py-1.5 text-[12.5px] font-semibold text-white backdrop-blur">
                 One organisation, end to end
               </figcaption>
             </figure>
-            <ul className="mt-4 grid grid-cols-2 border-t border-line sm:grid-cols-4">
+            <ul className="mt-4 grid grid-cols-2 border-t border-line">
               {[
-                [`${services.length}+`, "services", "/services"],
-                [products.length, "products", "/products"],
-                [`${technologies.length}+`, "technologies", "/technologies"],
-                [industries.length, "industries", "/industries"],
-              ].map(([v, l, h]) => (
-                <li key={String(l)}>
-                  <Link href={String(h)} className="flex flex-col px-1 py-4 transition-colors hover:text-brand-blue">
-                    <span className="text-2xl font-medium tracking-tight text-fg">{v}</span>
-                    <span className="text-xs text-muted">{l}</span>
+                ["Security & governance", "How we protect systems and data", "/security"],
+                ["Reference architectures", "Designs you can inspect today", "/work"],
+                ["Request a live demo", "See a platform working, not slides", "/request-demo"],
+                ["Start a conversation", "Speak with an architect, not a salesperson", "/book-a-meeting"],
+              ].map(([t, d, h]) => (
+                <li key={String(h)} className="border-b border-line">
+                  <Link href={String(h)} className="group flex h-full flex-col px-1 py-4">
+                    <span className="text-[15px] font-semibold tracking-tight text-fg transition-colors group-hover:text-brand-blue">{t} →</span>
+                    <span className="mt-1 text-[13px] text-muted">{d}</span>
                   </Link>
                 </li>
               ))}
