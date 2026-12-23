@@ -71,7 +71,7 @@ export function TalkToShivacha() {
             <div
               role="menu"
               aria-label="Talk to Shivacha"
-              className="absolute right-3 bottom-[calc(100%+12px)] w-[300px] sm:right-0 animate-[menu-in_.18s_ease-out] overflow-hidden rounded-2xl border border-line bg-ink-900 p-2 shadow-[0_30px_80px_-20px_rgb(0_0_0/0.45)]"
+              className="absolute right-3 bottom-[calc(100%+12px)] w-[min(300px,calc(100vw-1.5rem))] sm:right-0 animate-[menu-in_.18s_ease-out] overflow-hidden rounded-2xl border border-line bg-ink-900 p-2 shadow-[0_30px_80px_-20px_rgb(0_0_0/0.45)]"
             >
               <p className="px-3 pt-2 pb-3 text-sm text-muted">How would you like to start?</p>
               <MenuItem
