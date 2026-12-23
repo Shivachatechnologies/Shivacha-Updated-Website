@@ -4,7 +4,8 @@ import { ExternalLink, Plus } from "lucide-react";
 import { db } from "@/lib/db/client";
 import { requirePermission } from "@/lib/auth/session";
 import { RESOURCES, toFormValue, type Field, type Resource, type ResourceKey } from "@/lib/admin/resources";
-import { deleteResourceAction, duplicateResourceAction, saveResourceAction, setResourceStatusAction } from "@/lib/admin/resource-actions";
+import { deleteResourceAction, duplicateResourceAction, editBuiltInCaseStudyAction, saveResourceAction, setResourceStatusAction } from "@/lib/admin/resource-actions";
+import { caseStudies as builtInCaseStudies } from "@/data/caseStudies";
 import { Badge, CONTENT_TONE, EmptyState, PageHeader, Pagination, Panel, TableWrap, fmtDate, inputCls, label, labelCls, td, th } from "./ui";
 import { AutoSubmit, ConfirmButton, SubmitButton } from "./client";
 import { ActionForm, FieldError } from "./forms";
@@ -28,6 +29,9 @@ export async function ResourceListPage({ k, searchParams }: { k: ResourceKey; se
   const pages = Math.max(1, Math.ceil(total / PAGE));
   const optionLabel = (field: string, v: unknown) => r.fields.find((f) => f.name === field)?.options?.find(([o]) => o === v)?.[1] ?? String(v ?? "—");
   const qs = (p: number) => new URLSearchParams({ ...(q && { q }), ...(status && { status }), page: String(p) }).toString();
+  // Built-in website case studies live in code, not the CMS. Show them here so they can be
+  // opened for editing; editing creates a draft CMS copy with the same slug.
+  const cmsCaseSlugs = k === "case-studies" ? new Map((await db.caseStudy.findMany({ select: { id: true, slug: true, status: true } })).map((c) => [c.slug, c])) : null;
 
   return (
     <>
@@ -58,7 +62,7 @@ export async function ResourceListPage({ k, searchParams }: { k: ResourceKey; se
         <div className="rounded-lg border border-line bg-ink-900">
           <EmptyState
             title={q || status ? "Nothing matches" : `No ${r.title.toLowerCase()} in the CMS yet`}
-            description={q || status ? "Try a different search." : r.key === "services" || r.key === "products" || r.key === "blog" ? "The website currently shows its built-in content. Add an entry here to override it or create a new page, or run npm run db:import to copy the built-in content into the CMS." : undefined}
+            description={q || status ? "Try a different search." : r.key === "case-studies" ? "The website currently shows its built-in case studies below. Use Edit on any of them to copy it here as a draft, replace it with a real client case study, then publish. Or create a new one." : r.key === "services" || r.key === "products" || r.key === "blog" ? "The website currently shows its built-in content. Add an entry here to override it or create a new page, or run npm run db:import to copy the built-in content into the CMS." : undefined}
             action={<Link href={`/admin/${r.key}/new`} className="btn-secondary h-9 px-3 text-[13px]">Create the first one</Link>}
           />
         </div>
@@ -93,6 +97,37 @@ export async function ResourceListPage({ k, searchParams }: { k: ResourceKey; se
           </TableWrap>
           <Pagination page={page} pages={pages} total={total} makeHref={(p) => `/admin/${r.key}?${qs(p)}`} />
         </>
+      )}
+      {cmsCaseSlugs && (
+        <div className="mt-6">
+          <Panel title="On the website now — built-in case studies">
+            <p className="mb-4 text-[13px] leading-relaxed text-muted">
+              These are live on <span className="font-mono text-dim">/work</span> from the website code. <strong className="text-fg">Edit</strong> copies one here as a draft — the live site does not change until you publish. To replace a sample with your real case study: open Edit, put the real client name, remove “(sample)” from the title, update the content, set status to Published and save.
+            </p>
+            <ul className="divide-y divide-line">
+              {builtInCaseStudies.map((c) => {
+                const cms = cmsCaseSlugs.get(c.slug);
+                return (
+                  <li key={c.slug} className="flex flex-wrap items-center gap-x-3 gap-y-2 py-3">
+                    <Badge tone={c.kind === "sample-case-study" ? "amber" : c.kind === "client" ? "green" : "gray"}>{c.kind === "sample-case-study" ? "Sample" : c.kind === "client" ? "Client" : "Reference"}</Badge>
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-[13.5px] font-medium text-fg">{c.title}</span>
+                      <span className="block truncate font-mono text-[11.5px] text-dim">/work/{c.slug}{cms ? ` · CMS copy: ${label(cms.status)}` : ""}</span>
+                    </span>
+                    <a href={`/work/${c.slug}`} target="_blank" rel="noopener" className="btn-secondary h-8 px-3 text-[12.5px]">View live</a>
+                    {cms ? (
+                      <Link href={`/admin/case-studies/${cms.id}`} className="btn-primary h-8 px-3 text-[12.5px]">Edit</Link>
+                    ) : (
+                      <form action={editBuiltInCaseStudyAction.bind(null, c.slug)}>
+                        <SubmitButton>Edit</SubmitButton>
+                      </form>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </Panel>
+        </div>
       )}
     </>
   );
@@ -215,6 +250,17 @@ export async function ResourceEditPage({ k, id, children }: { k: ResourceKey; id
                   )}
                 </div>
                 <p className="mt-3 text-xs text-dim">Publishing updates the public site immediately. Unsaved form changes are not included — save first.</p>
+              </Panel>
+            )}
+            {r.key === "case-studies" && (
+              <Panel title="Publish a real client case study">
+                <ol className="list-decimal space-y-1.5 pl-4 text-[12.5px] leading-relaxed text-muted">
+                  <li>Fill <strong className="text-fg">Client name</strong> with the real, approved client.</li>
+                  <li>Remove “(sample)” from the title and update Challenge, Solution and Results with the real work.</li>
+                  <li>Change the slug if you want a clean URL, for example <span className="font-mono text-dim">client-name-neobank</span>.</li>
+                  <li>Set <strong className="text-fg">Status</strong> to Published in the form and Save changes.</li>
+                </ol>
+                <p className="mt-3 text-xs text-dim">Publishing replaces the built-in website version with the same slug. A sample cannot be published until the real client name is added and “(sample)” is removed.</p>
               </Panel>
             )}
             {children}
