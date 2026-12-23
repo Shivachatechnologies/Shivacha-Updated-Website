@@ -37,7 +37,7 @@ const engagement = [
 const principles = [
   { icon: Layers, title: "One engineering organisation", text: "FinTech, AI, digital asset and cloud specialists working as one integrated organisation." },
   { icon: ShieldCheck, title: "Security from day one", text: "Security architecture, least-privilege access and audit readiness built into every programme." },
-  { icon: KeyRound, title: "Your IP, your cloud", text: "Your intellectual property and infrastructure remain in your control. Always." },
+  { icon: KeyRound, title: "Your IP, your cloud", text: "Your intellectual property, data and infrastructure remain under your control." },
 ];
 
 export default function HomePage() {
@@ -54,12 +54,12 @@ export default function HomePage() {
             <div className="min-w-0">
               <p className="eyebrow mb-6">AI · FinTech · Blockchain — Enterprise Technology Company</p>
               <h1 className="text-[2.9rem] leading-[0.98] font-semibold tracking-[-0.045em] text-balance text-fg sm:text-[4.2rem] lg:text-[5.2rem] xl:text-[6rem]">
-                Enterprise AI. Fintech. <span className="text-brand-blue">Blockchain.</span>
+                Enterprise AI. FinTech. <span className="text-brand-blue">Blockchain.</span>
               </h1>
             </div>
             <div className="min-w-0 lg:pb-2">
               <p className="lede">
-                Shivacha is an enterprise technology company — not a general agency. We build and operate neobanks and branded cards, enterprise AI systems, stablecoin payments and RWA tokenization for banks, fintechs and large organisations.
+                We engineer the platforms behind modern finance and intelligent enterprise — digital banks and branded cards, enterprise AI systems, stablecoin payments and tokenized assets, built for institutions operating at global scale.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <LinkButton href="/book-a-meeting" track="cta:hero-book-meeting">Book a Meeting</LinkButton>
@@ -77,8 +77,8 @@ export default function HomePage() {
           </div>
           <div className="grid gap-px overflow-hidden rounded-3xl border border-line bg-line pb-0 sm:grid-cols-3" aria-label="What Shivacha does">
             {[
-              ["Enterprise AI", "AI employees that do real work — sales, support, operations — with human approval and a full audit trail.", "/capabilities/ai"],
-              ["Fintech", "Neobanks, branded Visa/Mastercard cards, payments and ledgers — built for regulated markets.", "/capabilities/fintech"],
+              ["Enterprise AI", "AI employees that execute sales, support and operations workflows, with human approval and a complete audit trail.", "/capabilities/ai"],
+              ["FinTech", "Digital banks, branded Visa and Mastercard programmes, payments and ledgers for regulated markets.", "/capabilities/fintech"],
               ["Blockchain", "Stablecoin payments, RWA tokenization, wallets and digital-asset infrastructure.", "/capabilities/web3"],
             ].map(([t, d, h]) => (
               <Link key={t} href={h} className="group bg-white p-5 sm:p-6">
@@ -100,7 +100,7 @@ export default function HomePage() {
           <dl className="grid grid-cols-1 gap-y-4 border-b border-line py-7 sm:grid-cols-3 sm:gap-x-8">
             <div><dt className="label-tech">Divisions</dt><dd className="mt-1.5 text-[15px] font-medium text-fg">Web3 · FinTech · Digital Assets · AI · Cloud</dd></div>
             <div><dt className="label-tech">Engagement</dt><dd className="mt-1.5 text-[15px] font-medium text-fg">Platforms · Engineering · Managed teams</dd></div>
-            <div><dt className="label-tech">Delivery</dt><dd className="mt-1.5 text-[15px] font-medium text-fg">Owned by you. Operated with us.</dd></div>
+            <div><dt className="label-tech">Delivery</dt><dd className="mt-1.5 text-[15px] font-medium text-fg">Your IP and cloud, under your control</dd></div>
           </dl>
         </div>
       </section>
@@ -134,9 +134,9 @@ export default function HomePage() {
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { slug: "neobank", preview: "banking" as const, modules: ["Accounts", "Branded cards", "Payments", "KYC"], photo: "/photos/mobile-banking.webp", alt: "Customer using a digital bank and branded card on mobile",  title: "Neobank + Card", text: "For banks and fintechs launching their own digital bank: accounts, branded cards and payments from one operations console.", color: "#0195ff", icon: CreditCard, points: ["Branded Visa / Mastercard cards", "Accounts & payments", "Operations console"] },
-              { slug: "ai-agent-platform", preview: "ai-agent" as const, modules: ["Sales agent", "Support agent", "Approvals", "Audit trail"], photo: "/photos/dev-team.webp", alt: "Engineering team building enterprise AI software",  title: "Enterprise AI Solution", text: "For large organisations that want AI employees doing real work — sales, support, operations — with human approval.", color: "#0073cc", icon: Bot, points: ["AI employees, named & accountable", "Human approval on actions", "Full audit trail"] },
-              { slug: "stablecoin-payment", preview: "payments" as const, modules: ["Stablecoin accounts", "Settlement", "Treasury", "Compliance"], photo: "/photos/phone-markets.webp", alt: "Global money movement from a phone",  title: "Stablecoin Platform", text: "For businesses moving money globally: stablecoin accounts, payments and settlement infrastructure.", color: "#33aaff", icon: Coins, points: ["Stablecoin accounts", "Payments & settlement", "Treasury controls"] },
+              { slug: "neobank", preview: "banking" as const, modules: ["Accounts", "Branded cards", "Payments", "KYC"], photo: "/photos/mobile-banking.webp", alt: "Customer using a digital bank and branded card on mobile",  title: "Neobank + Card", text: "For banks and financial institutions launching a digital bank: accounts, branded cards and payments, governed from one operations console.", color: "#0195ff", icon: CreditCard, points: ["Branded Visa / Mastercard cards", "Accounts & payments", "Operations console"] },
+              { slug: "ai-agent-platform", preview: "ai-agent" as const, modules: ["Sales agent", "Support agent", "Approvals", "Audit trail"], photo: "/photos/dev-team.webp", alt: "Engineering team building enterprise AI software",  title: "Enterprise AI Solution", text: "For enterprises deploying AI employees across sales, support and operations, with human approval on every critical action.", color: "#0073cc", icon: Bot, points: ["AI employees, named & accountable", "Human approval on actions", "Full audit trail"] },
+              { slug: "stablecoin-payment", preview: "payments" as const, modules: ["Stablecoin accounts", "Settlement", "Treasury", "Compliance"], photo: "/photos/phone-markets.webp", alt: "Global money movement from a phone",  title: "Stablecoin Platform", text: "For institutions and platforms moving value globally: stablecoin accounts, payments and settlement infrastructure.", color: "#33aaff", icon: Coins, points: ["Stablecoin accounts", "Payments & settlement", "Treasury controls"] },
               { slug: "rwa-platform", preview: "tokenization" as const, modules: ["Asset issuance", "Investors", "Distributions", "Compliance"], photo: "/photos/real-estate.webp", alt: "Real-world asset being tokenized",  title: "RWA Tokenization", text: "For asset owners and institutions tokenizing real estate, funds and other real-world assets.", color: "#66bfff", icon: Landmark, points: ["Asset issuance", "Compliance-aware flows", "Investor management"] },
             ].map((p) => (
               <Link key={p.slug} href={`/products/${p.slug}`} data-track={`cta:hero-product-${p.slug}`} className="group relative flex flex-col overflow-hidden rounded-3xl border border-line bg-white p-6 shadow-[0_18px_50px_-30px_rgb(11_20_36/0.35)] transition-all duration-300 hover:-translate-y-1 hover:border-line-strong  hover:shadow-[0_24px_60px_-24px_rgb(1_149_255/0.35)]">
@@ -199,11 +199,11 @@ export default function HomePage() {
         <div className="container-x">
           <div className="mb-6 grid gap-4 lg:grid-cols-2 lg:items-end">
             <div>
-              <p className="eyebrow mb-3">Proof, not promises</p>
-              <h2 className="text-3xl font-semibold tracking-tight text-fg sm:text-5xl">See how we engineer, before you engage us.</h2>
+              <p className="eyebrow mb-3">Reference architectures</p>
+              <h2 className="text-3xl font-semibold tracking-tight text-fg sm:text-5xl">Engineering you can inspect, in detail.</h2>
             </div>
             <p className="lede lg:justify-self-end lg:text-right">
-              Sample case studies (fictional company names, clearly labelled) show how our ready products would be deployed. Client case studies are published only with verified client approval — never invented.
+              Clearly labelled sample case studies show how our production-ready platforms are deployed. Client work is published only with verified client approval.
             </p>
           </div>
           <div className="grid gap-4 md:grid-cols-3">
@@ -235,7 +235,7 @@ export default function HomePage() {
             {[
               ["01", "Discover", "We map the business outcome, constraints and regulatory context before any technology choice."],
               ["02", "Architect", "Reference architecture, security model and delivery plan — reviewed with your team, in writing."],
-              ["03", "Build", "Senior engineers ship in short cycles, with demos you can test, not slideware."],
+              ["03", "Build", "Senior engineers deliver in short cycles, with working software your team can test at every stage."],
               ["04", "Govern", "Human approval, least-privilege access and a complete audit trail on every critical action."],
               ["05", "Operate", "We run, monitor and improve the platform with you. Your IP and cloud stay yours."],
             ].map(([n, t, d]) => (
@@ -301,8 +301,8 @@ export default function HomePage() {
               {[
                 ["Security & governance", "How we protect systems and data", "/security"],
                 ["Reference architectures", "Designs you can inspect today", "/work"],
-                ["Request a live demo", "See a platform working, not slides", "/request-demo"],
-                ["Start a conversation", "Speak with an architect, not a salesperson", "/book-a-meeting"],
+                ["Request a live demo", "Experience the platform in a guided session", "/request-demo"],
+                ["Start a conversation", "Discuss architecture, scope and delivery", "/book-a-meeting"],
               ].map(([t, d, h]) => (
                 <li key={String(h)} className="border-b border-line">
                   <Link href={String(h)} className="group flex h-full flex-col px-1 py-4">
