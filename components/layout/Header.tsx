@@ -109,7 +109,7 @@ export function Header({ nav, contact }: { nav: NavItem[]; contact: { email: str
           <button
             type="button"
             onClick={openSearch}
-            className="flex size-9 items-center justify-center rounded-lg border border-line text-muted transition-colors hover:border-line-strong hover:text-fg"
+            className="flex size-11 items-center justify-center rounded-lg border border-line text-muted transition-colors hover:border-line-strong hover:text-fg"
             aria-label="Search the site (Ctrl+K)"
             title="Search (⌘K)"
           >
@@ -118,12 +118,12 @@ export function Header({ nav, contact }: { nav: NavItem[]; contact: { email: str
           <Link href="/contact" className="hidden px-2 text-[14px] font-medium text-muted transition-colors hover:text-fg lg:inline">
             Contact
           </Link>
-          <Link href="/start-a-project" className="btn-primary hidden h-9 px-4 text-[13px] sm:inline-flex" data-track="cta:header-discuss-product">
+          <Link href="/start-a-project" className="btn-primary hidden h-11 px-4 text-[13px] sm:inline-flex" data-track="cta:header-discuss-product">
             Discuss Your Product
           </Link>
           <button
             type="button"
-            className="flex size-9 items-center justify-center rounded-lg border border-line text-fg xl:hidden"
+            className="flex size-11 items-center justify-center rounded-lg border border-line text-fg xl:hidden"
             aria-label={mobile ? "Close menu" : "Open menu"}
             aria-expanded={mobile}
             onClick={() => setMobile((m) => !m)}
