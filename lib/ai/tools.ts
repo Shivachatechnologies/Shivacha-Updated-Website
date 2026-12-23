@@ -14,6 +14,7 @@ import { financeSummary, monthlyRevenue } from "@/lib/finance/core";
 import { slaState, TICKET_CATEGORIES, TICKET_STATUSES, PRIORITIES } from "@/lib/support/core";
 import { funnelBy } from "@/lib/marketing/attribution";
 import { sendEmailMessage } from "@/lib/communication/providers";
+import { isSuppressed } from "@/lib/growth/email";
 import { logActivity } from "@/lib/os/activity";
 import { notify } from "@/lib/os/notify";
 import { newLeadId } from "@/lib/leads/id";
@@ -524,30 +525,39 @@ const TOOLS: ToolDef[] = [
 
   def({
     name: "draftEmail",
-    description: "Record an email DRAFT for a human to review. Does not send. Use sendEmail to request approval to send.",
+    description: "Save an email DRAFT (status DRAFT in Communication) for a human to review. Does not send. Use sendEmail to request approval to send.",
     input: z.object({ to: z.string().trim().max(160).optional(), subject: z.string().trim().min(1).max(200), body: z.string().trim().min(1).max(8000), leadId: id.optional(), clientId: id.optional() }),
     permissions: ["ai:execute"],
     kind: "draft",
     risk: "LOW",
-    run: async (_c, i) => ({ data: { drafted: true, draft: i } }),
+    run: async (c, i) => {
+      const row = await db.communication.create({ data: { channel: "EMAIL", direction: "OUTBOUND", status: "DRAFT", subject: i.subject, body: i.body, toAddress: i.to || null, leadId: i.leadId, clientId: i.clientId, userId: c.user.id === "system" ? null : c.user.id, meta: { aiAgent: c.agentSlug, aiDraft: true } }, select: { id: true } });
+      return { data: { drafted: true, saved: true, draftId: row.id, href: "/admin/communication" }, records: [i.leadId && `Lead:${i.leadId}`, i.clientId && `Client:${i.clientId}`].filter((x): x is string => !!x) };
+    },
   }),
   def({
     name: "draftProjectUpdate",
-    description: "Record a project status update / client update DRAFT (not published).",
+    description: "Save a project status update / client update DRAFT (not published).",
     input: z.object({ projectId: id, audience: z.enum(["INTERNAL", "CLIENT"]).default("INTERNAL"), health: z.enum(["GREEN", "AMBER", "RED"]).optional(), body: z.string().trim().min(1).max(8000) }),
     permissions: ["projects:view"],
     kind: "draft",
     risk: "LOW",
-    run: async (_c, i) => ({ data: { drafted: true, draft: i }, records: [`Project:${i.projectId}`] }),
+    run: async (c, i) => {
+      const row = await db.communication.create({ data: { channel: "NOTE", direction: "INTERNAL", status: "DRAFT", subject: `Project update draft (${i.audience.toLowerCase()})`, body: i.body, projectId: i.projectId, userId: c.user.id === "system" ? null : c.user.id, meta: { aiAgent: c.agentSlug, aiDraft: true, audience: i.audience, health: i.health ?? null } }, select: { id: true } });
+      return { data: { drafted: true, saved: true, draftId: row.id }, records: [`Project:${i.projectId}`] };
+    },
   }),
   def({
     name: "draftTicketReply",
-    description: "Record a support reply DRAFT for an agent to review (not sent to the client).",
+    description: "Save a support reply DRAFT for an agent to review (not sent to the client).",
     input: z.object({ ticketId: id, body: z.string().trim().min(1).max(8000), citations: z.array(z.string().max(300)).max(10).optional() }),
     permissions: ["support:view"],
     kind: "draft",
     risk: "LOW",
-    run: async (_c, i) => ({ data: { drafted: true, draft: i }, records: [`Ticket:${i.ticketId}`] }),
+    run: async (c, i) => {
+      const row = await db.communication.create({ data: { channel: "NOTE", direction: "INTERNAL", status: "DRAFT", subject: "Support reply draft", body: i.body, ticketId: i.ticketId, userId: c.user.id === "system" ? null : c.user.id, meta: { aiAgent: c.agentSlug, aiDraft: true, citations: i.citations ?? [] } }, select: { id: true } });
+      return { data: { drafted: true, saved: true, draftId: row.id }, records: [`Ticket:${i.ticketId}`] };
+    },
   }),
 
   /* ───────────────────────── write tools (approval-governed) ───────────────────────── */
@@ -676,6 +686,7 @@ const TOOLS: ToolDef[] = [
     alwaysApprove: true,
     preview: async (i) => ({ summary: `Email ${i.to}: ${i.subject}`, affected: [i.leadId && { entity: "Lead", id: i.leadId }, i.clientId && { entity: "Client", id: i.clientId }, i.dealId && { entity: "Deal", id: i.dealId }, i.ticketId && { entity: "Ticket", id: i.ticketId }].filter((x): x is { entity: string; id: string } => !!x), content: `To: ${i.to}\nSubject: ${i.subject}\n\n${i.body}` }),
     run: async (c, i) => {
+      if (await isSuppressed(i.to).catch(() => false)) throw new Error("This address has unsubscribed or is suppressed - email not sent.");
       const r = await sendEmailMessage(i.to, i.subject, i.body);
       await db.communication.create({ data: { channel: "EMAIL", direction: "OUTBOUND", status: r.sent ? "SENT" : "FAILED", subject: i.subject, body: i.body, toAddress: i.to, fromAddress: c.user.email, provider: r.provider, userId: c.user.id, error: r.error?.slice(0, 300), leadId: i.leadId, clientId: i.clientId, dealId: i.dealId, ticketId: i.ticketId, meta: { aiAgent: c.agentSlug } } });
       if (!r.sent) throw new Error(r.error ? `Email not sent: ${r.error}` : "Email is not connected (configure SMTP or Gmail OAuth).");
