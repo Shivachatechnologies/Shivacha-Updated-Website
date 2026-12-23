@@ -6,6 +6,7 @@ import { db } from "@/lib/db/client";
 import { authorize, AuthError } from "@/lib/auth/session";
 import { audit } from "@/lib/audit";
 import { hireRoles } from "@/data/hire";
+import { getCaseStudy } from "@/data/caseStudies";
 import { refreshPublic } from "./revalidate";
 import { RESOURCES, SLUG_RE, fromFormValue, isResourceKey, slugify, type Resource } from "./resources";
 
@@ -53,6 +54,12 @@ function parse(r: Resource, form: FormData) {
   }
   if (r.status && !data.status) data.status = "DRAFT";
   if (data.status === "PUBLISHED" && !data.publishedAt && "publishedAt" in data) data.publishedAt = new Date();
+  if (r.key === "case-studies" && data.status === "PUBLISHED") {
+    // A built-in sample uses a fictional company. It may only go live from the CMS
+    // once it has been turned into a real, approved client case study.
+    if (/\(sample\)/i.test(String(data.title ?? ""))) fieldErrors.title = "Remove “(sample)” from the title and use the real client name before publishing.";
+    if (String(data.slug ?? "").startsWith("sample-") && !String(data.client ?? "").trim()) fieldErrors.client = "Add the real, approved client name before publishing a sample case study.";
+  }
   if (r.key === "blog" && !data.readingTime && typeof data.content === "string") data.readingTime = Math.max(1, Math.round(data.content.split(/\s+/).length / 220));
   if (r.key === "blog" && !data.tags) data.tags = [];
   return { data, fieldErrors };
@@ -93,6 +100,8 @@ export async function setResourceStatusAction(key: string, id: string, status: "
   const model = delegate(r);
   const before = await model.findUnique({ where: { id } });
   if (!before) redirect(`/admin/${r.key}?toast=Not+found&toastKind=error`);
+  if (r.key === "case-studies" && status === "PUBLISHED" && (/\(sample\)/i.test(String(before.title ?? "")) || (String(before.slug ?? "").startsWith("sample-") && !String(before.client ?? "").trim())))
+    redirect(`/admin/${r.key}/${id}?toast=${encodeURIComponent("Add the real client name and remove “(sample)” from the title, save, then publish.")}&toastKind=error`);
   await model.update({ where: { id }, data: { status, ...(status === "PUBLISHED" && "publishedAt" in before && !before.publishedAt && { publishedAt: new Date() }) } });
   await audit({ userId: user.id, action: `${r.model}.status_${status.toLowerCase()}`, entity: r.model, entityId: id, metadata: { title: before[r.titleField] } });
   refresh(r, before.slug as string);
@@ -136,4 +145,36 @@ export async function duplicateResourceAction(key: string, id: string) {
   await audit({ userId: user.id, action: `${r.model}.duplicated`, entity: r.model, entityId: String(copy.id), metadata: { from: id } });
   revalidatePath(`/admin/${r.key}`);
   redirect(`/admin/${r.key}/${copy.id}?toast=${encodeURIComponent("Duplicated as a draft.")}`);
+}
+
+/**
+ * Copies one built-in website case study into the CMS as a DRAFT and opens it for editing.
+ * The live site is unchanged until the draft is edited and published; publishing a CMS entry
+ * with the same slug replaces the built-in one on the public site.
+ */
+export async function editBuiltInCaseStudyAction(slug: string) {
+  const user = await authorize("caseStudies:manage");
+  const existing = await db.caseStudy.findUnique({ where: { slug }, select: { id: true } });
+  if (existing) redirect(`/admin/case-studies/${existing.id}`);
+  const c = getCaseStudy(slug);
+  if (!c) redirect(`/admin/case-studies?toast=${encodeURIComponent("That case study was not found.")}&toastKind=error`);
+  const created = await db.caseStudy.create({
+    data: {
+      slug: c.slug,
+      title: c.title,
+      client: c.client ?? null,
+      industry: c.industries[0] ?? null,
+      challenge: [c.summary, c.challenge].filter(Boolean).join("\n\n"),
+      solution: c.approach.map((a) => `- ${a.title} — ${a.description}`).join("\n"),
+      architecture: c.architecture.map((a) => `- ${a.name}: ${a.items.join(", ")}`).join("\n"),
+      technologies: c.technologies,
+      deliverables: c.implementation.map((x) => x.title),
+      results: c.outcome,
+      status: "DRAFT",
+    },
+    select: { id: true },
+  });
+  await audit({ userId: user.id, action: "caseStudy.imported_builtin", entity: "caseStudy", entityId: created.id, metadata: { slug: c.slug, title: c.title } });
+  revalidatePath("/admin/case-studies");
+  redirect(`/admin/case-studies/${created.id}?toast=${encodeURIComponent("Draft copy created. Edit it, add the real client name, then publish to replace the website version.")}`);
 }
