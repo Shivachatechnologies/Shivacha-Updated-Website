@@ -2,13 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, ChevronDown, Menu, Search, X } from "lucide-react";
 import type { NavItem, NavTab } from "@/data/navigation";
 import type { NavLink } from "@/data/types";
-import { divisionTone } from "@/components/ui/division";
-import { Icon } from "@/components/ui/Icon";
-import { AutoIcon } from "@/components/graphics/autoIcon";
 import { cn } from "@/lib/cn";
 import { Logo } from "./Logo";
 import { BookCallButton, openBookCall } from "@/components/leads/BookCall";
@@ -92,7 +89,7 @@ export function Header({ nav, contact }: { nav: NavItem[]; contact: { email: str
                     aria-controls={isOpen ? "mega-menu" : undefined}
                     onFocus={() => enter(item.label)}
                     className={cn(
-                      "relative flex items-center gap-1 px-3 py-2 text-[14px] font-medium transition-colors duration-200 after:absolute after:inset-x-3 after:-bottom-px after:h-px after:origin-left after:bg-fg after:transition-transform after:duration-200",
+                      "relative flex items-center gap-1.5 px-3.5 py-2 text-[15px] font-medium tracking-[-0.01em] transition-colors duration-200 after:absolute after:inset-x-3.5 after:-bottom-px after:h-[2px] after:origin-left after:bg-brand-blue after:transition-transform after:duration-200",
                       isOpen || current ? "text-fg after:scale-x-100" : "text-muted after:scale-x-0 hover:text-fg",
                     )}
                   >
@@ -109,7 +106,7 @@ export function Header({ nav, contact }: { nav: NavItem[]; contact: { email: str
           <button
             type="button"
             onClick={openSearch}
-            className="flex size-11 items-center justify-center rounded-lg border border-line text-muted transition-colors hover:border-line-strong hover:text-fg"
+            className="flex size-11 items-center justify-center text-muted transition-colors hover:text-fg"
             aria-label="Search the site (Ctrl+K)"
             title="Search (⌘K)"
           >
@@ -127,7 +124,7 @@ export function Header({ nav, contact }: { nav: NavItem[]; contact: { email: str
           </Link>
           <button
             type="button"
-            className="flex size-11 items-center justify-center rounded-lg border border-line text-fg xl:hidden"
+            className="flex size-11 items-center justify-center text-fg xl:hidden"
             aria-label={mobile ? "Close menu" : "Open menu"}
             aria-expanded={mobile}
             onClick={() => setMobile((m) => !m)}
@@ -140,11 +137,11 @@ export function Header({ nav, contact }: { nav: NavItem[]; contact: { email: str
       {/* Desktop mega menu */}
       {active && (
         <div id="mega-menu" className="absolute inset-x-0 top-[var(--hdr-h)] hidden xl:block" onMouseEnter={() => enter(active.label)}>
-          <div className="container-x pt-2">
-            <div className="animate-[menu-in_.2s_ease-out] overflow-hidden rounded-xl border border-line bg-ink-900 shadow-[0_24px_60px_-30px_rgb(11_20_36/0.35)]">
+          <div className="animate-[menu-in_.2s_ease-out] border-b border-line bg-ink-900 shadow-[0_32px_64px_-40px_rgb(11_20_36/0.4)]">
+            <div className="container-x">
               {active.tabs ? <TabbedPanel item={active} tab={tab} setTab={setTab} /> : <ColumnsPanel item={active} />}
               {active.footer && (
-                <div className="flex items-center justify-between gap-6 border-t border-line bg-ink-850 px-7 py-3.5 text-sm">
+                <div className="flex items-center justify-between gap-6 border-t border-line py-4 text-sm">
                   <p className="text-muted">
                     {active.footer.text}{" "}
                     <Link href={active.footer.href} className="font-semibold text-brand-blue hover:underline">
@@ -179,24 +176,22 @@ export function Header({ nav, contact }: { nav: NavItem[]; contact: { email: str
 function TabbedPanel({ item, tab, setTab }: { item: NavItem; tab: number; setTab: (i: number) => void }) {
   const tabs = item.tabs!;
   const cur = tabs[tab];
-  const t = divisionTone[cur.tone];
   return (
-    <div className="grid grid-cols-[290px_1fr]">
-      <ul className="space-y-1 border-r border-line bg-ink-850 p-3" role="tablist" aria-label={`${item.label} categories`}>
+    <div className="grid grid-cols-[320px_1fr]">
+      <ul className="border-r border-line py-8 pr-8" role="tablist" aria-label={`${item.label} categories`}>
         {tabs.map((x, i) => (
           <li key={x.label} role="presentation">
-            <TabButton tab={x} active={i === tab} onSelect={() => setTab(i)} />
+            <TabButton tab={x} index={i} active={i === tab} onSelect={() => setTab(i)} />
           </li>
         ))}
       </ul>
-      <div className="p-7" role="tabpanel">
+      <div className="py-8 pl-10" role="tabpanel">
         <div className="mb-6 flex items-start justify-between gap-6 border-b border-line pb-5">
           <div>
-            <p className="label-tech flex items-center gap-2">
-              <span className={cn("size-1.5 rounded-full", t.dot)} aria-hidden />
+            <p className="label-tech">
               {cur.label === "Cybersecurity" ? "Security engineering" : cur.label === "Dedicated Teams" ? "Engagement" : `Shivacha ${cur.label === "Software" ? "Product Engineering" : cur.label}`}
             </p>
-            <p className="mt-2 text-xl font-medium tracking-[-0.02em] text-fg">{cur.description}</p>
+            <p className="mt-3 max-w-xl text-[26px] leading-tight font-medium tracking-[-0.025em] text-fg">{cur.description}</p>
           </div>
           <Link href={cur.href} className="group inline-flex shrink-0 items-center gap-1.5 border-b border-line-strong pb-0.5 text-sm font-medium text-fg transition-colors hover:border-fg">
             Overview <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
@@ -209,9 +204,9 @@ function TabbedPanel({ item, tab, setTab }: { item: NavItem; tab: number; setTab
               <ul className="space-y-0.5">
                 {c.links.map((l) => (
                   <li key={l.href + l.label}>
-                    <Link href={l.href} className="group -mx-2 flex items-center justify-between rounded-lg px-2 py-1.5 text-[14px] text-muted transition-colors hover:bg-ink-850 hover:text-fg">
-                      {l.label}
-                      <ArrowRight className="size-3 -translate-x-1 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100" />
+                    <Link href={l.href} className="group flex items-baseline justify-between gap-3 border-t border-line py-2.5 text-[15px] text-muted transition-colors hover:text-fg">
+                      <span className="transition-transform duration-200 group-hover:translate-x-1">{l.label}</span>
+                      <ArrowRight className="size-3.5 shrink-0 text-brand-blue opacity-0 transition-opacity group-hover:opacity-100" />
                     </Link>
                   </li>
                 ))}
@@ -224,8 +219,7 @@ function TabbedPanel({ item, tab, setTab }: { item: NavItem; tab: number; setTab
   );
 }
 
-function TabButton({ tab, active, onSelect }: { tab: NavTab; active: boolean; onSelect: () => void }) {
-  const t = divisionTone[tab.tone];
+function TabButton({ tab, index, active, onSelect }: { tab: NavTab; index: number; active: boolean; onSelect: () => void }) {
   return (
     <button
       type="button"
@@ -235,18 +229,18 @@ function TabButton({ tab, active, onSelect }: { tab: NavTab; active: boolean; on
       onFocus={onSelect}
       onClick={onSelect}
       className={cn(
-        "relative flex w-full items-center gap-3 rounded-lg p-2.5 text-left transition-colors duration-150",
-        active ? "bg-ink-900 ring-1 ring-line" : "hover:bg-ink-900/60",
+        "group flex w-full items-baseline gap-4 border-t border-line py-3.5 text-left transition-colors duration-150",
+        active ? "text-fg" : "text-muted hover:text-fg",
       )}
     >
-      {active && <span aria-hidden className={cn("absolute top-2.5 bottom-2.5 left-0 w-[2px] rounded-full", t.dot)} />}
-      <span className={cn("flex size-9 shrink-0 items-center justify-center rounded-lg border border-line", active ? t.text : "text-muted")}>
-        <Icon name={tab.icon} className="size-[18px]" />
+      <span className={cn("text-xs font-semibold tracking-widest tabular-nums", active ? "text-brand-blue" : "text-dim")}>
+        {String(index + 1).padStart(2, "0")}
       </span>
-      <span className="min-w-0">
-        <span className="block text-sm font-semibold text-fg">{tab.label}</span>
-        <span className="block text-xs leading-snug text-dim">{tab.description}</span>
+      <span className="min-w-0 flex-1">
+        <span className={cn("block text-[17px] tracking-[-0.01em]", active ? "font-semibold" : "font-medium")}>{tab.label}</span>
+        <span className="mt-0.5 block text-[13px] leading-snug text-dim">{tab.description}</span>
       </span>
+      <ArrowRight className={cn("size-4 shrink-0 self-center text-brand-blue transition-all", active ? "opacity-100" : "-translate-x-1 opacity-0 group-hover:translate-x-0 group-hover:opacity-60")} />
     </button>
   );
 }
@@ -254,12 +248,12 @@ function TabButton({ tab, active, onSelect }: { tab: NavTab; active: boolean; on
 function ColumnsPanel({ item }: { item: NavItem }) {
   const cols = item.columns ?? [];
   return (
-    <div className={cn("grid", item.feature ? "grid-cols-[1fr_320px]" : "grid-cols-1")}>
-      <div className={cn("grid gap-x-6 gap-y-6 p-7", cols.length >= 3 ? "grid-cols-3" : "grid-cols-2")}>
+    <div className={cn("grid", item.feature ? "grid-cols-[1fr_340px]" : "grid-cols-1")}>
+      <div className={cn("grid gap-x-10 gap-y-8 py-9", cols.length >= 3 ? "grid-cols-3" : "grid-cols-2")}>
         {cols.map((c) => (
           <div key={c.title}>
-            <p className="label-tech mb-2 px-2">{c.title}</p>
-            <ul className="space-y-0.5">
+            <p className="label-tech mb-3">{c.title}</p>
+            <ul>
               {c.links.map((l) => (
                 <li key={l.href + l.label}>
                   <RichLink link={l} />
@@ -270,7 +264,7 @@ function ColumnsPanel({ item }: { item: NavItem }) {
         ))}
       </div>
       {item.feature && (
-        <div className="p-3">
+        <div className="py-9 pl-2">
           <FeatureCard {...item.feature} />
         </div>
       )}
@@ -278,42 +272,25 @@ function ColumnsPanel({ item }: { item: NavItem }) {
   );
 }
 
-function LinkIcon({ link, className }: { link: NavLink; className?: string }) {
-  if (link.logo) {
-    const dark = parseInt(link.logo.hex.slice(0, 2), 16) + parseInt(link.logo.hex.slice(2, 4), 16) + parseInt(link.logo.hex.slice(4, 6), 16) < 120;
-    return (
-      <svg viewBox="0 0 24 24" className={className} fill={dark ? "currentColor" : `#${link.logo.hex}`} aria-hidden>
-        <path d={link.logo.path} />
-      </svg>
-    );
-  }
-  if (link.icon) return <Icon name={link.icon} className={className} />;
-  return <AutoIcon title={link.label} hint={link.description} className={className} />;
-}
-
 function RichLink({ link }: { link: NavLink }) {
   return (
-    <Link href={link.href} className="group flex items-start gap-3 rounded-lg p-2 transition-colors duration-150 hover:bg-ink-850">
-      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-line bg-ink-900 text-fg transition-colors group-hover:border-line-strong">
-        <LinkIcon link={link} className="size-[18px]" />
+    <Link href={link.href} className="group block border-t border-line py-3">
+      <span className="flex items-baseline justify-between gap-3">
+        <span className="text-[15px] font-semibold tracking-[-0.01em] text-fg transition-transform duration-200 group-hover:translate-x-1">{link.label}</span>
+        <ArrowRight className="size-3.5 shrink-0 text-brand-blue opacity-0 transition-opacity group-hover:opacity-100" />
       </span>
-      <span className="min-w-0 pt-0.5">
-        <span className="block text-[14px] font-semibold text-fg">{link.label}</span>
-        {link.description && <span className="mt-0.5 line-clamp-1 text-[12.5px] text-dim">{link.description}</span>}
-      </span>
+      {link.description && <span className="mt-1 line-clamp-2 block text-[13px] leading-relaxed text-dim">{link.description}</span>}
     </Link>
   );
 }
 
 function FeatureCard({ eyebrow, title, description, href, cta }: NonNullable<NavItem["feature"]>) {
   return (
-    <Link href={href} data-theme="dark" className="band-brand group relative flex h-full min-h-[260px] flex-col overflow-hidden rounded-xl p-6 text-fg">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/brand/shivacha-mark.svg" alt="" aria-hidden className="pointer-events-none absolute -right-10 -bottom-12 size-48 opacity-[0.14] transition-transform duration-500 group-hover:scale-105" />
-      <span className="relative text-xs font-semibold text-brand-blue">{eyebrow}</span>
-      <span className="relative mt-3 text-xl leading-snug font-semibold">{title}</span>
-      <span className="relative mt-2 text-sm leading-relaxed text-muted">{description}</span>
-      <span className="relative mt-auto inline-flex w-fit items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#141414] transition-transform group-hover:translate-x-0.5">
+    <Link href={href} data-theme="dark" className="band-brand group flex h-full min-h-[280px] flex-col p-7 text-fg">
+      <span className="text-xs font-semibold tracking-[0.14em] text-brand-blue uppercase">{eyebrow}</span>
+      <span className="mt-4 text-[26px] leading-tight font-medium tracking-[-0.025em]">{title}</span>
+      <span className="mt-3 text-sm leading-relaxed text-muted">{description}</span>
+      <span className="mt-auto inline-flex w-fit items-center gap-1.5 border-b border-white/60 pb-1 pt-8 text-sm font-semibold transition-transform group-hover:translate-x-0.5">
         {cta} <ArrowUpRight className="size-4" />
       </span>
     </Link>
@@ -336,7 +313,7 @@ function MobileMenu({ nav, contact }: { nav: NavItem[]; contact: { email: string
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => setExpanded(isOpen ? null : item.label)}
-                  className="flex w-full items-center justify-between py-4 text-left text-[17px] font-semibold text-fg"
+                  className="flex w-full items-center justify-between py-5 text-left text-[22px] font-medium tracking-[-0.02em] text-fg"
                 >
                   {item.label}
                   <span className={cn("flex size-7 items-center justify-center rounded-full border border-line transition-transform", isOpen && "rotate-180 bg-tint/[0.05]")}>
@@ -346,11 +323,20 @@ function MobileMenu({ nav, contact }: { nav: NavItem[]; contact: { email: string
                 {isOpen && (
                   <div className="animate-[menu-in_.18s_ease-out] pb-5">
                     {item.tabs ? (
-                      <div className="grid grid-cols-2 gap-2">
-                        {item.tabs.map((t) => (
-                          <MobileTile key={t.label} href={t.href} label={t.label} icon={<Icon name={t.icon} className="size-[18px]" />} tone={t.tone} />
+                      <ul>
+                        {item.tabs.map((t, i) => (
+                          <li key={t.label}>
+                            <Link href={t.href} className="flex items-baseline gap-4 border-t border-line py-3.5">
+                              <span className="text-xs font-semibold tracking-widest text-brand-blue tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                              <span className="min-w-0 flex-1">
+                                <span className="block text-[17px] font-semibold text-fg">{t.label}</span>
+                                <span className="mt-0.5 block text-[13px] leading-snug text-dim">{t.description}</span>
+                              </span>
+                              <ArrowRight className="size-4 shrink-0 self-center text-brand-blue" />
+                            </Link>
+                          </li>
                         ))}
-                      </div>
+                      </ul>
                     ) : (
                       <div className="space-y-4">
                         {(item.columns ?? []).map((c) => (
@@ -359,11 +345,12 @@ function MobileMenu({ nav, contact }: { nav: NavItem[]; contact: { email: string
                             <ul>
                               {c.links.map((l) => (
                                 <li key={l.href + l.label}>
-                                  <Link href={l.href} className="-mx-2 flex items-center gap-3 rounded-lg px-2 py-2 text-[15px] text-fg active:bg-ink-850">
-                                    <span className={cn("flex size-8 shrink-0 items-center justify-center rounded-lg", l.logo ? "border border-line bg-ink-900" : "bg-brand-blue/10 text-brand-blue")}>
-                                      <LinkIcon link={l} className="size-4" />
+                                  <Link href={l.href} className="block border-t border-line py-3">
+                                    <span className="flex items-baseline justify-between gap-3 text-[16px] font-medium text-fg">
+                                      {l.label}
+                                      <ArrowRight className="size-3.5 shrink-0 text-brand-blue" />
                                     </span>
-                                    {l.label}
+                                    {l.description && <span className="mt-0.5 line-clamp-2 block text-[13px] leading-relaxed text-dim">{l.description}</span>}
                                   </Link>
                                 </li>
                               ))}
@@ -400,12 +387,3 @@ function MobileMenu({ nav, contact }: { nav: NavItem[]; contact: { email: string
   );
 }
 
-function MobileTile({ href, label, icon, tone }: { href: string; label: string; icon: ReactNode; tone: NavTab["tone"] }) {
-  const t = divisionTone[tone];
-  return (
-    <Link href={href} className="flex items-center gap-3 rounded-xl border border-line bg-ink-900 p-3 text-[15px] font-medium text-fg">
-      <span className={cn("flex size-9 items-center justify-center rounded-lg", t.bg, t.text)}>{icon}</span>
-      {label}
-    </Link>
-  );
-}
