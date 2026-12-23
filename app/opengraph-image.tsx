@@ -6,7 +6,7 @@ const svg = (viewBox: string, fill: string, d: string) =>
   `data:image/svg+xml;base64,${Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}"><path fill="${fill}" fill-rule="evenodd" d="${d}"/></svg>`).toString("base64")}`;
 
 const wordmarkSvg = `data:image/svg+xml;base64,${Buffer.from(
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${WORDMARK_VIEWBOX}"><path fill="#ffffff" d="${WORDMARK_PATH}"/><g transform="translate(0 ${WORDMARK_TAGLINE_Y})"><path fill="${BRAND_BLUE}" d="${WORDMARK_TAGLINE_PATH}"/></g></svg>`,
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${WORDMARK_VIEWBOX}"><path fill="#ffffff" d="${WORDMARK_PATH}"/><g transform="translate(0 ${WORDMARK_TAGLINE_Y})"><path fill="#c9d4e0" d="${WORDMARK_TAGLINE_PATH}"/></g></svg>`,
 ).toString("base64")}`;
 
 export const alt = "Shivacha Technologies — Technology for companies building what comes next.";
@@ -21,7 +21,7 @@ export default function OG() {
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#03070f", padding: 72, color: "#e9edf5", fontFamily: "sans-serif" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 22 }}>
           <img src={svg(MARK_VIEWBOX, BRAND_BLUE, MARK_PATH)} width={84} height={84} alt="" />
-          <img src={wordmarkSvg} width={403} height={84} alt="" />
+          <img src={wordmarkSvg} width={424} height={84} alt="" />
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <div style={{ fontSize: 72, fontWeight: 600, lineHeight: 1.05, letterSpacing: -2, maxWidth: 980 }}>Technology for companies building what comes next.</div>
