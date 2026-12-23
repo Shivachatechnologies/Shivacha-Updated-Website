@@ -50,18 +50,18 @@ export default function HomePage() {
         <div className="container-x relative">
           <div className="grid gap-8 pb-12 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] lg:items-end lg:gap-16 lg:pb-16">
             <div className="min-w-0">
-              <p className="eyebrow mb-6">Shivacha Technology practices · Global Engineering</p>
+              <p className="eyebrow mb-6">AI · FinTech · Blockchain — Enterprise Technology Company</p>
               <h1 className="text-[2.9rem] leading-[0.98] font-semibold tracking-[-0.045em] text-balance text-fg sm:text-[4.2rem] lg:text-[5.2rem] xl:text-[6rem]">
-                Engineering the future of <span className="text-brand-blue">finance and intelligent enterprise.</span>
+                We build <span className="text-brand-blue">AI, FinTech and blockchain platforms</span> for enterprises.
               </h1>
             </div>
             <div className="min-w-0 lg:pb-2">
               <p className="lede">
-                We partner with ambitious organisations to design, build and operate the digital platforms that define their next decade — from neobanks and branded cards to enterprise AI and tokenized assets.
+                Shivacha is an enterprise technology company. We design, build and operate neobanks and branded cards, enterprise AI systems, stablecoin payments and RWA tokenization — for banks, fintechs and large organisations launching regulated digital platforms.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
-                <LinkButton href="/book-a-meeting" track="cta:hero-book-meeting">Start a Conversation</LinkButton>
-                <LinkButton href="/products" variant="secondary" track="cta:hero-platforms">Explore Our Platforms</LinkButton>
+                <LinkButton href="/book-a-meeting" track="cta:hero-book-meeting">Book a Meeting</LinkButton>
+                <LinkButton href="/products" variant="secondary" track="cta:hero-platforms">Explore Platforms</LinkButton>
               </div>
               <p className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">
                 <span className="inline-flex items-center gap-2 font-semibold text-fg"><Phone className="size-4 text-brand-blue" aria-hidden /> Speak with our team</span>
@@ -111,17 +111,17 @@ export default function HomePage() {
         <div className="container-x">
           <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="eyebrow mb-3">Platforms</p>
-              <h2 className="text-3xl font-semibold tracking-tight text-fg sm:text-4xl">Built for scale. Ready for your brand.</h2>
+              <p className="eyebrow mb-3">What we build</p>
+              <h2 className="text-3xl font-semibold tracking-tight text-fg sm:text-4xl">Four platforms. One enterprise partner.</h2>
             </div>
             <Link href="/products" className="text-sm font-semibold text-brand-blue hover:text-fg">All {products.length} products →</Link>
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { slug: "neobank", photo: "/photos/card-payment.webp", alt: "Customer paying with a branded bank card",  title: "Neobank + Card", text: "Digital accounts, branded cards and payments — governed from a single operations console.", color: "#0195ff", icon: CreditCard, points: ["Branded Visa / Mastercard cards", "Accounts & payments", "Operations console"] },
-              { slug: "ai-agent-platform", photo: "/photos/developers.webp", alt: "Engineers building enterprise AI software",  title: "Enterprise AI Solution", text: "Intelligent agents that execute real work, under human governance at every step.", color: "#0073cc", icon: Bot, points: ["AI employees, named & accountable", "Human approval on actions", "Full audit trail"] },
-              { slug: "stablecoin-payment", photo: "/photos/card-terminal.webp", alt: "Card payment at a retail terminal",  title: "Stablecoin Platform", text: "Stablecoin accounts, payments and settlement infrastructure for global business.", color: "#33aaff", icon: Coins, points: ["Stablecoin accounts", "Payments & settlement", "Treasury controls"] },
-              { slug: "rwa-platform", photo: "/photos/trading-desk.webp", alt: "Trader monitoring tokenized asset markets",  title: "RWA Tokenization", text: "Tokenization infrastructure for real-world assets, designed for regulated markets.", color: "#66bfff", icon: Landmark, points: ["Asset issuance", "Compliance-aware flows", "Investor management"] },
+              { slug: "neobank", photo: "/photos/card-payment.webp", alt: "Customer paying with a branded bank card",  title: "Neobank + Card", text: "For banks and fintechs launching their own digital bank: accounts, branded cards and payments from one operations console.", color: "#0195ff", icon: CreditCard, points: ["Branded Visa / Mastercard cards", "Accounts & payments", "Operations console"] },
+              { slug: "ai-agent-platform", photo: "/photos/developers.webp", alt: "Engineers building enterprise AI software",  title: "Enterprise AI Solution", text: "For large organisations that want AI employees doing real work — sales, support, operations — with human approval.", color: "#0073cc", icon: Bot, points: ["AI employees, named & accountable", "Human approval on actions", "Full audit trail"] },
+              { slug: "stablecoin-payment", photo: "/photos/card-terminal.webp", alt: "Card payment at a retail terminal",  title: "Stablecoin Platform", text: "For businesses moving money globally: stablecoin accounts, payments and settlement infrastructure.", color: "#33aaff", icon: Coins, points: ["Stablecoin accounts", "Payments & settlement", "Treasury controls"] },
+              { slug: "rwa-platform", photo: "/photos/trading-desk.webp", alt: "Trader monitoring tokenized asset markets",  title: "RWA Tokenization", text: "For asset owners and institutions tokenizing real estate, funds and other real-world assets.", color: "#66bfff", icon: Landmark, points: ["Asset issuance", "Compliance-aware flows", "Investor management"] },
             ].map((p) => (
               <Link key={p.slug} href={`/products/${p.slug}`} data-track={`cta:hero-product-${p.slug}`} className="group relative flex flex-col overflow-hidden rounded-3xl border border-line bg-white p-6 shadow-[0_18px_50px_-30px_rgb(11_20_36/0.35)] transition-all duration-300 hover:-translate-y-1 hover:border-line-strong  hover:shadow-[0_24px_60px_-24px_rgb(1_149_255/0.35)]">
                 <span className="relative -mx-6 -mt-6 mb-6 block h-44 overflow-hidden">
