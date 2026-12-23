@@ -26,7 +26,7 @@ export function buildMetadata({ title, description, path, type = "website", noin
   const desc = trimDescription(description);
   // Avoid "Contact Shivacha | Shivacha": only append the brand when the title lacks it.
   const socialTitle = title.toLowerCase().includes(siteConfig.shortName.toLowerCase()) ? title : `${title} | ${siteConfig.shortName}`;
-  const ogImage = { url: `${siteConfig.url}/opengraph-image`, width: 1200, height: 630, alt: `${siteConfig.name} — Enterprise AI, FinTech & Blockchain Engineering` };
+  const ogImage = { url: `${siteConfig.url}/opengraph-image`, width: 1200, height: 630, alt: `${siteConfig.name} | Enterprise AI, FinTech & Blockchain` };
   return {
     title: { absolute: socialTitle },
     description: desc,
