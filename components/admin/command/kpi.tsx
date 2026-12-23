@@ -19,7 +19,7 @@ export function Sparkline({ data, className, tone = "blue", label }: { data: num
   const x = (i: number) => (i / (data.length - 1)) * (W - 4) + 2;
   const y = (v: number) => H - 3 - ((v - min) / (max - min || 1)) * (H - 8);
   const pts = data.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`);
-  const color = { blue: "#0b73d9", violet: "#6d4fe0", amber: "#c27a07", red: "#d03b3b", green: "#0f8a5f" }[tone];
+  const color = { blue: "#0073cc", violet: "#005fa8", amber: "#c27a07", red: "#d03b3b", green: "#0f8a5f" }[tone];
   const id = `spk-${label.replace(/\W+/g, "")}`;
   return (
     <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className={cn("h-8 w-full overflow-visible", className)} role="img" aria-label={`${label}, last 12 months: ${data.join(", ")}`}>
