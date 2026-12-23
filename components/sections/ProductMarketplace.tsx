@@ -41,12 +41,11 @@ export function ProductMarketplace({ items }: { items: ProductCard[] }) {
   }, []);
 
   const cats = useMemo(() => [...new Set(items.filter((i) => tab === "all" || i.division === tab).map((i) => i.category))], [items, tab]);
-  const list = items.filter(
-    (i) =>
-      (tab === "all" || i.division === tab) &&
-      (!cat || i.category === cat) &&
-      (!q || `${i.name} ${i.tagline} ${i.category}`.toLowerCase().includes(q.toLowerCase())),
-  );
+  const terms = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const list = items.filter((i) => {
+    const hay = `${i.name} ${i.tagline} ${i.category} ${i.division} ${divisionLabel[i.division]} ${i.slug.replace(/-/g, " ")}`.toLowerCase();
+    return (tab === "all" || i.division === tab) && (!cat || i.category === cat) && terms.every((t) => hay.includes(t));
+  });
 
   return (
     <div>
@@ -113,7 +112,13 @@ export function ProductMarketplace({ items }: { items: ProductCard[] }) {
           </Link>
         ))}
       </div>
-      {!list.length && <p className="py-16 text-center text-muted">No products match your filters.</p>}
+      <p aria-live="polite" className="mt-6 text-xs text-dim">{list.length} products</p>
+      {!list.length && (
+        <div className="py-16 text-center">
+          <p className="text-muted">No products match your filters.</p>
+          <button onClick={() => { setTab("all"); setCat(null); setQ(""); }} className="btn btn-primary mt-5">Clear all filters</button>
+        </div>
+      )}
     </div>
   );
 }
