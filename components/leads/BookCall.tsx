@@ -90,7 +90,7 @@ export function Modal({ open, onClose, title, children, wide }: { open: boolean;
       >
         <div className="flex items-center justify-between border-b border-line px-6 py-4">
           <p className="font-semibold text-fg">{title}</p>
-          <button type="button" onClick={onClose} aria-label="Close" className="flex size-9 items-center justify-center rounded-full border border-line text-muted hover:text-fg">
+          <button type="button" onClick={onClose} aria-label="Close" className="flex size-11 items-center justify-center rounded-full border border-line text-muted hover:text-fg">
             <X className="size-4" />
           </button>
         </div>
