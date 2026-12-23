@@ -16,7 +16,7 @@ export default async function WorkPage() {
   const caseStudies = await allCaseStudies();
   return (
     <>
-      <PageHero crumbs={[{ name: "Work", href: "/work" }]} eyebrow={<span className="eyebrow">Work</span>} title="How we approach complex systems." lede="Engineering write-ups from our divisions. Reference architectures describe our approach to a class of system; client case studies are published only with verified client approval." />
+      <PageHero crumbs={[{ name: "Work", href: "/work" }]} eyebrow={<span className="eyebrow">Work</span>} title="How we approach complex systems." lede="Engineering write-ups from our divisions. Sample case studies use fictional company names and show how our ready products would be deployed; reference architectures describe our approach to a class of system; client case studies are published only with verified client approval." />
       <Section className="pt-0">
         <WorkListing items={caseStudies} />
       </Section>
