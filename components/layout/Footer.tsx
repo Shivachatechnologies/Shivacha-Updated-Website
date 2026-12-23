@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { siFacebook, siInstagram, siThreads, siX, siYoutube } from "simple-icons";
 import { MessageCircle, Briefcase, Mail, MapPin, MessageSquare, Phone, Users } from "lucide-react";
@@ -115,7 +114,7 @@ export function Footer({ nav = footerNav }: { nav?: NavColumn[] }) {
 
         {/* Worldwide network */}
         <div className="relative border-b border-line py-14">
-          <Image src="/graphics/3d-globe.jpg" alt="" aria-hidden width={640} height={480} sizes="560px" className="pointer-events-none absolute -top-10 right-[-6%] hidden w-[46%] max-w-[600px] opacity-40 mix-blend-screen lg:block" style={{ maskImage: "radial-gradient(closest-side, black 55%, transparent)" }} />
+          <div aria-hidden className="pointer-events-none absolute -top-24 right-[4%] hidden size-72 rounded-full bg-[#0195ff]/15 blur-3xl lg:block" />
           <div className="relative mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="eyebrow mb-3">Worldwide network</p>
