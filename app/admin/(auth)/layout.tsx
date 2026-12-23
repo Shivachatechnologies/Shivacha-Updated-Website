@@ -4,7 +4,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       <div className="w-full max-w-sm">
         <div className="mb-8 flex items-center gap-2.5">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/shivacha-mark.svg" alt="" className="size-7" />
+          <img src="/brand/shivacha-mark.svg?v=5" alt="" className="size-7" />
           <span className="text-[15px] font-semibold tracking-tight text-fg">
             Shivacha <span className="font-normal text-muted">Admin</span>
           </span>
