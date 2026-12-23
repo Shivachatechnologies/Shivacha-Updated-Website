@@ -154,7 +154,7 @@ export default async function SocialPage({ searchParams }: { searchParams: Promi
               </ActionForm>
             </Panel>
             <Panel title="Platform capabilities">
-              <table className="w-full text-xs">
+              <div className="overflow-x-auto"><table className="w-full min-w-[560px] text-xs">
                 <thead>
                   <tr className="text-left text-dim"><th className="py-1 font-medium">Platform</th><th className="font-medium">Publishing</th><th className="font-medium">Followers</th></tr>
                 </thead>
@@ -171,7 +171,7 @@ export default async function SocialPage({ searchParams }: { searchParams: Promi
                     );
                   })}
                 </tbody>
-              </table>
+              </table></div>
               <p className="mt-2 text-xs text-dim">Reach, impressions, engagement and clicks are not pulled from any API; enter them from each platform&apos;s own report. A post is marked published only after the platform returns its post ID.</p>
             </Panel>
             <Panel title="Growth rules">
