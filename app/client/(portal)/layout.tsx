@@ -23,7 +23,7 @@ export default async function PortalLayout({ children }: { children: React.React
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <div className="flex min-w-0 items-center gap-2.5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/shivacha-mark.svg" alt="" className="size-6 shrink-0" />
+            <img src="/brand/shivacha-mark.svg?v=5" alt="" className="size-6 shrink-0" />
             <div className="min-w-0">
               <p className="truncate text-[14px] font-semibold text-fg">{u.clientName}</p>
               <p className="truncate text-[11.5px] text-dim">Shivacha Client Portal · {u.name}</p>
