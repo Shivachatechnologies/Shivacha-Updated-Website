@@ -16,6 +16,7 @@ import { FAQ } from "@/components/sections/FAQ";
 import { generalFaqs } from "@/data/faqs";
 import { CTABand } from "@/components/sections/CTABand";
 import { Cover } from "@/components/graphics/Cover";
+import { LogoBadge } from "@/components/graphics/DivisionArt";
 import { BookCallButton } from "@/components/leads/BookCall";
 
 export const generateMetadata = () => withSeo(buildMetadata({
@@ -87,8 +88,9 @@ export default function HomePage() {
           </div>
           <div className="h-6" />
           <figure className="relative overflow-hidden rounded-t-[28px] sm:rounded-[28px]">
-            <Image src="/photos/team-meeting.webp" alt="Engineering team planning a platform launch" width={1600} height={900} priority sizes="100vw" className="aspect-[16/10] w-full object-cover sm:aspect-[21/9]" />
+            <Image src="/photos/team-table.webp" alt="Engineering team planning a platform launch" width={1600} height={900} priority sizes="100vw" className="aspect-[16/10] w-full object-cover sm:aspect-[21/9]" />
             <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#04101f]/70 via-transparent to-transparent" />
+            <LogoBadge className="top-4 left-4" />
             <figcaption className="absolute right-4 bottom-4 left-4 flex flex-wrap items-end justify-between gap-3 sm:right-6 sm:bottom-6 sm:left-6">
               <span className="max-w-md text-lg leading-snug font-semibold text-white sm:text-2xl">Neobank · Branded Cards · Enterprise AI · Stablecoin · RWA Tokenization</span>
               <span className="rounded-full bg-white/15 px-3.5 py-1.5 text-[12.5px] font-semibold text-white backdrop-blur">{offices}</span>
@@ -131,14 +133,15 @@ export default function HomePage() {
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { slug: "neobank", photo: "/photos/card-payment.webp", alt: "Customer paying with a branded bank card",  title: "Neobank + Card", text: "For banks and fintechs launching their own digital bank: accounts, branded cards and payments from one operations console.", color: "#0195ff", icon: CreditCard, points: ["Branded Visa / Mastercard cards", "Accounts & payments", "Operations console"] },
-              { slug: "ai-agent-platform", photo: "/photos/developers.webp", alt: "Engineers building enterprise AI software",  title: "Enterprise AI Solution", text: "For large organisations that want AI employees doing real work — sales, support, operations — with human approval.", color: "#0073cc", icon: Bot, points: ["AI employees, named & accountable", "Human approval on actions", "Full audit trail"] },
-              { slug: "stablecoin-payment", photo: "/photos/card-terminal.webp", alt: "Card payment at a retail terminal",  title: "Stablecoin Platform", text: "For businesses moving money globally: stablecoin accounts, payments and settlement infrastructure.", color: "#33aaff", icon: Coins, points: ["Stablecoin accounts", "Payments & settlement", "Treasury controls"] },
-              { slug: "rwa-platform", photo: "/photos/trading-desk.webp", alt: "Trader monitoring tokenized asset markets",  title: "RWA Tokenization", text: "For asset owners and institutions tokenizing real estate, funds and other real-world assets.", color: "#66bfff", icon: Landmark, points: ["Asset issuance", "Compliance-aware flows", "Investor management"] },
+              { slug: "neobank", photo: "/photos/mobile-banking.webp", alt: "Customer using a digital bank and branded card on mobile",  title: "Neobank + Card", text: "For banks and fintechs launching their own digital bank: accounts, branded cards and payments from one operations console.", color: "#0195ff", icon: CreditCard, points: ["Branded Visa / Mastercard cards", "Accounts & payments", "Operations console"] },
+              { slug: "ai-agent-platform", photo: "/photos/dev-team.webp", alt: "Engineering team building enterprise AI software",  title: "Enterprise AI Solution", text: "For large organisations that want AI employees doing real work — sales, support, operations — with human approval.", color: "#0073cc", icon: Bot, points: ["AI employees, named & accountable", "Human approval on actions", "Full audit trail"] },
+              { slug: "stablecoin-payment", photo: "/photos/phone-markets.webp", alt: "Global money movement from a phone",  title: "Stablecoin Platform", text: "For businesses moving money globally: stablecoin accounts, payments and settlement infrastructure.", color: "#33aaff", icon: Coins, points: ["Stablecoin accounts", "Payments & settlement", "Treasury controls"] },
+              { slug: "rwa-platform", photo: "/photos/real-estate.webp", alt: "Real-world asset being tokenized",  title: "RWA Tokenization", text: "For asset owners and institutions tokenizing real estate, funds and other real-world assets.", color: "#66bfff", icon: Landmark, points: ["Asset issuance", "Compliance-aware flows", "Investor management"] },
             ].map((p) => (
               <Link key={p.slug} href={`/products/${p.slug}`} data-track={`cta:hero-product-${p.slug}`} className="group relative flex flex-col overflow-hidden rounded-3xl border border-line bg-white p-6 shadow-[0_18px_50px_-30px_rgb(11_20_36/0.35)] transition-all duration-300 hover:-translate-y-1 hover:border-line-strong  hover:shadow-[0_24px_60px_-24px_rgb(1_149_255/0.35)]">
                 <span className="relative -mx-6 -mt-6 mb-6 block h-44 overflow-hidden">
                   <Image src={p.photo} alt={p.alt} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 320px" className="object-cover transition-transform duration-500 group-hover:scale-[1.04]" loading="lazy" />
+                  <LogoBadge />
                   <span aria-hidden className="absolute inset-x-0 bottom-0 h-1" style={{ background: `linear-gradient(90deg, ${p.color}, transparent)` }} />
                 </span>
                 <span className="flex size-12 items-center justify-center rounded-2xl" style={{ background: `${p.color}1f`, color: p.color }}>
@@ -251,7 +254,7 @@ export default function HomePage() {
 
       {/* GLOBAL DELIVERY */}
       <section data-theme="dark" className="relative overflow-hidden bg-[#04101f] text-fg">
-        <Image src="/photos/skyline-night.webp" alt="" aria-hidden width={1600} height={900} sizes="100vw" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-35" />
+        <Image src="/photos/city-aerial.webp" alt="" aria-hidden width={1600} height={900} sizes="100vw" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-35" />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-[#04101f] via-[#04101f]/80 to-transparent" />
         <div className="container-x relative py-10 sm:py-14">
           <p className="eyebrow mb-4">Global delivery</p>
@@ -291,7 +294,8 @@ export default function HomePage() {
           </div>
           <div className="min-w-0">
             <figure className="relative overflow-hidden rounded-[28px] border border-line">
-              <Image src="/photos/developers-review.webp" alt="Engineers reviewing a production system together" width={1200} height={800} sizes="(max-width: 1024px) 100vw, 600px" className="aspect-[3/2] w-full object-cover" loading="lazy" />
+              <Image src="/photos/analytics-team.webp" alt="Engineers reviewing a production system together" width={1200} height={800} sizes="(max-width: 1024px) 100vw, 600px" className="aspect-[3/2] w-full object-cover" loading="lazy" />
+              <LogoBadge />
               <figcaption className="absolute bottom-4 left-4 rounded-full bg-[#050c18]/55 px-3.5 py-1.5 text-[12.5px] font-semibold text-white backdrop-blur">
                 One organisation, end to end
               </figcaption>
