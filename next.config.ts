@@ -94,6 +94,8 @@ const nextConfig: NextConfig = {
   async redirects() {
     // Legacy URLs from the previous shivacha.com site.
     return [
+      // One canonical host: www duplicates the apex site, so send it to shivacha.com.
+      { source: "/:path*", has: [{ type: "host", value: "www.shivacha.com" }], destination: "https://shivacha.com/:path*", permanent: true },
       { source: "/about", destination: "/company/about", permanent: true },
       { source: "/team", destination: "/company/leadership", permanent: true },
       { source: "/why-us", destination: "/company/engineering", permanent: true },
