@@ -21,9 +21,9 @@ import { ProductPlatformArt } from "@/components/graphics/ProductPlatformArt";
 import { BookCallButton } from "@/components/leads/BookCall";
 
 export const generateMetadata = () => withSeo(buildMetadata({
-  title: "Shivacha Technologies — FinTech, Enterprise AI, Web3 & Cloud Engineering",
+  title: "Shivacha Technologies — Enterprise AI, FinTech & Blockchain Engineering",
   description:
-    "Shivacha designs, builds and operates the platforms behind digital finance and intelligent enterprise: neobanks and branded cards, enterprise AI, stablecoin and tokenization infrastructure, plus custom engineering and dedicated teams.",
+    "Shivacha designs, builds and operates enterprise AI systems, digital banking and card platforms, and blockchain infrastructure — stablecoin payments and RWA tokenization — for enterprises, banks and institutions worldwide.",
   path: "/",
 }));
 
@@ -35,13 +35,15 @@ const engagement = [
 ];
 
 const principles = [
-  { icon: Layers, title: "One engineering organisation", text: "FinTech, AI, digital asset and cloud specialists working as one integrated organisation." },
+  { icon: Layers, title: "One engineering organisation", text: "Enterprise AI, FinTech, Blockchain and cloud specialists working as one integrated organisation." },
   { icon: ShieldCheck, title: "Security from day one", text: "Security architecture, least-privilege access and audit readiness built into every programme." },
   { icon: KeyRound, title: "Your IP, your cloud", text: "Your intellectual property, data and infrastructure remain under your control." },
 ];
 
 export default function HomePage() {
   const latest = [...insights].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+  const featuredSample = caseStudies[1];
+  const otherSamples = [caseStudies[0], caseStudies[2], caseStudies[3], caseStudies[4]];
   const offices = siteConfig.offices.map((o) => o.label.replace(", Texas", "")).join(" · ");
 
   return (
@@ -52,14 +54,14 @@ export default function HomePage() {
         <div className="container-x relative">
           <div className="grid gap-6 pb-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] lg:items-end lg:gap-12 lg:pb-10">
             <div className="min-w-0">
-              <p className="eyebrow mb-6">AI · FinTech · Blockchain — Enterprise Technology Company</p>
+              <p className="eyebrow mb-6">Enterprise AI · FinTech · Blockchain — Enterprise Technology Company</p>
               <h1 className="text-[2.9rem] leading-[0.98] font-semibold tracking-[-0.045em] text-balance text-fg sm:text-[4.2rem] lg:text-[5.2rem] xl:text-[6rem]">
                 Enterprise AI. FinTech. <span className="text-brand-blue">Blockchain.</span>
               </h1>
             </div>
             <div className="min-w-0 lg:pb-2">
               <p className="lede">
-                We engineer the platforms behind modern finance and intelligent enterprise — digital banks and branded cards, enterprise AI systems, stablecoin payments and tokenized assets, built for institutions operating at global scale.
+                We engineer enterprise AI systems, digital banking and card platforms, and blockchain infrastructure for tokenized assets — three divisions, one accountable organisation, built for enterprises and institutions operating at global scale.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <LinkButton href="/book-a-meeting" track="cta:hero-book-meeting">Book a Meeting</LinkButton>
@@ -89,16 +91,16 @@ export default function HomePage() {
           </div>
           <div className="h-6" />
           <figure className="relative overflow-hidden rounded-t-[28px] sm:rounded-[28px]">
-            <Image src="/photos/team-table.webp" alt="Engineering team planning a platform launch" width={1600} height={900} priority sizes="100vw" className="aspect-[16/10] w-full object-cover sm:aspect-[21/9]" />
+            <Image src="/photos/team-table.webp" alt="Engineering team planning a platform launch" width={1600} height={900} priority sizes="(max-width: 1600px) 100vw, 1600px" className="aspect-[16/10] w-full object-cover sm:aspect-[21/9]" />
             <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#04101f]/70 via-transparent to-transparent" />
             <LogoBadge className="top-4 left-4" />
             <figcaption className="absolute right-4 bottom-4 left-4 flex flex-wrap items-end justify-between gap-3 sm:right-6 sm:bottom-6 sm:left-6">
-              <span className="max-w-md text-lg leading-snug font-semibold text-white sm:text-2xl">Neobank · Branded Cards · Enterprise AI · Stablecoin · RWA Tokenization</span>
+              <span className="max-w-md text-lg leading-snug font-semibold text-white sm:text-2xl">Enterprise AI Solutions · Neobank & Branded Cards · Stablecoin & RWA Tokenization</span>
               <span className="rounded-full bg-white/15 px-3.5 py-1.5 text-[12.5px] font-semibold text-white backdrop-blur">{offices}</span>
             </figcaption>
           </figure>
           <dl className="grid grid-cols-1 gap-y-4 border-b border-line py-7 sm:grid-cols-3 sm:gap-x-8">
-            <div><dt className="label-tech">Divisions</dt><dd className="mt-1.5 text-[15px] font-medium text-fg">Web3 · FinTech · Digital Assets · AI · Cloud</dd></div>
+            <div><dt className="label-tech">Divisions</dt><dd className="mt-1.5 text-[15px] font-medium text-fg">Enterprise AI · FinTech · Blockchain · Cloud</dd></div>
             <div><dt className="label-tech">Engagement</dt><dd className="mt-1.5 text-[15px] font-medium text-fg">Platforms · Engineering · Managed teams</dd></div>
             <div><dt className="label-tech">Delivery</dt><dd className="mt-1.5 text-[15px] font-medium text-fg">Your IP and cloud, under your control</dd></div>
           </dl>
@@ -122,6 +124,22 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* INSIGHTS */}
+      <Section>
+        <SectionHeader eyebrow="Research & perspectives" title="Perspectives on what comes next." action={{ label: "All insights", href: "/insights" }} />
+        <div className="grid gap-8 md:grid-cols-3 md:gap-6">
+          {latest.map((a) => (
+            <Link key={a.slug} href={`/insights/${a.slug}`} className="group flex flex-col">
+              <Cover kind={a.category} />
+              <span className="mt-4 font-mono text-[11.5px] text-dim">
+                {new Date(a.date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })} · {a.readingTime}
+              </span>
+              <h3 className="mt-2 text-lg leading-snug font-medium tracking-[-0.01em] text-fg group-hover:text-brand-blue">{a.title}</h3>
+            </Link>
+          ))}
+        </div>
+      </Section>
+
       {/* FLAGSHIP PRODUCTS */}
       <section className="bg-[#f6f8fb] py-10 sm:py-14" data-tone="plain">
         <div className="container-x">
@@ -134,17 +152,18 @@ export default function HomePage() {
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { slug: "neobank", preview: "banking" as const, modules: ["Accounts", "Branded cards", "Payments", "KYC"], photo: "/photos/mobile-banking.webp", alt: "Customer using a digital bank and branded card on mobile",  title: "Neobank + Card", text: "For banks and financial institutions launching a digital bank: accounts, branded cards and payments, governed from one operations console.", color: "#0195ff", icon: CreditCard, points: ["Branded Visa / Mastercard cards", "Accounts & payments", "Operations console"] },
-              { slug: "ai-agent-platform", preview: "ai-agent" as const, modules: ["Sales agent", "Support agent", "Approvals", "Audit trail"], photo: "/photos/dev-team.webp", alt: "Engineering team building enterprise AI software",  title: "Enterprise AI Solution", text: "For enterprises deploying AI employees across sales, support and operations, with human approval on every critical action.", color: "#0073cc", icon: Bot, points: ["AI employees, named & accountable", "Human approval on actions", "Full audit trail"] },
-              { slug: "stablecoin-payment", preview: "payments" as const, modules: ["Stablecoin accounts", "Settlement", "Treasury", "Compliance"], photo: "/photos/phone-markets.webp", alt: "Global money movement from a phone",  title: "Stablecoin Platform", text: "For institutions and platforms moving value globally: stablecoin accounts, payments and settlement infrastructure.", color: "#33aaff", icon: Coins, points: ["Stablecoin accounts", "Payments & settlement", "Treasury controls"] },
-              { slug: "rwa-platform", preview: "tokenization" as const, modules: ["Asset issuance", "Investors", "Distributions", "Compliance"], photo: "/photos/real-estate.webp", alt: "Real-world asset being tokenized",  title: "RWA Tokenization", text: "For asset owners and institutions tokenizing real estate, funds and other real-world assets.", color: "#66bfff", icon: Landmark, points: ["Asset issuance", "Compliance-aware flows", "Investor management"] },
+              { slug: "ai-agent-platform", division: "Enterprise AI", preview: "ai-agent" as const, modules: ["Sales agent", "Support agent", "Approvals", "Audit trail"], photo: "/photos/dev-team.webp", alt: "Engineering team building enterprise AI software",  title: "Enterprise AI Solution", text: "For enterprises deploying AI employees across sales, support and operations, with human approval on every critical action.", color: "#0073cc", icon: Bot, points: ["AI employees, named & accountable", "Human approval on actions", "Full audit trail"] },
+              { slug: "neobank", division: "FinTech", preview: "banking" as const, modules: ["Accounts", "Branded cards", "Payments", "KYC"], photo: "/photos/mobile-banking.webp", alt: "Customer using a digital bank and branded card on mobile",  title: "Neobank + Card", text: "For banks and financial institutions launching a digital bank: accounts, branded cards and payments, governed from one operations console.", color: "#0195ff", icon: CreditCard, points: ["Branded Visa / Mastercard cards", "Accounts & payments", "Operations console"] },
+              { slug: "stablecoin-payment", division: "Blockchain", preview: "payments" as const, modules: ["Stablecoin accounts", "Settlement", "Treasury", "Compliance"], photo: "/photos/phone-markets.webp", alt: "Global money movement from a phone",  title: "Stablecoin Platform", text: "For institutions and platforms moving value globally: stablecoin accounts, payments and settlement infrastructure.", color: "#33aaff", icon: Coins, points: ["Stablecoin accounts", "Payments & settlement", "Treasury controls"] },
+              { slug: "rwa-platform", division: "Blockchain", preview: "tokenization" as const, modules: ["Asset issuance", "Investors", "Distributions", "Compliance"], photo: "/photos/real-estate.webp", alt: "Real-world asset being tokenized",  title: "RWA Tokenization", text: "For asset owners and institutions tokenizing real estate, funds and other real-world assets.", color: "#66bfff", icon: Landmark, points: ["Asset issuance", "Compliance-aware flows", "Investor management"] },
             ].map((p) => (
               <Link key={p.slug} href={`/products/${p.slug}`} data-track={`cta:hero-product-${p.slug}`} className="group relative flex flex-col overflow-hidden rounded-3xl border border-line bg-white p-6 shadow-[0_18px_50px_-30px_rgb(11_20_36/0.35)] transition-all duration-300 hover:-translate-y-1 hover:border-line-strong  hover:shadow-[0_24px_60px_-24px_rgb(1_149_255/0.35)]">
                 <ProductPlatformArt product={{ slug: p.slug, name: p.title, preview: p.preview, modules: p.modules }} className="-mx-6 -mt-6 mb-6 aspect-[16/10] rounded-none border-0 shadow-none" compact />
                 <span className="flex size-12 items-center justify-center rounded-2xl" style={{ background: `${p.color}1f`, color: p.color }}>
                   <p.icon className="size-6" strokeWidth={1.7} aria-hidden />
                 </span>
-                <span className="mt-5 flex items-center justify-between gap-2 text-[19px] font-semibold tracking-tight text-fg">
+                <span className="mt-5 text-[11px] font-bold tracking-[0.12em] uppercase" style={{ color: p.color }}>{p.division}</span>
+                <span className="mt-1.5 flex items-center justify-between gap-2 text-[19px] font-semibold tracking-tight text-fg">
                   {p.title}
                   <ArrowUpRight className="size-5 shrink-0 text-muted transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand-blue" aria-hidden />
                 </span>
@@ -175,9 +194,9 @@ export default function HomePage() {
           </div>
           <ol className="border-t border-line">
             {[
-              ["01", "FinTech", "Digital banking, card programmes, payments, ledgers and reconciliation at scale.", "/capabilities/fintech"],
-              ["02", "Enterprise AI", "Enterprise AI systems with human governance, accountability and a complete audit trail.", "/capabilities/ai"],
-              ["03", "Web3 & Digital Assets", "Digital asset exchanges, wallets, stablecoin infrastructure and tokenization.", "/capabilities/web3"],
+              ["01", "Enterprise AI", "AI employees and enterprise AI systems with human governance, accountability and a complete audit trail.", "/capabilities/ai"],
+              ["02", "FinTech", "Digital banking, card programmes, payments, ledgers and reconciliation at scale.", "/capabilities/fintech"],
+              ["03", "Blockchain & Digital Assets", "Stablecoin infrastructure, RWA tokenization, wallets and digital asset exchanges.", "/capabilities/web3"],
               ["04", "Cloud & Security", "Resilient cloud architecture, security engineering and audit-ready operations.", "/capabilities/cloud"],
               ["05", "Product Engineering", "Bespoke platforms and senior engineering teams embedded in your organisation.", "/services"],
             ].map(([n, t, d, h]) => (
@@ -194,32 +213,71 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* PROOF — reference architectures, honestly labelled */}
-      <section className="bg-[#f6f8fb] py-10 sm:py-14" data-tone="plain">
+      {/* PROOF — sample case studies on ready products, honestly labelled.
+          No client names, logos, numbers or results: fictional companies only,
+          each mapped to the ready product a live demo would walk through. */}
+      <section className="bg-[#04101f] py-10 text-white sm:py-14" data-theme="dark">
         <div className="container-x">
           <div className="mb-6 grid gap-4 lg:grid-cols-2 lg:items-end">
             <div>
-              <p className="eyebrow mb-3">Reference architectures</p>
-              <h2 className="text-3xl font-semibold tracking-tight text-fg sm:text-5xl">Engineering you can inspect, in detail.</h2>
+              <p className="eyebrow mb-3">Proof you can inspect</p>
+              <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-5xl">Ready products. Sample deployments. Live demos.</h2>
             </div>
             <p className="lede lg:justify-self-end lg:text-right">
-              Clearly labelled sample case studies show how our production-ready platforms are deployed. Client work is published only with verified client approval.
+              Five clearly labelled <strong className="text-white">sample case studies</strong> — fictional companies, real platform architecture — show exactly how our ready products deploy. Client work is published only with verified client approval.
             </p>
           </div>
-          <div className="grid gap-4 md:grid-cols-3">
-            {caseStudies.slice(0, 3).map((c) => (
-              <Link key={c.slug} href={`/work/${c.slug}`} className="group flex flex-col rounded-3xl border border-line bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_-24px_rgb(1_149_255/0.35)] sm:p-7">
-                <span className="inline-flex w-fit rounded-full bg-brand-blue/10 px-3 py-1 text-[11.5px] font-semibold tracking-wide text-brand-blue uppercase">{c.kind === "sample-case-study" ? "Sample case study" : "Reference architecture"}</span>
-                <span className="mt-5 text-xl leading-snug font-semibold tracking-tight text-fg">{c.title}</span>
-                <span className="mt-3 text-[14.5px] leading-relaxed text-muted">{c.summary}</span>
-                <span className="mt-auto pt-6 text-sm font-semibold text-brand-blue">Read the architecture →</span>
-              </Link>
-            ))}
-          </div>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <LinkButton href="/work" variant="secondary" track="cta:proof-work">All case studies & architectures</LinkButton>
-            <LinkButton href="/security" variant="secondary" track="cta:proof-security">Security &amp; governance</LinkButton>
-            <LinkButton href="/request-demo" track="cta:proof-demo">Request a live demo</LinkButton>
+          <div className="grid gap-4 lg:grid-cols-[1.05fr_0.95fr]">
+            {/* Featured sample */}
+            <article className="overflow-hidden rounded-3xl border border-white/12 bg-white/[0.04] p-5 sm:p-7">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="rounded-full bg-[#0195ff] px-3 py-1 text-[11px] font-bold tracking-[0.08em] text-white uppercase">Sample case study</span>
+                <span className="rounded-full border border-white/20 px-3 py-1 text-[11px] font-semibold tracking-[0.08em] text-white/80 uppercase">Fictional company</span>
+                <span className="rounded-full border border-white/20 px-3 py-1 text-[11px] font-semibold tracking-[0.08em] text-white/80 uppercase">Ready product: Enterprise AI Solution</span>
+              </div>
+              <ProductPlatformArt product={{ slug: "ai-agent-platform", name: "Enterprise AI Solution", preview: "ai-agent", modules: ["Sales agent", "Support agent", "Approvals", "Audit trail"] }} className="mt-5 aspect-[16/9]" compact />
+              <h3 className="mt-6 text-2xl leading-snug font-semibold tracking-tight">{featuredSample.title}</h3>
+              <p className="mt-3 text-[15px] leading-relaxed text-white/70">{featuredSample.summary}</p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <LinkButton href={`/work/${featuredSample.slug}`} track="cta:proof-featured-sample">Read the sample</LinkButton>
+                <LinkButton href="/request-demo" variant="secondary" track="cta:proof-featured-demo">See this product live</LinkButton>
+              </div>
+            </article>
+            {/* Remaining samples + what a demo shows */}
+            <div className="flex flex-col gap-4">
+              <ul className="divide-y divide-white/10 overflow-hidden rounded-3xl border border-white/12 bg-white/[0.04]">
+                {otherSamples.map((c) => (
+                  <li key={c.slug}>
+                    <Link href={`/work/${c.slug}`} className="group flex items-start gap-4 p-5 transition-colors hover:bg-white/[0.05] sm:p-6">
+                      <span className="mt-0.5 shrink-0 rounded-full bg-[#0195ff]/15 px-2.5 py-1 text-[10.5px] font-bold tracking-[0.08em] text-[#66bfff] uppercase">Sample</span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-[16.5px] leading-snug font-semibold tracking-tight group-hover:text-[#66bfff]">{c.title}</span>
+                        <span className="mt-1.5 line-clamp-2 block text-[13.5px] leading-relaxed text-white/65">{c.summary}</span>
+                      </span>
+                      <ArrowUpRight className="mt-1 size-5 shrink-0 text-white/50 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#66bfff]" aria-hidden />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <div className="rounded-3xl border border-white/12 bg-white/[0.04] p-5 sm:p-6">
+                <p className="text-[11px] font-bold tracking-[0.1em] text-[#66bfff] uppercase">In a live demo, you inspect</p>
+                <ul className="mt-4 grid gap-x-6 gap-y-3 sm:grid-cols-2">
+                  {["The ready platform, end to end", "Admin & operations console", "Architecture & licensed-partner route", "Launch plan, scope & timeline"].map((t) => (
+                    <li key={t} className="flex items-start gap-2.5 text-[14px] text-white/85">
+                      <Check className="mt-0.5 size-4 shrink-0 text-[#0195ff]" aria-hidden /> {t}
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <LinkButton href="/request-demo" track="cta:proof-demo">Request a live demo</LinkButton>
+                  <LinkButton href="/work" variant="secondary" track="cta:proof-work">All samples & architectures</LinkButton>
+                  <LinkButton href="/trust" variant="secondary" track="cta:proof-trust">Trust Center</LinkButton>
+                </div>
+                <p className="mt-5 border-t border-white/10 pt-4 text-[13px] leading-relaxed text-white/60">
+                  No invented clients, logos, metrics or results anywhere on this site. Sample data in product screens is labelled as such.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -251,7 +309,7 @@ export default function HomePage() {
 
       {/* GLOBAL DELIVERY */}
       <section data-theme="dark" className="relative overflow-hidden bg-[#04101f] text-fg">
-        <Image src="/photos/city-aerial.webp" alt="" aria-hidden width={1600} height={900} sizes="100vw" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-35" />
+        <Image src="/photos/city-aerial.webp" alt="" aria-hidden width={1600} height={900} sizes="(max-width: 1600px) 100vw, 1600px" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-35" />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-[#04101f] via-[#04101f]/80 to-transparent" />
         <div className="container-x relative py-10 sm:py-14">
           <p className="eyebrow mb-4">Global delivery</p>
@@ -354,22 +412,6 @@ export default function HomePage() {
             </li>
           ))}
         </ul>
-      </Section>
-
-      {/* INSIGHTS */}
-      <Section>
-        <SectionHeader eyebrow="Insights" title="Perspectives on what comes next." action={{ label: "All insights", href: "/insights" }} />
-        <div className="grid gap-8 md:grid-cols-3 md:gap-6">
-          {latest.map((a) => (
-            <Link key={a.slug} href={`/insights/${a.slug}`} className="group flex flex-col">
-              <Cover kind={a.category} />
-              <span className="mt-4 font-mono text-[11.5px] text-dim">
-                {new Date(a.date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })} · {a.readingTime}
-              </span>
-              <h3 className="mt-2 text-lg leading-snug font-medium tracking-[-0.01em] text-fg group-hover:text-brand-blue">{a.title}</h3>
-            </Link>
-          ))}
-        </div>
       </Section>
 
       <FAQ items={generalFaqs} title="Frequently asked questions" eyebrow="Company FAQ" />
