@@ -27,7 +27,7 @@ export async function LeadQualificationPanel({ leadId, canRescore }: { leadId: s
             <StatusBadge value={q.tier} text={`${TIER_LABELS[q.tier as Tier] ?? q.tier} · ${q.total}/100`} />
             <span className="text-xs text-dim">{fmtDate(q.createdAt, true)} · by {q.scoredBy}</span>
           </div>
-          <dl className="grid grid-cols-5 gap-2 text-center">
+          <dl className="grid grid-cols-3 gap-2 sm:grid-cols-5 text-center">
             {(["fit", "intent", "engagement", "budget", "timeline"] as const).map((k) => (
               <div key={k} className="rounded-md border border-line px-1 py-1.5">
                 <dt className="text-[10.5px] text-dim uppercase">{k}</dt>
