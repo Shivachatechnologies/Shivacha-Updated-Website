@@ -12,11 +12,9 @@ export function LogoMark({ className }: { className?: string }) {
 }
 
 /**
- * Full lockup at the original logo's exact proportions: same mark, same
- * SHIVACHA size/weight/position, only the old "Simplifying Tech Solutions"
- * tagline replaced with "ENTERPRISE TECHNOLOGIES" in the same place and
- * style. True-vector SVG (public/brand/shivacha-logo*.svg), sharp at any
- * size. Light theme gets black text, dark subtrees (footer) get white text.
+ * Icon + SHIVACHA only, no slogan (owner decision 24 Dec 2026).
+ * True-vector SVG (public/brand/shivacha-logo*.svg), sharp at any size.
+ * Light theme gets black text, dark subtrees (footer) get white text.
  */
 export function Logo({ className, size = "md" }: { className?: string; size?: "md" | "lg" }) {
   const lg = size === "lg";
@@ -25,7 +23,7 @@ export function Logo({ className, size = "md" }: { className?: string; size?: "m
       {(["dark", "light"] as const).map((t) => (
         <Image
           key={t}
-          src={t === "dark" ? "/brand/shivacha-logo.svg?v=3" : "/brand/shivacha-logo-dark.svg?v=3"}
+          src={t === "dark" ? "/brand/shivacha-logo.svg?v=4" : "/brand/shivacha-logo-dark.svg?v=4"}
           alt="Shivacha Technologies"
           width={lg ? 211 : 151}
           height={lg ? 56 : 40}
