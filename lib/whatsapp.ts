@@ -13,7 +13,6 @@ export function whatsappHref(text?: string, lineId: string = "in") {
 export function suggestedLineId(): string {
   try {
     const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
-    if (tz.startsWith("America/")) return "us";
     if (tz.startsWith("Europe/") || tz.startsWith("Atlantic/") || tz.startsWith("Africa/")) return "uk";
   } catch {
     /* default below */
