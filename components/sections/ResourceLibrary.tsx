@@ -50,16 +50,17 @@ export function ResourceLibrary({ items, types, divisions, technologies, industr
   const [sort, setSort] = useState<"featured" | "latest">("featured");
 
   const list = useMemo(() => {
+    const terms = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
     const l = items.filter(
       (r) =>
-        (!q || `${r.title} ${r.summary}`.toLowerCase().includes(q.toLowerCase())) &&
+        terms.every((t) => `${r.title} ${r.summary} ${r.typeLabel} ${r.division} ${r.technologies.join(" ")} ${r.industries.join(" ")}`.toLowerCase().includes(t)) &&
         (!type || r.type === type) &&
         (!division || r.division === division) &&
         (!tech || r.technologies.includes(tech)) &&
         (!industry || r.industries.includes(industry)) &&
         (!difficulty || r.difficulty === difficulty),
     );
-    return sort === "latest" ? [...l].sort((a, b) => b.date.localeCompare(a.date)) : [...l].sort((a, b) => Number(b.featured) - Number(a.featured));
+    return sort === "latest" ? [...l].sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title)) : [...l].sort((a, b) => Number(b.featured) - Number(a.featured) || b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
   }, [items, q, type, division, tech, industry, difficulty, sort]);
 
   return (
@@ -83,7 +84,7 @@ export function ResourceLibrary({ items, types, divisions, technologies, industr
           ))}
         </div>
       </div>
-      <p className="mb-5 text-xs text-dim">{list.length} resources</p>
+      <p aria-live="polite" className="mb-5 text-xs text-dim">{list.length} resources</p>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {list.map((r) => (
           <Link key={r.slug} href={r.href} className="card card-hover group flex flex-col p-6">
@@ -102,7 +103,12 @@ export function ResourceLibrary({ items, types, divisions, technologies, industr
           </Link>
         ))}
       </div>
-      {!list.length && <p className="py-16 text-center text-muted">No resources match these filters.</p>}
+      {!list.length && (
+        <div className="py-16 text-center">
+          <p className="text-muted">No resources match these filters.</p>
+          <button onClick={() => { setQ(""); setType(""); setDivision(""); setTech(""); setIndustry(""); setDifficulty(""); }} className="btn btn-primary mt-5">Clear all filters</button>
+        </div>
+      )}
     </div>
   );
 }
