@@ -8,7 +8,7 @@ import { LinkCard, Section, SectionHeader } from "@/components/ui/primitives";
 import { GlobeHero } from "@/components/graphics/DivisionArt";
 
 export const generateMetadata = () => withSeo(buildMetadata({
-  title: "Careers",
+  title: "Careers at Shivacha: Engineering, AI, Product & Sales",
   description: "Careers at Shivacha: engineering, AI, product, design, sales and operations roles in a remote-first team building AI, fintech, Web3 and cloud systems.",
   path: "/careers",
 }));
