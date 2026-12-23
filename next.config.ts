@@ -82,6 +82,10 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ["lucide-react", "simple-icons"],
   },
   images: {
+    // Photos ship pre-optimised as light WebP (15-180KB). The on-the-fly
+    // optimizer on the small VPS took 1.3-2.3s per image and timed out under
+    // load, so images appeared not to load. Serve the files directly.
+    unoptimized: true,
     formats: ["image/avif", "image/webp"],
     // Content column caps at 1600px; 2048/3840 variants only made the
     // optimizer (and every first visit) slower for no visible gain.
