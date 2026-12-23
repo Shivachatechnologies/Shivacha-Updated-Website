@@ -15,10 +15,11 @@ export interface TechItem {
 export function TechnologyExplorer({ items, categories }: { items: TechItem[]; categories: { id: string; name: string; description: string }[] }) {
   const [active, setActive] = useState<string>("all");
   const [q, setQ] = useState("");
-  const filtered = useMemo(
-    () => items.filter((t) => (active === "all" || t.category === active) && (!q || `${t.name} ${t.summary}`.toLowerCase().includes(q.toLowerCase()))),
-    [items, active, q],
-  );
+  const filtered = useMemo(() => {
+    const terms = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const catName = (id: string) => categories.find((c) => c.id === id)?.name ?? id;
+    return items.filter((t) => (active === "all" || t.category === active) && terms.every((w) => `${t.name} ${t.summary} ${catName(t.category)} ${t.slug.replace(/-/g, " ")}`.toLowerCase().includes(w)));
+  }, [items, categories, active, q]);
   const shown = categories.filter((c) => filtered.some((t) => t.category === c.id));
 
   return (
@@ -64,7 +65,12 @@ export function TechnologyExplorer({ items, categories }: { items: TechItem[]; c
             </div>
           </section>
         ))}
-        {!shown.length && <p className="py-12 text-center text-muted">No technologies match “{q}”.</p>}
+        {!shown.length && (
+          <div className="py-12 text-center">
+            <p className="text-muted">No technologies match these filters.</p>
+            <button onClick={() => { setActive("all"); setQ(""); }} className="btn btn-primary mt-5">Clear all filters</button>
+          </div>
+        )}
       </div>
     </div>
   );
