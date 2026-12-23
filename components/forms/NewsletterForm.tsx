@@ -35,7 +35,7 @@ export function NewsletterForm() {
       <button type="submit" className="btn-secondary h-11" disabled={state === "sending"}>
         Subscribe
       </button>
-      {state === "error" && <span className="sr-only" role="alert">Subscription failed</span>}
+      {state === "error" && <span role="alert" className="self-center text-sm text-red-400">Subscription failed. Please retry.</span>}
     </form>
   );
 }
