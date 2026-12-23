@@ -206,13 +206,13 @@ export default function HomePage() {
               <h2 className="text-3xl font-semibold tracking-tight text-fg sm:text-5xl">See how we engineer, before you engage us.</h2>
             </div>
             <p className="lede lg:justify-self-end lg:text-right">
-              Our reference architectures show the design, controls and trade-offs behind each class of system. Client case studies are published only with verified client approval — never invented.
+              Sample case studies (fictional company names, clearly labelled) show how our ready products would be deployed. Client case studies are published only with verified client approval — never invented.
             </p>
           </div>
           <div className="grid gap-4 md:grid-cols-3">
             {caseStudies.slice(0, 3).map((c) => (
               <Link key={c.slug} href={`/work/${c.slug}`} className="group flex flex-col rounded-3xl border border-line bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_-24px_rgb(1_149_255/0.35)] sm:p-7">
-                <span className="inline-flex w-fit rounded-full bg-brand-blue/10 px-3 py-1 text-[11.5px] font-semibold tracking-wide text-brand-blue uppercase">Reference architecture</span>
+                <span className="inline-flex w-fit rounded-full bg-brand-blue/10 px-3 py-1 text-[11.5px] font-semibold tracking-wide text-brand-blue uppercase">{c.kind === "sample-case-study" ? "Sample case study" : "Reference architecture"}</span>
                 <span className="mt-5 text-xl leading-snug font-semibold tracking-tight text-fg">{c.title}</span>
                 <span className="mt-3 text-[14.5px] leading-relaxed text-muted">{c.summary}</span>
                 <span className="mt-auto pt-6 text-sm font-semibold text-brand-blue">Read the architecture →</span>
@@ -220,7 +220,7 @@ export default function HomePage() {
             ))}
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
-            <LinkButton href="/work" variant="secondary" track="cta:proof-work">All reference architectures</LinkButton>
+            <LinkButton href="/work" variant="secondary" track="cta:proof-work">All case studies & architectures</LinkButton>
             <LinkButton href="/security" variant="secondary" track="cta:proof-security">Security &amp; governance</LinkButton>
             <LinkButton href="/request-demo" track="cta:proof-demo">Request a live demo</LinkButton>
           </div>
