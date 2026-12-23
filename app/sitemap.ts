@@ -23,6 +23,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     .filter((r) => !entries[r.path]?.noindex)
     .map((r) => ({
       url: `${siteConfig.url}${r.path === "/" ? "" : r.path}`,
+      priority: r.priority,
+      changeFrequency: r.priority >= 0.8 ? "weekly" : "monthly",
       ...(r.lastModified ? { lastModified: r.lastModified } : {}),
     }));
 }
