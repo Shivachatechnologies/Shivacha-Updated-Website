@@ -11,7 +11,7 @@ const AGENT_ICONS: Record<string, LucideIcon> = {
 const STATUS: Record<AgentStatus, { label: string; dot: string; text: string; ring: string }> = {
   ONLINE: { label: "Online", dot: "bg-emerald-400 os-pulse", text: "text-emerald-300", ring: "ring-emerald-400/30" },
   IDLE: { label: "Idle", dot: "bg-[#56657d]", text: "text-[#8b97ab]", ring: "ring-white/10" },
-  WAITING: { label: "Waiting", dot: "bg-sky-400", text: "text-sky-300", ring: "ring-sky-400/25" },
+  WAITING: { label: "Waiting", dot: "bg-blue-400", text: "text-blue-300", ring: "ring-blue-400/25" },
   APPROVAL: { label: "Approval required", dot: "bg-amber-400 os-pulse", text: "text-amber-300", ring: "ring-amber-400/35" },
   DISABLED: { label: "Disabled", dot: "bg-red-500/70", text: "text-red-300/80", ring: "ring-red-400/20" },
 };
@@ -30,7 +30,7 @@ export const usd = (n: number) => (n === 0 ? "$0" : n < 0.01 ? "<$0.01" : `$${n.
 export function AgentAvatar({ slug, className }: { slug: string; className?: string }) {
   const Icon = AGENT_ICONS[slug] ?? Wrench;
   return (
-    <span className={cn("relative flex size-9 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-violet-500/25 via-[#1a2140] to-[#0e1c30] text-violet-200 ring-1 ring-violet-300/20", className)}>
+    <span className={cn("relative flex size-9 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-blue-500/25 via-[#0a1626] to-[#0e1c30] text-blue-200 ring-1 ring-blue-300/20", className)}>
       <Icon className="size-[18px]" strokeWidth={1.75} aria-hidden />
     </span>
   );
@@ -44,7 +44,7 @@ export function AgentGrid({ agents, now = new Date() }: { agents: AgentCard[]; n
         const st = STATUS[a.status];
         return (
           <li key={a.slug}>
-            <Link href={`/admin/ai/agents/${a.slug}`} className={cn("group block rounded-lg border border-white/[0.07] bg-white/[0.025] p-3 ring-1 ring-transparent transition-colors hover:border-violet-400/30 hover:bg-white/[0.045]", a.status === "APPROVAL" && "border-amber-400/25")}>
+            <Link href={`/admin/ai/agents/${a.slug}`} className={cn("group block rounded-lg border border-white/[0.07] bg-white/[0.025] p-3 ring-1 ring-transparent transition-colors hover:border-blue-400/30 hover:bg-white/[0.045]", a.status === "APPROVAL" && "border-amber-400/25")}>
               <div className="flex items-start gap-2.5">
                 <AgentAvatar slug={a.slug} />
                 <div className="min-w-0 flex-1">
@@ -83,7 +83,7 @@ export function AgentGrid({ agents, now = new Date() }: { agents: AgentCard[]; n
 }
 
 const RESULT: Record<string, { label: string; cls: string }> = {
-  RUNNING: { label: "Running", cls: "border-violet-400/40 bg-violet-500/15 text-violet-200" },
+  RUNNING: { label: "Running", cls: "border-blue-400/40 bg-blue-500/15 text-blue-200" },
   SUCCEEDED: { label: "Succeeded", cls: "border-emerald-400/30 bg-emerald-500/10 text-emerald-300" },
   FAILED: { label: "Failed", cls: "border-red-400/30 bg-red-500/10 text-red-300" },
   AWAITING_APPROVAL: { label: "Awaiting approval", cls: "border-amber-400/30 bg-amber-500/10 text-amber-300" },
@@ -94,8 +94,8 @@ const RESULT: Record<string, { label: string; cls: string }> = {
 function Connector({ live }: { live: boolean }) {
   return (
     <svg viewBox="0 0 24 8" className="hidden h-2 w-6 shrink-0 self-center lg:block" aria-hidden>
-      <line x1="0" y1="4" x2="19" y2="4" stroke={live ? "#a78bfa" : "#35507a"} strokeWidth="1.5" className={live ? "os-flow" : undefined} strokeDasharray={live ? undefined : "2 3"} />
-      <path d="M18 1l4 3-4 3" fill="none" stroke={live ? "#a78bfa" : "#35507a"} strokeWidth="1.5" />
+      <line x1="0" y1="4" x2="19" y2="4" stroke={live ? "#33aaff" : "#35507a"} strokeWidth="1.5" className={live ? "os-flow" : undefined} strokeDasharray={live ? undefined : "2 3"} />
+      <path d="M18 1l4 3-4 3" fill="none" stroke={live ? "#33aaff" : "#35507a"} strokeWidth="1.5" />
     </svg>
   );
 }
@@ -114,7 +114,7 @@ export function AIOperationsFlow({ ops, names, now = new Date() }: { ops: AIOper
           const r = RESULT[o.status] ?? RESULT.CANCELLED!;
           return (
             <li key={o.id}>
-              <Link href={`/admin/ai/logs/${o.id}`} className={cn("grid gap-2 rounded-lg border px-2.5 py-2 transition-colors lg:grid-cols-[150px_24px_minmax(0,1.2fr)_24px_minmax(0,1fr)_24px_minmax(0,1.2fr)] lg:items-center", live ? "border-violet-400/30 bg-violet-500/[0.06]" : "border-white/[0.06] bg-white/[0.02] hover:bg-white/[0.045]")}>
+              <Link href={`/admin/ai/logs/${o.id}`} className={cn("grid gap-2 rounded-lg border px-2.5 py-2 transition-colors lg:grid-cols-[150px_24px_minmax(0,1.2fr)_24px_minmax(0,1fr)_24px_minmax(0,1.2fr)] lg:items-center", live ? "border-blue-400/30 bg-blue-500/[0.06]" : "border-white/[0.06] bg-white/[0.02] hover:bg-white/[0.045]")}>
                 <span className="flex min-w-0 items-center gap-2">
                   <AgentAvatar slug={o.agentSlug} className="size-7 rounded-md [&_svg]:size-3.5" />
                   <span className="min-w-0">
@@ -127,14 +127,14 @@ export function AIOperationsFlow({ ops, names, now = new Date() }: { ops: AIOper
                 <Connector live={live} />
                 <span className="flex min-w-0 flex-wrap gap-1">
                   {o.tools.length ? o.tools.slice(0, 3).map((t, i) => (
-                    <span key={`${t.tool}${i}`} className={cn("truncate rounded border px-1.5 py-px font-mono text-[10px]", t.ok ? "border-sky-400/20 bg-sky-400/[0.07] text-sky-200" : "border-red-400/30 bg-red-500/10 text-red-300")}>{t.tool}</span>
+                    <span key={`${t.tool}${i}`} className={cn("truncate rounded border px-1.5 py-px font-mono text-[10px]", t.ok ? "border-blue-400/20 bg-blue-400/[0.07] text-blue-200" : "border-red-400/30 bg-red-500/10 text-red-300")}>{t.tool}</span>
                   )) : <span className="font-mono text-[10px] text-[#6f7b90]">no tools</span>}
                   {o.tools.length > 3 && <span className="font-mono text-[10px] text-[#6f7b90]">+{o.tools.length - 3}</span>}
                 </span>
                 <Connector live={live} />
                 <span className="flex min-w-0 items-center gap-2">
                   <span className={cn("inline-flex shrink-0 items-center gap-1 rounded border px-1.5 py-px text-[10.5px] font-medium", r.cls)}>
-                    {live && <span className="os-eq text-violet-200" aria-hidden><i /><i /><i /></span>}
+                    {live && <span className="os-eq text-blue-200" aria-hidden><i /><i /><i /></span>}
                     {r.label}
                   </span>
                   <span className="truncate text-[11.5px] text-[#8b97ab]">{o.result ?? (o.durationMs != null ? `${(o.durationMs / 1000).toFixed(1)}s` : "")}</span>
