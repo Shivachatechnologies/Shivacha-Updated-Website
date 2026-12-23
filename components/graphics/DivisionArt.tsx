@@ -1,32 +1,69 @@
+import Image from "next/image";
 import type { DivisionId } from "@/data/types";
 import { cn } from "@/lib/cn";
-import { SystemVisual, pickSystemVisual } from "@/components/visuals/SystemVisuals";
 import { DashboardPreview } from "@/components/visuals/DashboardPreview";
 
 /**
- * Division hero visuals (code-drawn system views, see components/visuals/SystemVisuals)
- * and the office network panel. No raster renders, no stock or AI-generated imagery.
+ * Division hero visuals: real photography (Pexels, see public/photos/CREDITS.md),
+ * no AI-generated imagery. Digital-asset pages show the product interface itself.
  */
+const photos: Record<string, { src: string; alt: string }> = {
+  ai: { src: "/photos/developers.webp", alt: "Engineers building enterprise AI software" },
+  digital: { src: "/photos/engineer-code.webp", alt: "Engineer writing production software" },
+  fintech: { src: "/photos/card-payment.webp", alt: "Customer paying with a branded bank card" },
+  web3: { src: "/photos/trading-screens.webp", alt: "Digital asset markets on trading screens" },
+  "digital-assets": { src: "/photos/trading-desk.webp", alt: "Trader monitoring digital asset markets" },
+  cloud: { src: "/photos/developers-review.webp", alt: "Cloud engineers reviewing a platform together" },
+  product: { src: "/photos/team-meeting.webp", alt: "Product team planning a platform launch" },
+};
 
-/**
- * Hero visual for a division / topic: a system view that explains the kind of platform being built
- * (agent workflow, payment flow, contract pipeline, cloud topology, security controls, product release).
- */
-export function DivisionArt({ division, topic, className }: { division: DivisionId | "product"; topic?: string; className?: string; label?: string; priority?: boolean }) {
+export function DivisionArt({
+  division,
+  topic,
+  className,
+  label,
+  priority,
+}: {
+  division: DivisionId | "product";
+  topic?: string;
+  className?: string;
+  label?: string;
+  priority?: boolean;
+}) {
   // Digital asset pages show the product itself: a trading or wallet interface.
   if (division === "digital-assets" && !/custody|policy|compliance|screening|travel rule|monitoring|analytics/i.test(topic ?? "")) {
     const wallet = /wallet/i.test(topic ?? "");
     return <DashboardPreview kind={wallet ? "wallet" : "exchange"} name={wallet ? "White-Label Crypto Wallet" : "White-Label Crypto Exchange"} className={className} />;
   }
-  return <SystemVisual kind={pickSystemVisual(division, topic)} className={className} />;
+  const photo = photos[division] ?? photos.product;
+  const caption = (topic || label || "").replace(/\s+illustration$/i, "").trim();
+  return (
+    <figure className={cn("relative isolate aspect-[4/3] w-full overflow-hidden rounded-[28px] border border-line shadow-[0_40px_100px_-40px_rgb(1_40_90/0.45)]", className)}>
+      <Image
+        src={photo.src}
+        alt={photo.alt}
+        fill
+        sizes="(max-width: 1024px) 100vw, 560px"
+        className="object-cover"
+        priority={priority}
+        loading={priority ? undefined : "lazy"}
+      />
+      <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#050c18]/65 via-transparent to-transparent" />
+      {caption && (
+        <figcaption className="absolute bottom-4 left-4 max-w-[85%] rounded-full bg-[#050c18]/55 px-3.5 py-1.5 text-[12.5px] font-semibold text-white backdrop-blur">
+          {caption}
+        </figcaption>
+      )}
+    </figure>
+  );
 }
 
-/** Home / company hero: office network panel drawn in code — three offices, one engineering organisation. */
-export function GlobeHero({ className }: { className?: string; priority?: boolean }) {
+/** Company / careers hero: real city skyline at night with the office network over it. */
+export function GlobeHero({ className, priority }: { className?: string; priority?: boolean }) {
   const offices = [
-    { label: "Dallas", sub: "USA", x: 88, y: 128 },
-    { label: "London", sub: "UK", x: 252, y: 84 },
-    { label: "Gurgaon", sub: "India · HQ", x: 424, y: 140 },
+    { label: "Dallas", sub: "USA", x: 17, y: 34 },
+    { label: "London", sub: "UK", x: 49, y: 22 },
+    { label: "Gurgaon", sub: "India · HQ", x: 83, y: 37 },
   ];
   return (
     <figure
@@ -36,39 +73,25 @@ export function GlobeHero({ className }: { className?: string; priority?: boolea
         className,
       )}
     >
-      {/* fine grid + light */}
-      <div
-        aria-hidden
-        className="absolute inset-0"
-        style={{
-          backgroundImage: "linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px)",
-          backgroundSize: "34px 34px",
-          maskImage: "radial-gradient(90% 90% at 50% 42%, black 30%, transparent 100%)",
-          WebkitMaskImage: "radial-gradient(90% 90% at 50% 42%, black 30%, transparent 100%)",
-        }}
+      <Image
+        src="/photos/skyline-night.webp"
+        alt="City skyline at night"
+        fill
+        sizes="(max-width: 1024px) 100vw, 640px"
+        className="object-cover"
+        priority={priority}
+        loading={priority ? undefined : "lazy"}
       />
-      <div aria-hidden className="absolute -top-24 left-1/2 size-72 -translate-x-1/2 rounded-full bg-[#0195ff]/20 blur-3xl" />
-      {/* network arcs */}
-      <svg aria-hidden viewBox="0 0 512 384" className="absolute inset-0 h-full w-full" fill="none" preserveAspectRatio="xMidYMid slice">
-        <path d="M88 128 Q170 40 252 84" stroke="#5cc8ff" strokeOpacity="0.65" strokeWidth="1.4" />
-        <path d="M252 84 Q340 44 424 140" stroke="#5cc8ff" strokeOpacity="0.65" strokeWidth="1.4" />
-        <path d="M88 128 Q256 216 424 140" stroke="#5cc8ff" strokeOpacity="0.3" strokeWidth="1" strokeDasharray="3 6" />
-        {offices.map((o) => (
-          <g key={o.label}>
-            <circle cx={o.x} cy={o.y} r="16" fill="#0195ff" fillOpacity="0.16" />
-            <circle cx={o.x} cy={o.y} r="5" fill="#5cc8ff" />
-            <circle cx={o.x} cy={o.y} r="2" fill="#ffffff" />
-          </g>
-        ))}
+      <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#050c18]/70 via-transparent to-[#050c18]/25" />
+      <svg aria-hidden viewBox="0 0 512 384" className="absolute inset-0 h-full w-full" fill="none" preserveAspectRatio="none">
+        <path d="M87 131 Q170 40 251 84" stroke="#5cc8ff" strokeOpacity="0.8" strokeWidth="1.4" />
+        <path d="M251 84 Q340 44 425 142" stroke="#5cc8ff" strokeOpacity="0.8" strokeWidth="1.4" />
+        <path d="M87 131 Q256 216 425 142" stroke="#5cc8ff" strokeOpacity="0.4" strokeWidth="1" strokeDasharray="3 6" />
       </svg>
       {offices.map((o) => (
-        <div
-          key={o.label}
-          aria-hidden
-          className="absolute -translate-x-1/2"
-          style={{ left: `${(o.x / 512) * 100}%`, top: `calc(${(o.y / 384) * 100}% + 18px)` }}
-        >
-          <div className="rounded-xl border border-white/15 bg-[#0d1b2e]/85 px-2.5 py-1.5 text-center shadow-xl backdrop-blur">
+        <div key={o.label} aria-hidden className="absolute -translate-x-1/2" style={{ left: `${o.x}%`, top: `${o.y}%` }}>
+          <span className="mx-auto block size-2.5 rounded-full bg-white shadow-[0_0_0_6px_rgb(1_149_255/0.35)]" />
+          <div className="mt-2.5 rounded-xl border border-white/15 bg-[#0d1b2e]/85 px-2.5 py-1.5 text-center shadow-xl backdrop-blur">
             <p className="text-[11px] leading-tight font-semibold">{o.label}</p>
             <p className="text-[9.5px] leading-tight text-white/60">{o.sub}</p>
           </div>
