@@ -60,7 +60,7 @@ export function Kanban({ columns, cards, move, readOnly, footer }: { columns: Ka
   };
 
   return (
-    <div className="-mx-4 overflow-x-auto px-4 pb-3 sm:-mx-6 sm:px-6">
+    <div className="-mx-3 overflow-x-auto px-3 pb-3 sm:-mx-6 sm:px-6 xl:-mx-8 xl:px-8">
       <div className="flex min-w-max gap-3">
         {columns.map((col) => {
           const colCards = items.filter((c) => c.column === col.key);
@@ -81,7 +81,7 @@ export function Kanban({ columns, cards, move, readOnly, footer }: { columns: Ka
                 const id = e.dataTransfer.getData("text/plain");
                 if (id) doMove(id, col.key);
               }}
-              className={cn("flex w-[272px] shrink-0 flex-col rounded-lg border bg-ink-900", over === col.key ? "border-brand-blue" : "border-line")}
+              className={cn("flex w-[min(272px,82vw)] shrink-0 flex-col rounded-lg border bg-ink-900", over === col.key ? "border-brand-blue" : "border-line")}
             >
               <header className="flex items-baseline justify-between gap-2 border-b border-line px-3 py-2.5">
                 <h2 className="text-[12.5px] font-semibold text-fg">
