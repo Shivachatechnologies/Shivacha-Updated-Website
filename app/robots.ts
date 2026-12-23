@@ -9,7 +9,7 @@ const aiCrawlers = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Cla
 
 export default async function robots(): Promise<MetadataRoute.Robots> {
   const seo = await getSeoSettings();
-  const disallow = ["/api/", "/lp/", "/admin/", ...seo.disallowPaths.split(/\r?\n/).map((l) => l.trim()).filter(Boolean)];
+  const disallow = ["/api/", "/lp/", "/admin/", "/client/", "/employee/", "/p/", ...seo.disallowPaths.split(/\r?\n/).map((l) => l.trim()).filter(Boolean)];
   if (!seo.allowIndexing) return { rules: [{ userAgent: "*", disallow: "/" }], host: siteConfig.url };
   return {
     rules: [
