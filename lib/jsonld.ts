@@ -10,7 +10,7 @@ export const organizationSchema = () => ({
   name: siteConfig.name,
   legalName: siteConfig.legalName,
   url: siteConfig.url,
-  logo: abs("/brand/shivacha-mark-512.png"),
+  logo: abs("/brand/shivacha-mark-512.png?v=5"),
   description: siteConfig.description,
   slogan: "Build. Customize. Launch. Scale.",
   foundingDate: siteConfig.founded,
