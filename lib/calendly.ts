@@ -3,7 +3,7 @@
  * If the value is ever not a calendly.com link, every "Book a Call" action falls back to the
  * on-site meeting request form, so no visitor lands on a broken link.
  */
-export const DEFAULT_CALENDLY_URL = "https://calendly.com/shivacha-sales";
+export const DEFAULT_CALENDLY_URL = "https://calendly.com/ceo-shivacha/chandrakant-singh";
 
 export const calendlyUrl = process.env.NEXT_PUBLIC_CALENDLY_URL || DEFAULT_CALENDLY_URL;
 
