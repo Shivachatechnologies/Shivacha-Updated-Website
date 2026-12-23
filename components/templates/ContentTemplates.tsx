@@ -34,11 +34,11 @@ export function CaseStudyTemplate({ cs }: { cs: CaseStudy }) {
         eyebrow={
           <div className="flex flex-wrap gap-2">
             <DivisionBadge division={cs.division} />
-            <span className="rounded-full border border-line px-2.5 py-1 text-[11px] text-muted">{cs.kind === "client" ? `Client: ${cs.client}` : "Reference architecture"}</span>
+            <span className="rounded-full border border-line px-2.5 py-1 text-[11px] text-muted">{cs.kind === "client" ? `Client: ${cs.client}` : cs.kind === "sample-case-study" ? "Sample case study — fictional company" : "Reference architecture"}</span>
           </div>
         }
         title={cs.title}
-        aside={<Cover kind={cs.division} label={cs.kind === "client" ? "Client case study" : "Reference architecture"} className="aspect-[4/3] rounded-3xl" />}
+        aside={<Cover kind={cs.division} label={cs.kind === "client" ? "Client case study" : cs.kind === "sample-case-study" ? "Sample case study" : "Reference architecture"} className="aspect-[4/3] rounded-3xl" />}
         lede={cs.summary}
       >
         <LinkButton href="#enquire" track={`case_study_cta:${cs.slug}`}>
@@ -46,11 +46,11 @@ export function CaseStudyTemplate({ cs }: { cs: CaseStudy }) {
         </LinkButton>
         <BookCallButton label="Book a Call" variant="secondary" source={`case:${cs.slug}`} />
       </PageHero>
-      {cs.kind === "reference-architecture" && (
+      {(cs.kind === "reference-architecture" || cs.kind === "sample-case-study") && (
         <div className="container-x -mt-6 mb-4">
           <div className="flex gap-3 rounded-xl border border-line bg-tint/[0.02] p-4 text-sm text-muted">
             <Info className="mt-0.5 size-4 shrink-0 text-brand-blue" aria-hidden />
-            <p>This is a reference architecture describing how Shivacha approaches this class of system. It does not describe a specific client engagement and contains no client names or results.</p>
+            {cs.kind === "sample-case-study" ? <p><strong className="text-fg">Sample case study.</strong> The company name is fictional and this is not a real client. It shows how a ready Shivacha product would be deployed for a company like this. Figures are illustrative design targets, not client results.</p> : <p>This is a reference architecture describing how Shivacha approaches this class of system. It does not describe a specific client engagement and contains no client names or results.</p>}
           </div>
         </div>
       )}
