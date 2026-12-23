@@ -20,6 +20,7 @@ export default async function PipelinePage({ searchParams }: { searchParams: Pro
   const owner = str(sp, "owner", 40);
   const where: Prisma.LeadWhereInput = {
     archivedAt: null,
+    formType: { not: "job" }, // job candidates are not sales pipeline
     ...(q && { OR: [{ name: { contains: q, mode: "insensitive" } }, { company: { contains: q, mode: "insensitive" } }, { email: { contains: q, mode: "insensitive" } }] }),
     ...(owner === "me" ? { assignedToId: user.id } : owner === "none" ? { assignedToId: null } : owner ? { assignedToId: owner } : {}),
   };
