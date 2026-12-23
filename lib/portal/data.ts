@@ -74,12 +74,16 @@ export const portalMessages = (u: PortalSessionUser) =>
   db.communication.findMany({ where: { clientId: u.clientId, provider: "portal" }, orderBy: { occurredAt: "desc" }, take: 100, select: { id: true, body: true, direction: true, occurredAt: true, subject: true, user: { select: { name: true } }, meta: true } });
 
 export async function portalDashboard(u: PortalSessionUser) {
-  const [projects, invoices, tickets, proposals, messages] = await Promise.all([
+  const [projects, invoices, tickets, proposals, messages, projectCount, openInvoices, proposalCount] = await Promise.all([
     db.project.findMany({ where: { clientId: u.clientId, deletedAt: null, status: { in: ["PLANNED", "ACTIVE", "ON_HOLD"] } }, orderBy: { targetDate: "asc" }, take: 5, select: { id: true, name: true, status: true, progress: true, targetDate: true } }),
     db.invoice.findMany({ where: { clientId: u.clientId, status: { in: ["ISSUED", "PARTIALLY_PAID"] } }, orderBy: { dueDate: "asc" }, take: 10, select: { id: true, number: true, balanceDue: true, currency: true, dueDate: true } }),
     db.ticket.count({ where: { clientId: u.clientId, status: { in: ["OPEN", "IN_PROGRESS", "WAITING_FOR_CLIENT"] } } }),
     db.proposal.findMany({ where: { clientId: u.clientId, deletedAt: null, status: { in: ["SENT", "VIEWED"] } }, take: 5, select: { id: true, number: true, title: true, validUntil: true } }),
     db.communication.count({ where: { clientId: u.clientId, provider: "portal", direction: "OUTBOUND", occurredAt: { gte: new Date(Date.now() - 14 * 86400_000) } } }),
+    // True totals for KPIs (lists above are capped previews, not totals).
+    db.project.count({ where: { clientId: u.clientId, deletedAt: null, status: { in: ["PLANNED", "ACTIVE", "ON_HOLD"] } } }),
+    db.invoice.findMany({ where: { clientId: u.clientId, status: { in: ["ISSUED", "PARTIALLY_PAID"] } }, select: { balanceDue: true, currency: true, dueDate: true } }),
+    db.proposal.count({ where: { clientId: u.clientId, deletedAt: null, status: { in: ["SENT", "VIEWED"] } } }),
   ]);
-  return { projects, invoices, tickets, proposals, messages };
+  return { projects, invoices, tickets, proposals, messages, projectCount, openInvoices, proposalCount };
 }
