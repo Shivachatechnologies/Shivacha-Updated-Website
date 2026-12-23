@@ -84,9 +84,9 @@ export function GlobeHero({ className, priority }: { className?: string; priorit
       />
       <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#050c18]/70 via-transparent to-[#050c18]/25" />
       <svg aria-hidden viewBox="0 0 512 384" className="absolute inset-0 h-full w-full" fill="none" preserveAspectRatio="none">
-        <path d="M87 131 Q170 40 251 84" stroke="#5cc8ff" strokeOpacity="0.8" strokeWidth="1.4" />
-        <path d="M251 84 Q340 44 425 142" stroke="#5cc8ff" strokeOpacity="0.8" strokeWidth="1.4" />
-        <path d="M87 131 Q256 216 425 142" stroke="#5cc8ff" strokeOpacity="0.4" strokeWidth="1" strokeDasharray="3 6" />
+        <path d="M87 131 Q170 40 251 84" stroke="#66bfff" strokeOpacity="0.8" strokeWidth="1.4" />
+        <path d="M251 84 Q340 44 425 142" stroke="#66bfff" strokeOpacity="0.8" strokeWidth="1.4" />
+        <path d="M87 131 Q256 216 425 142" stroke="#66bfff" strokeOpacity="0.4" strokeWidth="1" strokeDasharray="3 6" />
       </svg>
       {offices.map((o) => (
         <div key={o.label} aria-hidden className="absolute -translate-x-1/2" style={{ left: `${o.x}%`, top: `${o.y}%` }}>
