@@ -40,7 +40,7 @@ export const organizationSchema = () => ({
         url: siteConfig.url,
         parentOrganization: { "@id": `${siteConfig.url}/#organization` },
         address: o ? { "@type": "PostalAddress", streetAddress: o.street, addressLocality: o.city, addressRegion: o.region, postalCode: o.postalCode, addressCountry: o.countryCode } : undefined,
-        telephone: o?.phone,
+        telephone: o?.phone || undefined,
       };
     }),
   contactPoint: siteConfig.enquiries.map((e) => ({
