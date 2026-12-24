@@ -49,13 +49,13 @@ export default function HomePage() {
   return (
     <>
       {/* HERO — global enterprise editorial */}
-      <section className="relative overflow-hidden bg-white pt-20 sm:pt-24">
+      <section className="relative overflow-hidden bg-white pt-[5.75rem] sm:pt-24">
         <div aria-hidden className="pointer-events-none absolute top-0 right-0 h-[420px] w-[720px] rounded-full bg-[#0195ff]/10 blur-[130px]" />
         <div className="container-x relative">
-          <div className="grid gap-6 pb-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] lg:items-end lg:gap-12 lg:pb-10">
+          <div className="grid gap-5 pb-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] lg:items-end lg:gap-10 lg:pb-8">
             <div className="min-w-0">
-              <p className="eyebrow mb-6">Enterprise AI · FinTech · Blockchain — Enterprise Technology Company</p>
-              <h1 className="text-[2.9rem] leading-[0.98] font-semibold tracking-[-0.045em] text-balance text-fg sm:text-[4.2rem] lg:text-[5.2rem] xl:text-[6rem]">
+              <p className="eyebrow mb-4">Enterprise AI · FinTech · Blockchain — Enterprise Technology Company</p>
+              <h1 className="text-[clamp(2.55rem,6.2vw,6rem)] leading-[0.98] font-semibold tracking-[-0.045em] text-balance text-fg">
                 Enterprise AI. FinTech. <span className="text-brand-blue">Blockchain.</span>
               </h1>
             </div>
@@ -63,11 +63,11 @@ export default function HomePage() {
               <p className="lede">
                 We engineer enterprise AI systems, digital banking and card platforms, and blockchain infrastructure for tokenized assets — three divisions, one accountable organisation, built for enterprises and institutions operating at global scale.
               </p>
-              <div className="mt-7 flex flex-wrap gap-3">
+              <div className="mt-5 flex flex-wrap gap-3">
                 <LinkButton href="/book-a-meeting" track="cta:hero-book-meeting">Book a Meeting</LinkButton>
                 <LinkButton href="/products" variant="secondary" track="cta:hero-platforms">Explore Platforms</LinkButton>
               </div>
-              <p className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">
+              <p className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">
                 <span className="inline-flex items-center gap-2 font-semibold text-fg"><Phone className="size-4 text-brand-blue" aria-hidden /> Speak with our team</span>
                 {siteConfig.offices.slice(0, 2).map((o) => (
                   <a key={o.city} href={o.phoneHref} data-track={`phone:hero-${o.countryCode.toLowerCase()}`} className="hover:text-fg">
@@ -83,13 +83,13 @@ export default function HomePage() {
               ["FinTech", "Digital banks, branded Visa and Mastercard programmes, payments and ledgers for regulated markets.", "/capabilities/fintech"],
               ["Blockchain", "Stablecoin payments, RWA tokenization, wallets and digital-asset infrastructure.", "/capabilities/web3"],
             ].map(([t, d, h]) => (
-              <Link key={t} href={h} className="group bg-white p-5 sm:p-6">
+              <Link key={t} href={h} className="group bg-white p-5">
                 <span className="flex items-center justify-between text-xl font-semibold tracking-tight text-fg group-hover:text-brand-blue">{t}<ArrowUpRight className="size-5 text-muted group-hover:text-brand-blue" aria-hidden /></span>
                 <span className="mt-2 block text-sm leading-relaxed text-muted">{d}</span>
               </Link>
             ))}
           </div>
-          <div className="h-6" />
+          <div className="h-4 sm:h-5" />
           <figure className="relative overflow-hidden rounded-t-[28px] sm:rounded-[28px]">
             <Image src="/photos/team-table.webp" alt="Engineering team planning a platform launch" width={1600} height={900} priority sizes="(max-width: 1600px) 100vw, 1600px" className="aspect-[16/10] w-full object-cover sm:aspect-[21/9]" />
             <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#04101f]/70 via-transparent to-transparent" />
@@ -99,7 +99,7 @@ export default function HomePage() {
               <span className="rounded-full bg-white/15 px-3.5 py-1.5 text-[12.5px] font-semibold text-white backdrop-blur">{offices}</span>
             </figcaption>
           </figure>
-          <dl className="grid grid-cols-1 gap-y-4 border-b border-line py-7 sm:grid-cols-3 sm:gap-x-8">
+          <dl className="grid grid-cols-1 gap-y-3 border-b border-line py-5 sm:py-6 sm:grid-cols-3 sm:gap-x-8">
             <div><dt className="label-tech">Divisions</dt><dd className="mt-1.5 text-[15px] font-medium text-fg">Enterprise AI · FinTech · Blockchain · Cloud</dd></div>
             <div><dt className="label-tech">Engagement</dt><dd className="mt-1.5 text-[15px] font-medium text-fg">Platforms · Engineering · Managed teams</dd></div>
             <div><dt className="label-tech">Delivery</dt><dd className="mt-1.5 text-[15px] font-medium text-fg">Your IP and cloud, under your control</dd></div>
@@ -116,8 +116,8 @@ export default function HomePage() {
             [`${technologies.length}+`, "Technology practices", "/technologies"],
             [`${industries.length}`, "Industries", "/industries"],
           ].map(([v, l, h], i) => (
-            <Link key={String(l)} href={String(h)} className={`group px-2 py-8 text-center sm:py-10 ${i > 0 ? "border-l border-line" : ""} ${i >= 2 ? "border-t border-line lg:border-t-0" : ""}`}>
-              <span className="block bg-gradient-to-r from-[#0195ff] to-[#005fa8] bg-clip-text text-4xl font-bold tracking-tight text-transparent sm:text-5xl">{v}</span>
+            <Link key={String(l)} href={String(h)} className={`group px-2 py-6 text-center sm:py-7 ${i > 0 ? "border-l border-line" : ""} ${i >= 2 ? "border-t border-line lg:border-t-0" : ""}`}>
+              <span className="block bg-gradient-to-r from-[#0195ff] to-[#005fa8] bg-clip-text text-[clamp(2rem,3.6vw,3rem)] font-bold tracking-tight text-transparent">{v}</span>
               <span className="mt-2 block text-[13px] font-medium tracking-wide text-muted transition-colors group-hover:text-fg">{l}</span>
             </Link>
           ))}
@@ -127,11 +127,11 @@ export default function HomePage() {
       {/* INSIGHTS */}
       <Section>
         <SectionHeader eyebrow="Research & perspectives" title="Perspectives on what comes next." action={{ label: "All insights", href: "/insights" }} />
-        <div className="grid gap-8 md:grid-cols-3 md:gap-6">
+        <div className="grid gap-6 md:grid-cols-3">
           {latest.map((a) => (
             <Link key={a.slug} href={`/insights/${a.slug}`} className="group flex flex-col">
               <Cover kind={a.category} />
-              <span className="mt-4 font-mono text-[11.5px] text-dim">
+              <span className="mt-3 font-mono text-[11.5px] text-dim">
                 {new Date(a.date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })} · {a.readingTime}
               </span>
               <h3 className="mt-2 text-lg leading-snug font-medium tracking-[-0.01em] text-fg group-hover:text-brand-blue">{a.title}</h3>
@@ -141,7 +141,7 @@ export default function HomePage() {
       </Section>
 
       {/* FLAGSHIP PRODUCTS */}
-      <section className="bg-[#f6f8fb] py-10 sm:py-14" data-tone="plain">
+      <section className="bg-[#f6f8fb] py-8 sm:py-11 lg:py-12" data-tone="plain">
         <div className="container-x">
           <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
@@ -157,25 +157,25 @@ export default function HomePage() {
               { slug: "stablecoin-payment", division: "Blockchain", preview: "payments" as const, modules: ["Stablecoin accounts", "Settlement", "Treasury", "Compliance"], photo: "/photos/phone-markets.webp", alt: "Global money movement from a phone",  title: "Stablecoin Platform", text: "For institutions and platforms moving value globally: stablecoin accounts, payments and settlement infrastructure.", color: "#33aaff", icon: Coins, points: ["Stablecoin accounts", "Payments & settlement", "Treasury controls"] },
               { slug: "rwa-platform", division: "Blockchain", preview: "tokenization" as const, modules: ["Asset issuance", "Investors", "Distributions", "Compliance"], photo: "/photos/real-estate.webp", alt: "Real-world asset being tokenized",  title: "RWA Tokenization", text: "For asset owners and institutions tokenizing real estate, funds and other real-world assets.", color: "#66bfff", icon: Landmark, points: ["Asset issuance", "Compliance-aware flows", "Investor management"] },
             ].map((p) => (
-              <Link key={p.slug} href={`/products/${p.slug}`} data-track={`cta:hero-product-${p.slug}`} className="group relative flex flex-col overflow-hidden rounded-3xl border border-line bg-white p-6 shadow-[0_18px_50px_-30px_rgb(11_20_36/0.35)] transition-all duration-300 hover:-translate-y-1 hover:border-line-strong  hover:shadow-[0_24px_60px_-24px_rgb(1_149_255/0.35)]">
-                <ProductPlatformArt product={{ slug: p.slug, name: p.title, preview: p.preview, modules: p.modules }} className="-mx-6 -mt-6 mb-6 aspect-[16/10] rounded-none border-0 shadow-none" compact />
-                <span className="flex size-12 items-center justify-center rounded-2xl" style={{ background: `${p.color}1f`, color: p.color }}>
+              <Link key={p.slug} href={`/products/${p.slug}`} data-track={`cta:hero-product-${p.slug}`} className="group relative flex flex-col overflow-hidden rounded-3xl border border-line bg-white p-5 sm:p-6 shadow-[0_18px_50px_-30px_rgb(11_20_36/0.35)] transition-all duration-300 hover:-translate-y-1 hover:border-line-strong  hover:shadow-[0_24px_60px_-24px_rgb(1_149_255/0.35)]">
+                <ProductPlatformArt product={{ slug: p.slug, name: p.title, preview: p.preview, modules: p.modules }} className="-mx-5 -mt-5 mb-5 sm:-mx-6 sm:-mt-6 rounded-none border-0 shadow-none" compact />
+                <span className="flex size-11 items-center justify-center rounded-2xl" style={{ background: `${p.color}1f`, color: p.color }}>
                   <p.icon className="size-6" strokeWidth={1.7} aria-hidden />
                 </span>
-                <span className="mt-5 text-[11px] font-bold tracking-[0.12em] uppercase" style={{ color: p.color }}>{p.division}</span>
+                <span className="mt-4 text-[11px] font-bold tracking-[0.12em] uppercase" style={{ color: p.color }}>{p.division}</span>
                 <span className="mt-1.5 flex items-center justify-between gap-2 text-[19px] font-semibold tracking-tight text-fg">
                   {p.title}
                   <ArrowUpRight className="size-5 shrink-0 text-muted transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand-blue" aria-hidden />
                 </span>
                 <span className="mt-2 block text-sm leading-relaxed text-muted">{p.text}</span>
-                <ul className="mt-5 space-y-2 border-t border-line pt-5">
+                <ul className="mt-4 space-y-2 border-t border-line pt-4">
                   {p.points.map((pt) => (
                     <li key={pt} className="flex items-start gap-2.5 text-[13.5px] text-muted">
                       <Check className="mt-0.5 size-4 shrink-0" style={{ color: p.color }} aria-hidden /> {pt}
                     </li>
                   ))}
                 </ul>
-                <span className="mt-6 text-sm font-semibold text-brand-blue">Discover the platform →</span>
+                <span className="mt-5 text-sm font-semibold text-brand-blue">Discover the platform →</span>
               </Link>
             ))}
           </div>
@@ -183,7 +183,7 @@ export default function HomePage() {
       </section>
 
       {/* CAPABILITIES — enterprise index */}
-      <section className="bg-white py-10 sm:py-14" data-tone="plain">
+      <section className="bg-white py-8 sm:py-11 lg:py-12" data-tone="plain">
         <div className="container-x">
           <div className="mb-6 grid gap-4 lg:grid-cols-2 lg:items-end">
             <div>
@@ -201,7 +201,7 @@ export default function HomePage() {
               ["05", "Product Engineering", "Bespoke platforms and senior engineering teams embedded in your organisation.", "/services"],
             ].map(([n, t, d, h]) => (
               <li key={n} className="border-b border-line">
-                <Link href={h} className="group grid items-center gap-2 py-6 sm:grid-cols-[64px_1fr_1.2fr_40px] sm:gap-6 sm:py-7">
+                <Link href={h} className="group grid items-center gap-2 py-5 sm:grid-cols-[56px_1fr_1.2fr_36px] sm:gap-5 sm:py-6">
                   <span className="font-mono text-sm text-brand-blue">{n}</span>
                   <span className="text-2xl font-semibold tracking-tight text-fg transition-colors group-hover:text-brand-blue sm:text-3xl">{t}</span>
                   <span className="text-[15px] leading-relaxed text-muted">{d}</span>
@@ -216,7 +216,7 @@ export default function HomePage() {
       {/* PROOF — sample case studies on ready products, honestly labelled.
           No client names, logos, numbers or results: fictional companies only,
           each mapped to the ready product a live demo would walk through. */}
-      <section className="bg-[#04101f] py-10 text-white sm:py-14" data-theme="dark">
+      <section className="bg-[#04101f] py-8 text-white sm:py-11 lg:py-12" data-theme="dark">
         <div className="container-x">
           <div className="mb-6 grid gap-4 lg:grid-cols-2 lg:items-end">
             <div>
@@ -229,16 +229,16 @@ export default function HomePage() {
           </div>
           <div className="grid gap-4 lg:grid-cols-[1.05fr_0.95fr]">
             {/* Featured sample */}
-            <article className="overflow-hidden rounded-3xl border border-white/12 bg-white/[0.04] p-5 sm:p-7">
+            <article className="overflow-hidden rounded-3xl border border-white/12 bg-white/[0.04] p-5 sm:p-6">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="rounded-full bg-[#0195ff] px-3 py-1 text-[11px] font-bold tracking-[0.08em] text-white uppercase">Sample case study</span>
                 <span className="rounded-full border border-white/20 px-3 py-1 text-[11px] font-semibold tracking-[0.08em] text-white/80 uppercase">Fictional company</span>
                 <span className="rounded-full border border-white/20 px-3 py-1 text-[11px] font-semibold tracking-[0.08em] text-white/80 uppercase">Ready product: Enterprise AI Solution</span>
               </div>
-              <ProductPlatformArt product={{ slug: "ai-agent-platform", name: "Enterprise AI Solution", preview: "ai-agent", modules: ["Sales agent", "Support agent", "Approvals", "Audit trail"] }} className="mt-5 aspect-[16/9]" compact />
-              <h3 className="mt-6 text-2xl leading-snug font-semibold tracking-tight">{featuredSample.title}</h3>
+              <ProductPlatformArt product={{ slug: "ai-agent-platform", name: "Enterprise AI Solution", preview: "ai-agent", modules: ["Sales agent", "Support agent", "Approvals", "Audit trail"] }} className="mt-5" compact />
+              <h3 className="mt-5 text-2xl leading-snug font-semibold tracking-tight">{featuredSample.title}</h3>
               <p className="mt-3 text-[15px] leading-relaxed text-white/70">{featuredSample.summary}</p>
-              <div className="mt-6 flex flex-wrap gap-3">
+              <div className="mt-5 flex flex-wrap gap-3">
                 <LinkButton href={`/work/${featuredSample.slug}`} track="cta:proof-featured-sample">Read the sample</LinkButton>
                 <LinkButton href="/request-demo" variant="secondary" track="cta:proof-featured-demo">See this product live</LinkButton>
               </div>
@@ -248,7 +248,7 @@ export default function HomePage() {
               <ul className="divide-y divide-white/10 overflow-hidden rounded-3xl border border-white/12 bg-white/[0.04]">
                 {otherSamples.map((c) => (
                   <li key={c.slug}>
-                    <Link href={`/work/${c.slug}`} className="group flex items-start gap-4 p-5 transition-colors hover:bg-white/[0.05] sm:p-6">
+                    <Link href={`/work/${c.slug}`} className="group flex items-start gap-4 p-4 transition-colors hover:bg-white/[0.05] sm:p-5">
                       <span className="mt-0.5 shrink-0 rounded-full bg-[#0195ff]/15 px-2.5 py-1 text-[10.5px] font-bold tracking-[0.08em] text-[#66bfff] uppercase">Sample</span>
                       <span className="min-w-0 flex-1">
                         <span className="block text-[16.5px] leading-snug font-semibold tracking-tight group-hover:text-[#66bfff]">{c.title}</span>
@@ -268,7 +268,7 @@ export default function HomePage() {
                     </li>
                   ))}
                 </ul>
-                <div className="mt-6 flex flex-wrap gap-3">
+                <div className="mt-5 flex flex-wrap gap-3">
                   <LinkButton href="/request-demo" track="cta:proof-demo">Request a live demo</LinkButton>
                   <LinkButton href="/work" variant="secondary" track="cta:proof-work">All samples & architectures</LinkButton>
                   <LinkButton href="/trust" variant="secondary" track="cta:proof-trust">Trust Center</LinkButton>
@@ -283,7 +283,7 @@ export default function HomePage() {
       </section>
 
       {/* DELIVERY PROCESS */}
-      <section className="bg-white py-10 sm:py-14" data-tone="plain">
+      <section className="bg-white py-8 sm:py-11 lg:py-12" data-tone="plain">
         <div className="container-x">
           <div className="mb-6 max-w-3xl">
             <p className="eyebrow mb-3">How we deliver</p>
@@ -297,9 +297,9 @@ export default function HomePage() {
               ["04", "Govern", "Human approval, least-privilege access and a complete audit trail on every critical action."],
               ["05", "Operate", "We run, monitor and improve the platform with you. Your IP and cloud stay yours."],
             ].map(([n, t, d]) => (
-              <li key={n} className="bg-white p-6 sm:p-7">
+              <li key={n} className="bg-white p-5 sm:p-6">
                 <span className="font-mono text-sm text-brand-blue">{n}</span>
-                <span className="mt-4 block text-lg font-semibold tracking-tight text-fg">{t}</span>
+                <span className="mt-3 block text-lg font-semibold tracking-tight text-fg">{t}</span>
                 <span className="mt-2 block text-[14px] leading-relaxed text-muted">{d}</span>
               </li>
             ))}
@@ -311,15 +311,15 @@ export default function HomePage() {
       <section data-theme="dark" className="relative overflow-hidden bg-[#04101f] text-fg">
         <Image src="/photos/city-aerial.webp" alt="" aria-hidden width={1600} height={900} sizes="(max-width: 1600px) 100vw, 1600px" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-35" />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-[#04101f] via-[#04101f]/80 to-transparent" />
-        <div className="container-x relative py-10 sm:py-14">
-          <p className="eyebrow mb-4">Global delivery</p>
+        <div className="container-x relative py-8 sm:py-11 lg:py-12">
+          <p className="eyebrow mb-3">Global delivery</p>
           <h2 className="max-w-3xl text-3xl font-semibold tracking-tight text-balance sm:text-5xl">Global reach. Local accountability.</h2>
-          <p className="lede mt-5 max-w-2xl">With offices in {offices} and delivery across North America, Europe, the Middle East, Africa and Asia-Pacific, our teams work where our clients operate.</p>
-          <div className="mt-10 flex flex-wrap gap-3">
+          <p className="lede mt-4 max-w-2xl">With offices in {offices} and delivery across North America, Europe, the Middle East, Africa and Asia-Pacific, our teams work where our clients operate.</p>
+          <div className="mt-7 flex flex-wrap gap-3">
             <LinkButton href="/book-a-meeting" track="cta:global-book">Start a Conversation</LinkButton>
             <LinkButton href="/company" variant="secondary" track="cta:global-company">Our Company</LinkButton>
           </div>
-          <p className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
+          <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
             {siteConfig.offices.slice(0, 2).map((o) => (
               <a key={o.city} href={o.phoneHref} className="hover:text-fg">{o.label.replace(", Texas", "")}: <span className="font-semibold text-fg">{o.phone}</span></a>
             ))}
@@ -329,13 +329,13 @@ export default function HomePage() {
 
       {/* WHY */}
       <Section>
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+        <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-10 lg:items-center">
           <div>
-            <p className="eyebrow mb-4">Why Shivacha</p>
+            <p className="eyebrow mb-3">Why Shivacha</p>
             <h2 className="h-section text-fg">Accountable for what we build. Responsible for how it runs.</h2>
-            <ul className="mt-8 divide-y divide-line border-y border-line">
+            <ul className="mt-6 divide-y divide-line border-y border-line">
               {principles.map((p) => (
-                <li key={p.title} className="flex gap-4 py-5">
+                <li key={p.title} className="flex gap-4 py-4">
                   <span className="icon-tile">
                     <p.icon className="size-5" strokeWidth={1.6} />
                   </span>
@@ -380,9 +380,9 @@ export default function HomePage() {
         <ol className="grid border-t border-line sm:grid-cols-2 lg:grid-cols-4">
           {engagement.map((w) => (
             <li key={w.n} className="border-b border-line lg:border-b-0">
-              <Link href={w.href} className="group flex h-full flex-col py-6 sm:pr-6 lg:pr-8">
+              <Link href={w.href} className="group flex h-full flex-col py-5 sm:pr-6 lg:pr-8">
                 <span className="font-mono text-[12px] text-brand-blue">{w.n}</span>
-                <span className="mt-3 flex items-start justify-between gap-3 text-xl font-medium tracking-[-0.02em] text-fg">
+                <span className="mt-2.5 flex items-start justify-between gap-3 text-xl font-medium tracking-[-0.02em] text-fg">
                   {w.title}
                   <ArrowUpRight className="mt-1 size-4 shrink-0 text-dim transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-fg" aria-hidden />
                 </span>
@@ -391,7 +391,7 @@ export default function HomePage() {
             </li>
           ))}
         </ol>
-        <div className="mt-10 flex flex-wrap gap-3">
+        <div className="mt-7 flex flex-wrap gap-3">
           <LinkButton href="/start-a-project" track="cta:engagement-discuss">
             Start a Conversation
           </LinkButton>
