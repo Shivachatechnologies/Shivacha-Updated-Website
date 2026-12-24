@@ -55,7 +55,7 @@ export function CaseStudyTemplate({ cs }: { cs: CaseStudy }) {
         </div>
       )}
       <Section>
-        <div className="grid gap-12 md:grid-cols-2">
+        <div className="grid gap-8 lg:gap-10 md:grid-cols-2">
           <div>
             <p className="eyebrow mb-4">Challenge</p>
             <p className="text-lg leading-relaxed text-fg">{cs.challenge}</p>
@@ -71,7 +71,7 @@ export function CaseStudyTemplate({ cs }: { cs: CaseStudy }) {
         <ProcessSteps steps={cs.approach} />
       </Section>
       <Section>
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.25fr] lg:items-start">
+        <div className="grid gap-8 lg:gap-10 lg:grid-cols-[1fr_1.25fr] lg:items-start">
           <div>
             <SectionHeader eyebrow="Architecture" title="System design" className="mb-8" />
             <p className="eyebrow mb-4">Technology</p>
@@ -85,7 +85,7 @@ export function CaseStudyTemplate({ cs }: { cs: CaseStudy }) {
         <PointsGrid points={cs.implementation} columns={4} />
       </Section>
       <Section>
-        <div className="grid gap-12 md:grid-cols-2">
+        <div className="grid gap-8 lg:gap-10 md:grid-cols-2">
           <div>
             <p className="eyebrow mb-4">Outcome</p>
             <p className="text-lg leading-relaxed text-fg">{cs.outcome}</p>
@@ -125,7 +125,7 @@ export function MarketTemplate({ market }: { market: Market }) {
         <BookCallButton label="Book a Free Consultation" variant="secondary" source={`market:${market.slug}`} />
       </PageHero>
       <Section>
-        <div className="grid gap-12 lg:grid-cols-[1fr_320px]">
+        <div className="grid gap-8 lg:gap-10 lg:grid-cols-[minmax(0,1fr)_300px] xl:grid-cols-[minmax(0,1fr)_320px]">
           <div className="prose-sh">
             {market.overview.map((p) => (
               <p key={p.slice(0, 32)}>{p}</p>
@@ -199,8 +199,8 @@ export function ResourceTemplate({ resource }: { resource: Resource }) {
         lede={resource.summary}
       />
       <Section>
-        <div className="grid gap-12 lg:grid-cols-[1fr_420px]">
-          <div className="space-y-12">
+        <div className="grid gap-8 lg:gap-10 lg:grid-cols-[minmax(0,1fr)_360px] xl:grid-cols-[minmax(0,1fr)_420px]">
+          <div className="space-y-8 lg:space-y-10">
             <div>
               <p className="eyebrow mb-4">Who it&apos;s for</p>
               <p className="text-lg text-fg">{resource.audience}</p>
@@ -273,7 +273,7 @@ export function InsightTemplate({ insight }: { insight: Insight }) {
         aside={<Cover kind={insight.category} label={cat.name} className="aspect-[4/3] rounded-3xl" />}
       />
       <Section>
-        <div className="grid gap-12 lg:grid-cols-[220px_1fr_220px]">
+        <div className="grid gap-8 lg:gap-10 lg:grid-cols-[190px_minmax(0,1fr)_190px] xl:grid-cols-[220px_minmax(0,1fr)_220px]">
           <nav aria-label="On this page" className="hidden lg:block">
             <div className="sticky top-28">
               <p className="eyebrow mb-4">On this page</p>
@@ -369,7 +369,7 @@ export function CareerTemplate({ job }: { job: Job }) {
         </div>
       </div>
       <Section>
-        <div className="grid gap-12 lg:grid-cols-[1fr_440px]">
+        <div className="grid gap-8 lg:gap-10 lg:grid-cols-[minmax(0,1fr)_380px] xl:grid-cols-[minmax(0,1fr)_440px]">
           <div className="space-y-10">
             <div>
               <p className="eyebrow mb-4">What you&apos;ll do</p>
