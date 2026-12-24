@@ -8,11 +8,11 @@ export function FAQ({ items, title = "Frequently asked questions", eyebrow = "FA
   return (
     <Section id="faq">
       <JsonLd data={faqSchema(items)} />
-      <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr]">
+      <div className="grid gap-8 lg:gap-10 lg:grid-cols-[1fr_1.6fr]">
         <SectionHeader eyebrow={eyebrow} title={title} className="mb-0" />
         <div className="divide-y divide-line border-y border-line">
           {items.map((f) => (
-            <details key={f.q} className="group py-5">
+            <details key={f.q} className="group py-4 sm:py-5">
               <summary className="flex cursor-pointer list-none items-start justify-between gap-6 text-left text-base font-medium text-fg [&::-webkit-details-marker]:hidden">
                 {f.q}
                 <Plus className="mt-1 size-4 shrink-0 text-dim transition-transform group-open:rotate-45" aria-hidden />
