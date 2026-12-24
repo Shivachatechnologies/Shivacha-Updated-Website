@@ -11,7 +11,7 @@ export default async function Disabled({ searchParams }: { searchParams: Promise
   const { feature } = await searchParams;
   const name = feature && feature in FEATURE_FLAGS ? FEATURE_FLAGS[feature as FeatureFlag] : "This module";
   return (
-    <div className="mx-auto max-w-md py-20 text-center">
+    <div className="mx-auto max-w-md py-14 sm:py-16 text-center">
       <PowerOff className="mx-auto size-8 text-dim" aria-hidden />
       <h1 className="mt-4 text-xl font-semibold text-fg">{name} is switched off</h1>
       <p className="mt-2 text-sm text-muted">A feature flag has disabled this module for everyone. Data is kept and nothing is deleted.</p>
