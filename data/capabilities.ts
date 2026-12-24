@@ -31,8 +31,8 @@ export const divisions: Division[] = [
     cta: "Discuss Your Launch",
     ctaHref: "/start-a-project?division=fintech",
     primary: true,
-    flagships: ["Neobanks", "Digital Banking", "Crypto Cards", "Payment Infrastructure", "Multi-Currency Accounts", "Cross-Border Payments", "Merchant Payments", "Stablecoin Payments", "BaaS", "Embedded Finance", "Compliance Infrastructure"],
-    launch: [["White-label neobank", "3–4 weeks"], ["Payment platform", "3–4 weeks"], ["Multi-currency wallet / accounts", "3–4 weeks"], ["Crypto card platform integration", "3–5 weeks"]],
+    flagships: ["Neobanks", "Digital Banking", "Branded Cards", "Payment Infrastructure", "Multi-Currency Accounts", "Cross-Border Payments", "Merchant Payments", "Stablecoin Payments", "BaaS", "Embedded Finance", "Compliance Infrastructure"],
+    launch: [["Neobank + Card", "3–4 weeks"], ["Payment platform", "3–4 weeks"], ["Multi-currency wallet / accounts", "3–4 weeks"], ["Branded Card platform integration", "3–5 weeks"]],
   },
   {
     id: "digital-assets",
@@ -299,7 +299,7 @@ export const capabilities: Capability[] = [
       {
         title: "Web3 FinTech",
         description:
-          "Crypto banking, stablecoin and digital asset payments, crypto cards, tokenized finance and institutional digital asset platforms.",
+          "Crypto banking, stablecoin and digital asset payments, branded cards, tokenized finance and institutional digital asset platforms.",
         groups: ["web3-fintech"],
       },
       {
