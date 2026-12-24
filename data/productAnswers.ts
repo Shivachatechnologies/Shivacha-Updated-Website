@@ -23,7 +23,7 @@ const demoFaq = (name: string): FAQ => ({
 
 export const productAnswers: Record<string, ProductAnswer> = {
   neobank: {
-    what: "Neobank + Card is Shivacha's white-label digital banking platform: multi-currency accounts, payments, virtual and physical cards, KYC/KYB onboarding, a double-entry ledger and a full admin console, deployed under your brand in your cloud.",
+    what: "Neobank + Card is Shivacha's white label neobank card platform — multi-currency accounts, payments, virtual and physical cards, KYC/KYB onboarding, a double-entry ledger and a full admin console, deployed under your brand in your cloud. As a white label neobank card platform company, Shivacha implements the software and integrates your licensed banking and issuing partner.",
     price: "Branded Card setup is USD 10,000 plus USD 499/month for the card platform. The full Neobank + Card platform is a scoped project — projects typically start from USD 10,000, with a fixed quote after a short discovery call covering accounts, cards, partners and integrations.",
     timeline: "Typical software implementation is 3–4 weeks for a defined white-label configuration (advanced builds 4–6+ weeks). Card issuing goes live subject to licensed issuing partner and BIN approval, which runs on the partner's timeline, separately from the software build.",
     licence: "Shivacha is a technology company, not a licensed bank or card issuer. Regulated activity — accounts, e-money and card issuing — runs through your licence or a licensed banking/issuing partner; Shivacha builds and integrates the software with that partner.",
