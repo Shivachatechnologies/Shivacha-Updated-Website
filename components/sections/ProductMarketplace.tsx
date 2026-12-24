@@ -77,7 +77,7 @@ export function ProductMarketplace({ items }: { items: ProductCard[] }) {
         </label>
       </div>
       {tab !== "all" && cats.length > 1 && (
-        <div className="mb-8 flex flex-wrap gap-2">
+        <div className="mb-6 flex flex-wrap gap-2">
           <button onClick={() => setCat(null)} className={cn("chip", !cat && "border-tint/25 text-fg")}>
             All categories
           </button>
@@ -90,8 +90,8 @@ export function ProductMarketplace({ items }: { items: ProductCard[] }) {
       )}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {list.map((p) => (
-          <Link key={p.slug} href={`/products/${p.slug}`} className="card card-hover group flex flex-col overflow-hidden p-6">
-            <ProductPlatformArt product={{ slug: p.slug, name: p.name, preview: p.preview, category: p.category, modules: p.modules }} className="-mx-6 -mt-6 mb-5 aspect-[16/9] rounded-none border-0 shadow-none" compact />
+          <Link key={p.slug} href={`/products/${p.slug}`} className="card card-hover group flex flex-col overflow-hidden p-5 sm:p-6">
+            <ProductPlatformArt product={{ slug: p.slug, name: p.name, preview: p.preview, category: p.category, modules: p.modules }} className="-mx-5 -mt-5 sm:-mx-6 sm:-mt-6 mb-5 rounded-none border-0 shadow-none" compact />
             <div className="flex items-center justify-between gap-2">
               <span className={cn("inline-flex items-center gap-2 text-[11px]", divisionTone[p.division].text)}>
                 <span className={cn("size-1.5 rounded-full", divisionTone[p.division].dot)} />
@@ -99,7 +99,7 @@ export function ProductMarketplace({ items }: { items: ProductCard[] }) {
               </span>
               <span className="text-xs text-dim font-semibold">{p.category}</span>
             </div>
-            <h3 className="mt-5 text-lg font-semibold text-fg">{p.name}</h3>
+            <h3 className="mt-4 text-lg font-semibold text-fg">{p.name}</h3>
             {p.timeline && (
               <p className="mt-2 flex flex-wrap gap-1.5">
                 <span className="rounded-full border border-brand-blue/25 bg-brand-blue/[0.07] px-2 py-0.5 text-[10.5px] font-semibold tracking-wide text-brand-blue uppercase">White-label</span>
@@ -107,7 +107,7 @@ export function ProductMarketplace({ items }: { items: ProductCard[] }) {
               </p>
             )}
             <p className="mt-2 text-sm leading-relaxed text-muted">{p.tagline}</p>
-            <div className="mt-auto flex items-center justify-between pt-6 text-sm">
+            <div className="mt-auto flex items-center justify-between pt-5 text-sm">
               <span className="text-muted group-hover:text-fg">View product</span>
               <span className="flex items-center gap-1 text-xs text-dim">
                 {p.live ? "Live demo" : "Request demo"} <ArrowRight className="size-3" />
@@ -118,7 +118,7 @@ export function ProductMarketplace({ items }: { items: ProductCard[] }) {
       </div>
       <p aria-live="polite" className="mt-6 text-xs text-dim">{list.length} products</p>
       {!list.length && (
-        <div className="py-16 text-center">
+        <div className="py-10 text-center">
           <p className="text-muted">No products match your filters.</p>
           <button onClick={() => { setTab("all"); setCat(null); setQ(""); }} className="btn btn-primary mt-5">Clear all filters</button>
         </div>
