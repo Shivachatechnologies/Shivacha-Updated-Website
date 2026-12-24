@@ -49,8 +49,8 @@ export default function HomePage() {
   return (
     <>
       {/* HERO — global enterprise editorial */}
-      <section className="relative overflow-hidden bg-white pt-[5.75rem] sm:pt-24">
-        <div aria-hidden className="pointer-events-none absolute top-0 right-0 h-[420px] w-[720px] rounded-full bg-[#0195ff]/10 blur-[130px]" />
+      <section data-theme="dark" className="relative overflow-hidden bg-[#04101f] pt-[5.75rem] text-white sm:pt-24">
+        <div aria-hidden className="pointer-events-none absolute top-0 right-0 h-[420px] w-[720px] rounded-full bg-[#0195ff]/25 blur-[130px]" />
         <div className="container-x relative">
           <div className="grid gap-5 pb-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] lg:items-end lg:gap-10 lg:pb-8">
             <div className="min-w-0">
@@ -64,7 +64,7 @@ export default function HomePage() {
                 We engineer enterprise AI systems, digital banking and card platforms, and blockchain infrastructure for tokenized assets — three divisions, one accountable organisation, built for enterprises and institutions operating at global scale.
               </p>
               <div className="mt-5 flex flex-wrap gap-3">
-                <LinkButton href="/book-a-meeting" track="cta:hero-book-meeting">Book a Meeting</LinkButton>
+                <LinkButton href="/book-a-meeting" track="cta:hero-book-meeting">Book a Consultation</LinkButton>
                 <LinkButton href="/products" variant="secondary" track="cta:hero-platforms">Explore Platforms</LinkButton>
               </div>
               <p className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">
@@ -75,6 +75,11 @@ export default function HomePage() {
                   </a>
                 ))}
               </p>
+              <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 text-[12.5px] font-medium text-white/60">
+                <span>NDA-first conversations</span><span aria-hidden>·</span>
+                <span>Your IP, your cloud</span><span aria-hidden>·</span>
+                <span>Regulated programmes via licensed partners</span>
+              </p>
             </div>
           </div>
           <div className="grid gap-px overflow-hidden rounded-3xl border border-line bg-line pb-0 sm:grid-cols-3" aria-label="What Shivacha does">
@@ -83,7 +88,7 @@ export default function HomePage() {
               ["FinTech", "Digital banks, branded Visa and Mastercard programmes, payments and ledgers for regulated markets.", "/capabilities/fintech"],
               ["Blockchain", "Stablecoin payments, RWA tokenization, wallets and digital-asset infrastructure.", "/capabilities/web3"],
             ].map(([t, d, h]) => (
-              <Link key={t} href={h} className="group bg-white p-5">
+              <Link key={t} href={h} className="group bg-white/[0.04] p-5 transition-colors hover:bg-white/[0.08]">
                 <span className="flex items-center justify-between text-xl font-semibold tracking-tight text-fg group-hover:text-brand-blue">{t}<ArrowUpRight className="size-5 text-muted group-hover:text-brand-blue" aria-hidden /></span>
                 <span className="mt-2 block text-sm leading-relaxed text-muted">{d}</span>
               </Link>
@@ -210,6 +215,38 @@ export default function HomePage() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      {/* ARCHITECTURE — how an enterprise deployment fits together.
+          Diagram only: no client, partner or certification is claimed. */}
+      <section className="bg-white py-8 sm:py-11 lg:py-12" data-tone="plain" aria-label="Enterprise architecture">
+        <div className="container-x">
+          <div className="mb-6 grid gap-4 lg:grid-cols-2 lg:items-end">
+            <div>
+              <p className="eyebrow mb-3">Architecture</p>
+              <h2 className="text-3xl font-semibold tracking-tight text-fg sm:text-5xl">Built to sit inside your estate.</h2>
+            </div>
+            <p className="lede lg:justify-self-end lg:text-right">Your channels and data stay yours. Shivacha supplies the platform core; regulated activity runs through your licence or a licensed partner.</p>
+          </div>
+          <ol className="grid gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-3">
+            {[
+              ["01 · Your channels", "Mobile & web apps, partner APIs, internal tools", "Your brand, your customers, your data residency."],
+              ["02 · Shivacha platform core", "Accounts & ledgers · Cards · AI employees · Wallets & settlement", "Modular services with human approval and a complete audit trail."],
+              ["03 · Regulated rails", "Your licence or a licensed issuing / banking partner", "KYC, compliance checks and settlement on approved infrastructure."],
+            ].map(([t, d, n]) => (
+              <li key={t} className="bg-white p-6">
+                <p className="font-mono text-sm text-brand-blue">{t}</p>
+                <p className="mt-3 text-lg leading-snug font-semibold tracking-tight text-fg">{d}</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{n}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">
+            <span className="font-semibold text-fg">Governance across every layer:</span>
+            <span>Least-privilege access</span><span>Human approval on critical actions</span><span>Audit-ready logs</span>
+            <Link href="/trust" className="font-semibold text-brand-blue hover:text-fg">Trust Center →</Link>
+          </p>
         </div>
       </section>
 
