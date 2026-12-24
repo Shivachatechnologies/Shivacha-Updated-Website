@@ -347,7 +347,7 @@ function ConsoleBody({ seed, mods }: { seed: number; mods: string[] }) {
     <div className="flex min-h-0 flex-1 flex-col gap-[1.6cqw]">
       <div className="grid grid-cols-3 gap-[1.6cqw]">
         {kpis.map((m, i) => (
-          <Kpi key={`${m}-${i}`} k={m} v={["Live", "On track", "Ready"][i]} d={`▲ ${(3 + ((seed >> i) % 9))}.${(seed >> (i + 3)) % 10}% this week`} />
+          <Kpi key={`${m}-${i}`} k={m} v={["Live", "On track", "Ready"][i]} d={`▲ ${(3 + ((seed >>> i) % 9))}.${(seed >>> (i + 3)) % 10}% this week`} />
         ))}
       </div>
       <div className="grid min-h-0 flex-1 grid-cols-[1.6fr_1fr] gap-[1.6cqw]">
