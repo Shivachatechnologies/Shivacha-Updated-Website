@@ -116,7 +116,6 @@ export function Header({ nav, contact }: { nav: NavItem[]; contact: { email: str
           </button>
           <span className="hidden items-center gap-4 text-[13px] font-medium text-muted 2xl:flex">
             <a href="tel:+918171133917" data-track="phone:header-in" className="hover:text-fg">Gurgaon <span className="font-semibold text-fg">+91 81711 33917</span></a>
-            <a href="tel:+13348469075" data-track="phone:header-us" className="hover:text-fg">USA <span className="font-semibold text-fg">+1 (334) 846-9075</span></a>
           </span>
           <Link href="/start-a-project" className="group hidden h-11 items-center gap-2 rounded-full bg-fg px-5 text-[14px] font-semibold text-ink-950 shadow-[0_10px_24px_-12px_rgb(11_20_36/0.55)] transition-all hover:bg-brand-blue hover:text-white sm:inline-flex" data-track="cta:header-discuss-product">
             Contact Us <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
@@ -386,7 +385,6 @@ function MobileMenu({ nav, contact }: { nav: NavItem[]; contact: { email: string
         </button>
         <div className="mt-6 space-y-1 text-sm text-muted">
           <a href="tel:+918171133917" className="block py-1 hover:text-fg">Gurgaon · +91 81711 33917</a>
-          <a href="tel:+13348469075" className="block py-1 hover:text-fg">USA · +1 (334) 846-9075</a>
           <a href={`mailto:${contact.email}`} className="block py-1 hover:text-fg">
             {contact.email}
           </a>
