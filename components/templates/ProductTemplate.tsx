@@ -6,6 +6,7 @@ import { hasLiveDemo } from "@/data/products";
 import { pick, relatedCaseStudies, relatedInsights, relatedResources } from "@/lib/relations";
 import { productSchema, serviceSchema } from "@/lib/jsonld";
 import { productAnswers } from "@/data/productAnswers";
+import { productSeoFor } from "@/data/productSeo";
 import { PageHero } from "@/components/sections/PageHero";
 import { ArchitectureDiagram, ChipLinks, PointsGrid, PointsList, RelatedSection, TechGrid } from "@/components/sections/blocks";
 import { FAQ } from "@/components/sections/FAQ";
@@ -55,10 +56,34 @@ export function ProductTemplate({ product }: { product: Product }) {
   const resources = relatedResources({ services: product.services }, 3);
   const launch = launchFor(product.slug);
   const answer = productAnswers[product.slug];
+  const seo = productSeoFor(product.slug);
+  const heading = seo?.h1 ?? (launch ? launch.seoTitle : product.name);
+  // Keyword FAQs for pages without a flagship direct-answer block (price/timeline truthful, see productAnswers).
+  const seoFaqs = seo && !answer ? [
+    {
+      q: `How much does ${seo.h1.toLowerCase()} development cost?`,
+      a: product.slug === "crypto-card"
+        ? "Branded Card setup is USD 10,000 plus USD 499/month for the card platform, with live date subject to licensed issuing partner and BIN approval. Custom scope beyond the standard platform is quoted after a short discovery call."
+        : `${seo.h1} development is a scoped project — projects typically start from USD 10,000, with a fixed quote after a short discovery call covering scope, integrations and deployment. There is no fixed published price because requirements vary by market and partner.`,
+    },
+    {
+      q: `How long does it take to launch a ${seo.h1.toLowerCase()} with Shivacha?`,
+      a: launch
+        ? `Typical software implementation is ${launch.timeline} for a defined white-label configuration${launch.advanced ? ` (advanced builds ${launch.advanced})` : ""}. Third-party integrations, partner onboarding and any regulatory approvals run separately on those parties' timelines.`
+        : `Timeline depends on scope, integrations and deployment model, and is confirmed in the proposal after a discovery call. Shivacha builds on ready platform foundations, so defined configurations launch faster than ground-up builds; partner onboarding and approvals run separately.`,
+    },
+    {
+      q: `Can Shivacha customise the ${seo.h1.toLowerCase()} for our brand and market?`,
+      a: `Yes. As a ${seo.title.toLowerCase()}, Shivacha deploys the platform under your brand in your cloud, configures modules and workflows to your business model, and integrates your chosen partners and providers. Request a demo to see the product and admin console.`,
+    },
+  ] : [];
 
   return (
     <>
-      <JsonLd data={productSchema({ name: product.name, description: product.description, path: `/products/${product.slug}`, category: product.category })} />
+      <JsonLd data={productSchema({ name: heading, alternateName: product.name, description: seo?.description ?? product.description, path: `/products/${product.slug}`, category: product.category })} />
+      {seo && !answer?.offer && (
+        <JsonLd data={serviceSchema({ name: seo.title, description: seo.description, path: `/products/${product.slug}`, category: product.category })} />
+      )}
       {answer?.offer && (
         <JsonLd data={serviceSchema({ name: answer.offer.serviceName, description: answer.offer.description, path: `/products/${product.slug}`, category: product.category, offer: answer.offer })} />
       )}
@@ -67,7 +92,7 @@ export function ProductTemplate({ product }: { product: Product }) {
         crumbs={[
           { name: "Products", href: "/products" },
           { name: division.short, href: `/products?category=${division.id}` },
-          { name: product.name, href: `/products/${product.slug}` },
+          { name: heading, href: `/products/${product.slug}` },
         ]}
         eyebrow={
           <div className="flex flex-wrap items-center gap-2">
@@ -76,8 +101,8 @@ export function ProductTemplate({ product }: { product: Product }) {
             <span className="rounded-full border border-line px-2.5 py-1 text-[11px] text-muted">{launch ? "White-label · Ready to launch" : "Ready to launch"}</span>
           </div>
         }
-        title={launch ? launch.seoTitle : product.name}
-        lede={launch ? `${product.name}: ${product.tagline}` : product.tagline}
+        title={heading}
+        lede={seo ? `Shivacha is a ${seo.title.toLowerCase()}. ${product.tagline}` : launch ? `${product.name}: ${product.tagline}` : product.tagline}
         accent={tone.hex}
         aside={<ProductPlatformArt product={{ slug: product.slug, name: product.name, preview: product.preview, category: product.category, modules: product.modules.map((m) => m.title) }} />}
       >
@@ -93,7 +118,7 @@ export function ProductTemplate({ product }: { product: Product }) {
 
       {answer && (
         <Section id="direct-answers" className="pt-0 sm:pt-0 lg:pt-0">
-          <SectionHeader eyebrow="Direct answers" title={`${launch ? launch.seoTitle : product.name}: price, timeline and demo.`} />
+          <SectionHeader eyebrow="Direct answers" title={`${heading}: price, timeline and demo.`} />
           <div className="grid gap-4 md:grid-cols-2">
             {[
               ["What it is", answer.what],
@@ -237,7 +262,7 @@ export function ProductTemplate({ product }: { product: Product }) {
       <RelatedSection eyebrow="Custom engineering" title="Extend it with our services" items={services.slice(0, 3).map(toServiceItem)} />
       <RelatedSection eyebrow="Related products" title="Works well with" items={related.slice(0, 3).map(toProductItem)} action={{ label: "All products", href: "/products" }} />
       <RelatedSection eyebrow="Learn more" title="Related thinking" items={[...cases.map(toCaseItem), ...insights.map(toInsightItem), ...resources.map(toResourceItem)].slice(0, 3)} />
-      <FAQ items={answer ? [...answer.faqs, ...product.faqs] : product.faqs} />
+      <FAQ items={answer ? [...answer.faqs, ...product.faqs] : [...seoFaqs, ...product.faqs]} />
       <CTABand title="Request a product demo." lede={`See how ${product.name} fits your business, and how we would customise and deploy it.`} primary={{ label: "Request Product Demo", href: `/request-demo?product=${encodeURIComponent(product.name)}` }} secondary={{ label: "Talk to sales", href: "/contact" }} />
     </>
   );
