@@ -1,5 +1,6 @@
 import { products, hasLiveDemo, getProduct } from "@/data/products";
 import { FEATURED_PLATFORMS, launchFor } from "@/data/launch";
+import { productSeoFor } from "@/data/productSeo";
 import { LaunchModel, PlatformCard } from "@/components/sections/Launch";
 import { buildMetadata } from "@/lib/seo";
 import { withSeo } from "@/lib/cms/seo";
@@ -10,7 +11,7 @@ import { ProductMarketplace } from "@/components/sections/ProductMarketplace";
 import { ProductPlatformArt } from "@/components/graphics/ProductPlatformArt";
 
 export const generateMetadata = () => withSeo(buildMetadata({
-  title: "Enterprise Platforms: AI, Neobank + Card & Blockchain",
+  title: "White Label Platform Development Company — 50 Products",
   description: `${products.length} white-label enterprise platforms — Enterprise AI Solution, Neobank + Card, Branded Card, stablecoin, RWA tokenization, exchange, wallet and payment platforms. Demos on request.`,
   path: "/products",
 }));
@@ -42,7 +43,7 @@ export default function ProductsPage() {
       </Section>
       <Section id="marketplace">
         <SectionHeader eyebrow="All platforms" title="Browse every product." />
-        <ProductMarketplace items={products.map((p) => ({ slug: p.slug, name: launchFor(p.slug)?.seoTitle ?? p.name, division: p.division, category: p.category, tagline: p.tagline, live: hasLiveDemo(p), timeline: launchFor(p.slug)?.timeline, preview: p.preview, modules: p.modules.map((m) => m.title) }))} />
+        <ProductMarketplace items={products.map((p) => ({ slug: p.slug, name: productSeoFor(p.slug)?.h1 ?? launchFor(p.slug)?.seoTitle ?? p.name, division: p.division, category: p.category, tagline: p.tagline, live: hasLiveDemo(p), timeline: launchFor(p.slug)?.timeline, preview: p.preview, modules: p.modules.map((m) => m.title) }))} />
       </Section>
       <LaunchModel />
       <CTABand title="See a platform in action." lede="Get a tailored demo, an implementation timeline and a technical proposal for your launch." primary={{ label: "Request Product Demo", href: "/request-demo" }} />
