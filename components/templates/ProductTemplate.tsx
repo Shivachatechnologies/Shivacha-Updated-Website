@@ -93,7 +93,7 @@ export function ProductTemplate({ product }: { product: Product }) {
       )}
 
       <Section>
-        <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr]">
+        <div className="grid gap-8 lg:gap-10 lg:grid-cols-[1.2fr_1fr]">
           <div>
             <p className="eyebrow mb-4">Overview</p>
             <p className="text-xl leading-relaxed text-fg">{product.description}</p>
@@ -127,7 +127,7 @@ export function ProductTemplate({ product }: { product: Product }) {
       </Section>
 
       <Section>
-        <div className="grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:items-center">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:items-center">
           <div>
             <SectionHeader eyebrow="Product preview" title="Designed for operators and end users." className="mb-8" />
             <ul className="space-y-3">
@@ -160,7 +160,7 @@ export function ProductTemplate({ product }: { product: Product }) {
       </Section>
 
       <Section>
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.25fr] lg:items-start">
+        <div className="grid gap-8 lg:gap-10 lg:grid-cols-[1fr_1.25fr] lg:items-start">
           <div>
             <SectionHeader eyebrow="Architecture" title="Built to integrate and extend." lede="Modular services behind stable APIs, deployed into your environment." className="mb-8" />
             <TechGrid items={techs.slice(0, 6)} compact />
