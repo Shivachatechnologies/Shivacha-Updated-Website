@@ -255,8 +255,8 @@ body {
    * content instead of stretched text or ever-growing side gaps on normal desktops.
    */
   .container-x {
-    --gutter: clamp(1rem, 2.5vw, 3.5rem);
-    --content-max: 100rem; /* 1600px */
+    --gutter: clamp(1rem, 2.2vw, 2.75rem);
+    --content-max: 105rem; /* 1680px: wide screens stay filled, not stranded */
     width: 100%;
     max-width: calc(var(--content-max) + 2 * var(--gutter));
     margin-inline: auto;
@@ -270,19 +270,19 @@ body {
     @apply font-mono text-[11px] font-medium tracking-[0.08em] text-dim uppercase;
   }
   .h-display {
-    @apply text-[clamp(1.95rem,9vw,2.4rem)] leading-[1.03] font-medium tracking-[-0.04em] text-balance sm:text-[3.5rem] lg:text-[4.1rem] xl:text-[4.5rem] 2xl:text-[5rem];
+    @apply text-[clamp(2.2rem,5.4vw,5rem)] leading-[1.02] font-medium tracking-[-0.04em] text-balance;
   }
   .h-page {
-    @apply text-[clamp(1.8rem,8vw,2.1rem)] leading-[1.06] font-medium tracking-[-0.035em] text-balance sm:text-[2.9rem] lg:text-[3.35rem] 2xl:text-[3.75rem];
+    @apply text-[clamp(2rem,4.4vw,3.75rem)] leading-[1.05] font-medium tracking-[-0.035em] text-balance;
   }
   .h-section {
-    @apply text-[clamp(1.55rem,7vw,1.8rem)] leading-[1.1] font-medium tracking-[-0.03em] text-balance sm:text-[2.35rem] lg:text-[2.7rem] 2xl:text-[3rem];
+    @apply text-[clamp(1.65rem,3.2vw,3rem)] leading-[1.08] font-medium tracking-[-0.03em] text-balance;
   }
   .h-card {
     @apply text-lg leading-snug font-semibold tracking-[-0.01em];
   }
   .lede {
-    @apply text-[1.05rem] leading-relaxed text-pretty text-muted sm:text-[1.125rem];
+    @apply text-[clamp(1rem,1.15vw,1.125rem)] leading-[1.6] text-pretty text-muted;
   }
   /* Surfaces: fine 1px borders; depth from contrast and layering rather than shadow. */
   .card {
@@ -292,13 +292,13 @@ body {
     @apply hover:border-line-strong hover:bg-ink-900;
   }
   .btn {
-    @apply inline-flex h-11 max-w-full items-center justify-center gap-2 rounded-lg px-5 text-center text-sm font-medium transition-colors duration-200 select-none;
+    @apply inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-center text-sm leading-snug font-medium transition-colors duration-200 select-none;
   }
   .btn-primary {
-    @apply inline-flex h-11 max-w-full items-center justify-center gap-2 rounded-lg px-5 text-center text-sm font-medium transition-colors duration-200 select-none bg-[var(--btn-bg)] text-[var(--btn-fg)] hover:bg-[var(--btn-bg-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue;
+    @apply inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-center text-sm leading-snug font-medium transition-colors duration-200 select-none bg-[var(--btn-bg)] text-[var(--btn-fg)] hover:bg-[var(--btn-bg-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue;
   }
   .btn-secondary {
-    @apply inline-flex h-11 max-w-full items-center justify-center gap-2 rounded-lg px-5 text-center text-sm font-medium transition-colors duration-200 select-none border border-line-strong bg-transparent text-fg hover:border-tint/30 hover:bg-tint/[0.04] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue;
+    @apply inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-center text-sm leading-snug font-medium transition-colors duration-200 select-none border border-line-strong bg-transparent text-fg hover:border-tint/30 hover:bg-tint/[0.04] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue;
   }
   .btn-ghost {
     @apply inline-flex h-11 items-center justify-center gap-2 rounded-lg px-3 text-sm font-medium whitespace-nowrap text-muted transition-colors hover:text-fg;
@@ -408,13 +408,13 @@ body {
     @apply bg-clip-text text-transparent;
   }
   .prose-sh {
-    @apply max-w-none text-[1.0625rem] leading-[1.75] text-muted;
+    @apply max-w-none text-[1.0625rem] leading-[1.68] text-muted;
   }
   .prose-sh p + p {
-    @apply mt-5;
+    @apply mt-4;
   }
   .prose-sh h2 {
-    @apply mt-12 mb-4 text-2xl font-semibold tracking-tight text-fg;
+    @apply mt-9 mb-3 text-2xl font-semibold tracking-tight text-fg;
   }
   .prose-sh ul {
     @apply mt-4 space-y-2;
