@@ -41,7 +41,7 @@ export function IndustryTemplate({ industry }: { industry: Industry }) {
       </PageHero>
 
       <Section>
-        <div className="grid gap-12 lg:grid-cols-[1fr_300px]">
+        <div className="grid gap-8 lg:gap-10 lg:grid-cols-[minmax(0,1fr)_280px] xl:grid-cols-[minmax(0,1fr)_300px]">
           <div className="prose-sh">
             {industry.overview.map((p) => (
               <p key={p.slice(0, 32)}>{p}</p>
