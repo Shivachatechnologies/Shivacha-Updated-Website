@@ -13,7 +13,7 @@ export const SERVICE_OPTIONS = [
   "Crypto Wallet Development",
   "White-Label Platform",
   "Neobank / Digital Banking",
-  "Crypto Card Platform",
+  "Branded Card Platform",
   "Dedicated Development Team",
   "Other",
 ] as const;
