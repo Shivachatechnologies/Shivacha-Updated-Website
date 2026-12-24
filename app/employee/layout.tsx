@@ -19,7 +19,7 @@ export default async function EmployeeLayout({ children }: { children: React.Rea
       <Suspense>
         <Toaster>
           <header className="border-b border-line bg-ink-900">
-            <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-3 px-4 py-3">
+            <div className="mx-auto flex max-w-[1320px] flex-wrap items-center gap-3 px-4 py-3 sm:px-6 lg:px-8">
               <Link href="/employee" className="font-semibold">Shivacha · My workspace</Link>
               <span className="text-sm text-muted">{me?.fullName ?? user.name}{me ? ` · ${me.employeeCode}` : ""}</span>
               <div className="ml-auto flex items-center gap-2">
@@ -31,7 +31,7 @@ export default async function EmployeeLayout({ children }: { children: React.Rea
             </div>
             <PortalNav />
           </header>
-          <main className="mx-auto max-w-5xl px-4 py-6">
+          <main className="mx-auto max-w-[1320px] px-4 py-5 sm:px-6 lg:px-8 lg:py-6">
             {me ? children : <p className="rounded-lg border border-line bg-ink-900 p-6 text-sm text-muted">Your login is not linked to an employee record yet. Ask HR to link it from your employee profile in Shivacha OS.</p>}
           </main>
         </Toaster>
