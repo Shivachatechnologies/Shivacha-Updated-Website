@@ -4,7 +4,8 @@ import type { Product } from "@/data/types";
 import { getDivision } from "@/data/capabilities";
 import { hasLiveDemo } from "@/data/products";
 import { pick, relatedCaseStudies, relatedInsights, relatedResources } from "@/lib/relations";
-import { productSchema } from "@/lib/jsonld";
+import { productSchema, serviceSchema } from "@/lib/jsonld";
+import { productAnswers } from "@/data/productAnswers";
 import { PageHero } from "@/components/sections/PageHero";
 import { ArchitectureDiagram, ChipLinks, PointsGrid, PointsList, RelatedSection, TechGrid } from "@/components/sections/blocks";
 import { FAQ } from "@/components/sections/FAQ";
@@ -53,10 +54,14 @@ export function ProductTemplate({ product }: { product: Product }) {
   const insights = relatedInsights({ services: product.services, technologies: product.technologies, division: division.id }, 3);
   const resources = relatedResources({ services: product.services }, 3);
   const launch = launchFor(product.slug);
+  const answer = productAnswers[product.slug];
 
   return (
     <>
       <JsonLd data={productSchema({ name: product.name, description: product.description, path: `/products/${product.slug}`, category: product.category })} />
+      {answer?.offer && (
+        <JsonLd data={serviceSchema({ name: answer.offer.serviceName, description: answer.offer.description, path: `/products/${product.slug}`, category: product.category, offer: answer.offer })} />
+      )}
       <ProductViewTracker slug={product.slug} division={product.division} />
       <PageHero
         crumbs={[
@@ -82,6 +87,34 @@ export function ProductTemplate({ product }: { product: Product }) {
       {launch && (
         <Section className="pt-0 sm:pt-0 lg:pt-0" tone="plain">
           <LaunchPanel launch={launch} productName={product.name} source={product.slug} />
+        </Section>
+      )}
+
+
+      {answer && (
+        <Section id="direct-answers" className="pt-0 sm:pt-0 lg:pt-0">
+          <SectionHeader eyebrow="Direct answers" title={`${launch ? launch.seoTitle : product.name}: price, timeline and demo.`} />
+          <div className="grid gap-4 md:grid-cols-2">
+            {[
+              ["What it is", answer.what],
+              ["Price guidance", answer.price],
+              ["Timeline", answer.timeline],
+              ["Licence and partners", answer.licence],
+            ].map(([label, text]) => (
+              <div key={label} className="card p-6">
+                <p className="eyebrow mb-2">{label}</p>
+                <p className="text-[15px] leading-relaxed text-muted">{text}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <LinkButton href={`/request-demo?product=${encodeURIComponent(product.name)}`} track={`demo:answers-${product.slug}`}>
+              Request Demo
+            </LinkButton>
+            <LinkButton href="/contact" variant="secondary" track={`contact:answers-${product.slug}`}>
+              Talk to sales
+            </LinkButton>
+          </div>
         </Section>
       )}
 
@@ -204,7 +237,7 @@ export function ProductTemplate({ product }: { product: Product }) {
       <RelatedSection eyebrow="Custom engineering" title="Extend it with our services" items={services.slice(0, 3).map(toServiceItem)} />
       <RelatedSection eyebrow="Related products" title="Works well with" items={related.slice(0, 3).map(toProductItem)} action={{ label: "All products", href: "/products" }} />
       <RelatedSection eyebrow="Learn more" title="Related thinking" items={[...cases.map(toCaseItem), ...insights.map(toInsightItem), ...resources.map(toResourceItem)].slice(0, 3)} />
-      <FAQ items={product.faqs} />
+      <FAQ items={answer ? [...answer.faqs, ...product.faqs] : product.faqs} />
       <CTABand title="Request a product demo." lede={`See how ${product.name} fits your business, and how we would customise and deploy it.`} primary={{ label: "Request Product Demo", href: `/request-demo?product=${encodeURIComponent(product.name)}` }} secondary={{ label: "Talk to sales", href: "/contact" }} />
     </>
   );
