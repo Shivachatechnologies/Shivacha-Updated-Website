@@ -31,9 +31,9 @@ export default async function LandingPage({ params }: P) {
   const source = `lp:${l.slug}`;
   return (
     <>
-      <section className="relative overflow-hidden pt-28 pb-16 sm:pt-32 lg:pt-36">
+      <section className="relative overflow-hidden pt-24 pb-10 sm:pt-28 lg:pt-32 lg:pb-12">
         <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[520px]" style={{ background: "radial-gradient(55% 70% at 80% 0%, rgb(1 149 255 / 0.14), transparent 70%)" }} />
-        <div className="container-x relative grid gap-12 lg:grid-cols-[1fr_minmax(0,520px)] lg:gap-16">
+        <div className="container-x relative grid gap-8 lg:grid-cols-[1fr_minmax(0,520px)] lg:gap-12">
           <div className="lg:pt-4">
             <h1 className="h-page text-fg">
               {l.headline} <span className="accent-word">{l.accent}</span>
