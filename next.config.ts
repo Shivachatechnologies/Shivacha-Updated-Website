@@ -127,6 +127,8 @@ const nextConfig: NextConfig = {
       // Short commercial URLs → canonical /services/* pages (existing URL architecture).
       ...commercialRedirects.map(([from, to]) => ({ source: `/${from}`, destination: `/services/${to}`, permanent: true })),
       ...whiteLabelRedirects.map(([from, to]) => ({ source: `/${from}`, destination: `/products/${to}`, permanent: true })),
+      { source: "/solutions/fintech-development", destination: "/services/fintech-development", permanent: true },
+      { source: "/products/rwa-tokenization", destination: "/products/rwa-platform", permanent: true },
       { source: "/dedicated-development-team", destination: "/dedicated-teams", permanent: true },
       { source: "/partners", destination: "/company/partners", permanent: true },
     ];
