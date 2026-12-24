@@ -33,7 +33,7 @@ export default async function WorkPage() {
           SAMPLE label stays on every row — no client names, logos or results. */}
       <Section className="pt-0">
         <div className="overflow-hidden rounded-[28px] bg-[#04101f] text-white" data-theme="dark">
-          <div className="grid gap-8 p-6 sm:p-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
+          <div className="grid gap-6 p-5 sm:p-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10">
             <div>
               <p className="eyebrow mb-3">See the ready product</p>
               <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">Each sample is a deployment of a product you can demo.</h2>
