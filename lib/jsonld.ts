@@ -96,10 +96,11 @@ export const serviceSchema = (s: { name: string; description: string; path: stri
     : {}),
 });
 
-export const productSchema = (p: { name: string; description: string; path: string; category: string }) => ({
+export const productSchema = (p: { name: string; alternateName?: string; description: string; path: string; category: string }) => ({
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   name: p.name,
+  ...(p.alternateName && p.alternateName !== p.name ? { alternateName: p.alternateName } : {}),
   description: p.description,
   url: abs(p.path),
   applicationCategory: "BusinessApplication",
