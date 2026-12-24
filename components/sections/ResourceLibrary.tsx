@@ -104,7 +104,7 @@ export function ResourceLibrary({ items, types, divisions, technologies, industr
         ))}
       </div>
       {!list.length && (
-        <div className="py-16 text-center">
+        <div className="py-10 text-center">
           <p className="text-muted">No resources match these filters.</p>
           <button onClick={() => { setQ(""); setType(""); setDivision(""); setTech(""); setIndustry(""); setDifficulty(""); }} className="btn btn-primary mt-5">Clear all filters</button>
         </div>
