@@ -246,6 +246,12 @@ export interface CaseStudy {
   kind: "reference-architecture" | "client" | "sample-case-study";
   /** Only set when the client relationship is verified and publicly approved. */
   client?: string;
+  /** Illustrative industry label for conceptual reference architectures. */
+  industry?: string;
+  image?: string;
+  imageAlt?: string;
+  seoTitle?: string;
+  seoDescription?: string;
   summary: string;
   challenge: string;
   context: string;
