@@ -21,9 +21,8 @@ import { ProductPlatformArt } from "@/components/graphics/ProductPlatformArt";
 import { BookCallButton } from "@/components/leads/BookCall";
 
 export const generateMetadata = () => withSeo(buildMetadata({
-  title: "Shivacha Technologies | Enterprise AI, FinTech & Blockchain",
-  description:
-    "Shivacha engineers enterprise AI systems, digital banking and card platforms, and blockchain infrastructure for banks, fintechs and global enterprises.",
+  title: "Shivacha Technologies | Global Enterprise Technology Company",
+  description: siteConfig.description,
   path: "/",
 }));
 
