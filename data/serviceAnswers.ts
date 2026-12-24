@@ -100,7 +100,7 @@ export function serviceOption(name: string, division: DivisionId): string {
   if (/wallet/.test(t) && (division === "web3" || division === "digital-assets")) return "Crypto Wallet Development";
   if (/smart contract|solidity/.test(t)) return "Smart Contract Development";
   if (/web3|dapp/.test(t)) return "Web3 Development";
-  if (/crypto card|card/.test(t) && /crypto/.test(t)) return "Crypto Card Platform";
+  if (/crypto card|card/.test(t) && /crypto/.test(t)) return "Branded Card Platform";
   if (/neobank|digital bank/.test(t)) return "Neobank / Digital Banking";
   if (division === "digital-assets") return "Crypto Exchange Development";
   if (division === "web3") return "Blockchain Development";
