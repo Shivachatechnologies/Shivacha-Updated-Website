@@ -48,56 +48,81 @@ export default function HomePage() {
 
   return (
     <>
-      {/* HERO — premium enterprise: outcome headline + real product console */}
-      <section data-theme="dark" className="relative overflow-hidden bg-[#030b16] text-white">
-        {/* Atmosphere: deep navy, logo-blue glow, fine engineering grid */}
-        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(900px_520px_at_85%_-10%,rgb(1_149_255/0.32),transparent_62%),radial-gradient(700px_460px_at_-10%_110%,rgb(1_149_255/0.14),transparent_60%),linear-gradient(180deg,#04101f_0%,#030b16_78%)]" />
-        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgb(255_255_255/0.035)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/0.035)_1px,transparent_1px)] bg-[size:72px_72px] [mask-image:radial-gradient(ellipse_90%_70%_at_50%_0%,black,transparent)]" />
-        <div className="container-x relative pt-28 sm:pt-32 lg:pt-36">
-          <div className="grid items-center gap-10 pb-10 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] lg:gap-14 lg:pb-14">
+      {/* HERO — Accenture editorial scale, Appinventiv product depth,
+          Antier infrastructure clarity. One statement, layered real
+          product consoles, honest proof strip. No invented clients. */}
+      <section data-theme="dark" className="relative overflow-hidden bg-[#02070f] text-white">
+        {/* Atmosphere: near-black navy, single logo-blue light source,
+            fine engineering grid fading out, ghost wordmark depth */}
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(1100px_620px_at_88%_-18%,rgb(1_149_255/0.38),transparent_62%),radial-gradient(760px_520px_at_-12%_115%,rgb(1_149_255/0.16),transparent_60%),linear-gradient(180deg,#04101f_0%,#02070f_72%)]" />
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgb(255_255_255/0.032)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/0.032)_1px,transparent_1px)] bg-[size:76px_76px] [mask-image:radial-gradient(ellipse_95%_72%_at_50%_0%,black,transparent)]" />
+        <div aria-hidden className="pointer-events-none absolute -bottom-10 left-0 hidden w-full overflow-hidden whitespace-nowrap text-[19vw] leading-none font-bold tracking-[-0.05em] text-white/[0.025] select-none lg:block">
+          SHIVACHA
+        </div>
+
+        <div className="container-x relative pt-28 sm:pt-32 lg:pt-40">
+          <div className="grid items-center gap-12 pb-12 lg:grid-cols-[minmax(0,1.04fr)_minmax(0,0.96fr)] lg:gap-16 lg:pb-16">
             <div className="min-w-0">
-              <p className="inline-flex max-w-full flex-wrap items-center gap-x-2.5 gap-y-1 rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 text-[11.5px] font-semibold tracking-[0.14em] text-white/85 uppercase backdrop-blur">
-                <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-[#0195ff] shadow-[0_0_0_4px_rgb(1_149_255/0.22)]" />
+              <p className="flex items-center gap-3 text-[11.5px] font-semibold tracking-[0.22em] text-white/70 uppercase">
+                <span aria-hidden className="h-px w-10 shrink-0 bg-[#0195ff]" />
                 Enterprise AI · FinTech · Blockchain
               </p>
-              <h1 className="mt-6 text-[clamp(2.75rem,5.6vw,5.1rem)] leading-[1.0] font-semibold tracking-[-0.04em] text-balance">
-                Build your bank.
-                <br />
-                Automate your enterprise.
-                <br />
-                <span className="bg-gradient-to-r from-[#0195ff] via-[#4db8ff] to-[#9fdcff] bg-clip-text text-transparent">Tokenize your assets.</span>
+              <h1 className="mt-7 text-[clamp(3rem,6.4vw,6.4rem)] leading-[0.96] font-semibold tracking-[-0.045em] text-balance">
+                Engineering the platforms{" "}
+                <span className="bg-gradient-to-r from-[#0195ff] via-[#4db8ff] to-[#9fdcff] bg-clip-text text-transparent">
+                  the future runs on.
+                </span>
               </h1>
-              <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-white/70 sm:text-lg">
-                Shivacha Technologies engineers digital banking and branded-card platforms, enterprise AI systems, and stablecoin and RWA infrastructure — three divisions, one accountable organisation, for banks, fintechs and global enterprises.
+              <p className="mt-7 max-w-xl text-[17px] leading-relaxed text-white/68 sm:text-[19px]">
+                Digital banks and branded cards. Enterprise AI employees.
+                Stablecoin and tokenized-asset infrastructure — built and
+                operated for institutions at global scale.
               </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <LinkButton href="/book-a-meeting" track="cta:hero-book-meeting" className="min-h-[52px] rounded-full px-7 text-[15px] font-semibold shadow-[0_16px_40px_-12px_rgb(1_149_255/0.65)]">
+              <div className="mt-9 flex flex-wrap items-center gap-3">
+                <LinkButton
+                  href="/book-a-meeting"
+                  track="cta:hero-book-meeting"
+                  className="min-h-[54px] rounded-full bg-white px-8 text-[15px] font-semibold text-[#02070f] shadow-[0_20px_50px_-16px_rgb(255_255_255/0.45)] hover:bg-[#d9efff]"
+                >
                   Book a Consultation
                 </LinkButton>
-                <LinkButton href="/products" variant="secondary" track="cta:hero-platforms" className="min-h-[52px] rounded-full border-white/25 px-7 text-[15px] font-semibold text-white hover:bg-white/[0.08]">
+                <LinkButton
+                  href="/products"
+                  variant="secondary"
+                  track="cta:hero-platforms"
+                  className="min-h-[54px] rounded-full border-white/28 px-8 text-[15px] font-semibold text-white hover:border-white/50 hover:bg-white/[0.07]"
+                >
                   Explore Platforms
                 </LinkButton>
               </div>
-              <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-[13px] font-medium text-white/60">
-                {["NDA-first conversations", "Your IP, your cloud", "Regulated programmes via licensed partners"].map((t) => (
-                  <li key={t} className="inline-flex items-center gap-2">
-                    <Check className="size-4 shrink-0 text-[#0195ff]" aria-hidden /> {t}
-                  </li>
-                ))}
-              </ul>
+              <p className="mt-7 text-[13px] font-medium tracking-wide text-white/50">
+                NDA-first &nbsp;·&nbsp; Your IP, your cloud &nbsp;·&nbsp;
+                Regulated programmes via licensed partners
+              </p>
             </div>
 
-            {/* Real product console, not stock imagery */}
-            <div className="relative min-w-0">
-              <div aria-hidden className="pointer-events-none absolute -inset-8 rounded-[40px] bg-[#0195ff]/20 blur-3xl" />
-              <div className="relative overflow-hidden rounded-[24px] border border-white/15 shadow-[0_40px_90px_-30px_rgb(0_0_0/0.85)]">
+            {/* Layered product depth — AI console behind, banking console
+                in front, live governance cards floating. Sample labelled. */}
+            <div className="relative min-w-0 pb-8 sm:pb-10 lg:pb-12">
+              <div aria-hidden className="pointer-events-none absolute -inset-10 rounded-[48px] bg-[#0195ff]/22 blur-3xl" />
+              <div
+                aria-hidden
+                className="absolute top-0 right-0 hidden w-[72%] rotate-[2.5deg] overflow-hidden rounded-[22px] border border-white/12 opacity-55 shadow-[0_40px_90px_-30px_rgb(0_0_0/0.9)] sm:block"
+              >
+                <ProductPlatformArt
+                  product={{ slug: "ai-agent-platform", name: "Enterprise AI Solution", preview: "ai-agent", modules: ["Sales agent", "Support agent", "Approvals", "Audit trail"] }}
+                  className="rounded-none border-0 shadow-none"
+                  compact
+                />
+              </div>
+              <div className="relative mt-0 w-full overflow-hidden rounded-[24px] border border-white/16 shadow-[0_50px_110px_-32px_rgb(0_0_0/0.92)] sm:mt-24 sm:w-[88%]">
                 <ProductPlatformArt
                   product={{ slug: "neobank", name: "Neobank + Card", preview: "banking", modules: ["Accounts", "Branded cards", "Payments", "KYC"] }}
                   className="rounded-none border-0 shadow-none"
                 />
               </div>
-              <div aria-hidden className="absolute -bottom-5 left-5 hidden items-center gap-3 rounded-2xl border border-white/15 bg-[#07182c]/90 px-4 py-3 shadow-[0_24px_50px_-20px_rgb(0_0_0/0.9)] backdrop-blur sm:flex">
-                <span className="flex size-9 items-center justify-center rounded-xl bg-[#0195ff]/20 text-[#4db8ff]">
+              <div className="absolute -bottom-1 left-3 flex animate-float items-center gap-3 rounded-2xl border border-white/15 bg-[#07182c]/92 px-4 py-3 shadow-[0_24px_50px_-20px_rgb(0_0_0/0.9)] backdrop-blur sm:left-8">
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#0195ff]/20 text-[#4db8ff]">
                   <Bot className="size-5" aria-hidden />
                 </span>
                 <span>
@@ -105,30 +130,43 @@ export default function HomePage() {
                   <span className="block text-[12px] text-white/55">Human sign-off before any action runs</span>
                 </span>
               </div>
-              <div aria-hidden className="absolute -top-4 right-5 hidden items-center gap-2 rounded-full border border-white/15 bg-[#07182c]/90 px-3.5 py-1.5 text-[12px] font-semibold text-white/85 shadow-[0_18px_40px_-16px_rgb(0_0_0/0.9)] backdrop-blur sm:flex">
-                <span className="size-1.5 rounded-full bg-emerald-400" /> Illustrative interface · sample data
+              <div className="absolute top-3 right-3 flex items-center gap-2 rounded-full border border-white/15 bg-[#07182c]/92 px-3.5 py-1.5 text-[12px] font-semibold text-white/85 shadow-[0_18px_40px_-16px_rgb(0_0_0/0.9)] backdrop-blur sm:top-auto sm:right-6 sm:-bottom-1">
+                <span className="size-1.5 rounded-full bg-emerald-400" />
+                Illustrative interface · sample data
               </div>
             </div>
           </div>
 
-          {/* Division index — hairline, numbered, no boxes */}
+          {/* Honest proof strip — real catalogue counts, no invented logos */}
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-5 border-t border-white/10 py-7 lg:grid-cols-4">
+            {[
+              [`${products.length}+`, "Ready platforms"],
+              [`${services.length}+`, "Engineering services"],
+              ["3", "Divisions, one organisation"],
+              [offices, "Global delivery"],
+            ].map(([v, l]) => (
+              <div key={l} className="min-w-0">
+                <dd className="truncate text-[clamp(1.35rem,2.2vw,1.9rem)] font-semibold tracking-tight text-white">{v}</dd>
+                <dt className="mt-1 text-[12px] font-medium tracking-[0.14em] text-white/48 uppercase">{l}</dt>
+              </div>
+            ))}
+          </dl>
+
+          {/* Division index — slim, numbered, editorial */}
           <div className="grid border-t border-white/10 sm:grid-cols-3" aria-label="What Shivacha does">
             {[
-              ["01", "Enterprise AI", "AI employees that execute sales, support and operations — with human approval and a complete audit trail.", "/capabilities/ai"],
-              ["02", "FinTech", "Digital banks, branded Visa and Mastercard programmes, payments and ledgers for regulated markets.", "/capabilities/fintech"],
-              ["03", "Blockchain", "Stablecoin payments, RWA tokenization, wallets and digital-asset infrastructure.", "/capabilities/web3"],
-            ].map(([n, t, d, h], i) => (
+              ["01", "Enterprise AI", "/capabilities/ai"],
+              ["02", "FinTech", "/capabilities/fintech"],
+              ["03", "Blockchain", "/capabilities/web3"],
+            ].map(([n, t, h], i) => (
               <Link
                 key={t}
                 href={h}
-                className={`group py-6 sm:py-7 ${i > 0 ? "border-t border-white/10 sm:border-t-0 sm:border-l sm:pl-7" : ""} ${i < 2 ? "sm:pr-7" : ""}`}
+                className={`group flex items-center gap-4 py-5 sm:py-6 ${i > 0 ? "border-t border-white/10 sm:border-t-0 sm:border-l sm:pl-7" : ""} ${i < 2 ? "sm:pr-7" : ""}`}
               >
-                <span className="flex items-center justify-between">
-                  <span className="font-mono text-[12px] font-semibold tracking-[0.18em] text-[#4db8ff]">{n}</span>
-                  <ArrowUpRight className="size-5 text-white/35 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#4db8ff]" aria-hidden />
-                </span>
-                <span className="mt-3 block text-[22px] font-semibold tracking-tight text-white">{t}</span>
-                <span className="mt-1.5 block max-w-sm text-sm leading-relaxed text-white/55">{d}</span>
+                <span className="font-mono text-[12px] font-semibold tracking-[0.18em] text-[#4db8ff]">{n}</span>
+                <span className="text-[19px] font-semibold tracking-tight text-white transition-colors group-hover:text-[#9fdcff] sm:text-[21px]">{t}</span>
+                <ArrowUpRight className="ml-auto size-5 shrink-0 text-white/35 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#4db8ff]" aria-hidden />
               </Link>
             ))}
           </div>
