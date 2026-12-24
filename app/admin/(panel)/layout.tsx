@@ -46,7 +46,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
 
 function DatabaseMissing() {
   return (
-    <main className="mx-auto max-w-lg px-6 py-24">
+    <main className="mx-auto max-w-lg px-5 py-16 sm:py-20">
       <h1 className="text-xl font-semibold text-fg">Database not configured</h1>
       <p className="mt-2 text-sm text-muted">Set the DATABASE_URL environment variable (Neon PostgreSQL) on the server, run the migrations and create the first Super Admin with <code className="font-mono">npm run admin:create</code>. See README → Admin panel.</p>
     </main>
