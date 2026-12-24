@@ -20,6 +20,8 @@ import { ProductViewTracker } from "@/components/forms/ProductViewTracker";
 import { launchFor } from "@/data/launch";
 import { LaunchPanel } from "@/components/sections/Launch";
 import { ArchitectureFlow, STORIES } from "@/components/sections/ArchitectureStory";
+import { NeobankGuideBottom, NeobankGuideTop } from "@/components/sections/NeobankGuide";
+import { neobankFaqs } from "@/data/neobankGuide";
 
 const productStory: Record<string, keyof typeof STORIES> = { "crypto-exchange": "exchange", "p2p-trading-platform": "exchange", "crypto-card": "card", "ai-agent-platform": "agents" };
 import { toCaseItem, toInsightItem, toProductItem, toResourceItem, toServiceItem, toIndustryLink, nonNull } from "./mappers";
@@ -143,6 +145,8 @@ export function ProductTemplate({ product }: { product: Product }) {
         </Section>
       )}
 
+      {product.slug === "neobank" && <NeobankGuideTop />}
+
       {productStory[product.slug] && (
         <Section id="how-it-works">
           <SectionHeader eyebrow="How it works" title={`${STORIES[productStory[product.slug]].title}.`} lede={STORIES[productStory[product.slug]].intro} />
@@ -246,6 +250,8 @@ export function ProductTemplate({ product }: { product: Product }) {
         <PointsList points={product.useCases} />
       </Section>
 
+      {product.slug === "neobank" && <NeobankGuideBottom />}
+
       <Section>
         <div className="card flex flex-col gap-6 p-8 md:flex-row md:items-center md:justify-between">
           <div>
@@ -262,7 +268,7 @@ export function ProductTemplate({ product }: { product: Product }) {
       <RelatedSection eyebrow="Custom engineering" title="Extend it with our services" items={services.slice(0, 3).map(toServiceItem)} />
       <RelatedSection eyebrow="Related products" title="Works well with" items={related.slice(0, 3).map(toProductItem)} action={{ label: "All products", href: "/products" }} />
       <RelatedSection eyebrow="Learn more" title="Related thinking" items={[...cases.map(toCaseItem), ...insights.map(toInsightItem), ...resources.map(toResourceItem)].slice(0, 3)} />
-      <FAQ items={answer ? [...answer.faqs, ...product.faqs] : [...seoFaqs, ...product.faqs]} />
+      <FAQ items={product.slug === "neobank" ? neobankFaqs : answer ? [...answer.faqs, ...product.faqs] : [...seoFaqs, ...product.faqs]} />
       <CTABand title="Request a product demo." lede={`See how ${product.name} fits your business, and how we would customise and deploy it.`} primary={{ label: "Request Product Demo", href: `/request-demo?product=${encodeURIComponent(product.name)}` }} secondary={{ label: "Talk to sales", href: "/contact" }} />
     </>
   );
