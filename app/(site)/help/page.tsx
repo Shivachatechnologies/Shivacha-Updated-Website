@@ -20,7 +20,7 @@ export default async function HelpCentre() {
         {groups.length === 0 ? (
           <p className="text-muted">No help articles are published yet. <Link href="/contact" className="text-brand-blue hover:underline">Contact us</Link> and our team will answer directly.</p>
         ) : (
-          <div className="space-y-12">
+          <div className="space-y-8 lg:space-y-10">
             {groups.map(({ c, items }) => (
               <div key={c}>
                 <h2 className="h-section mb-6 text-fg">{KB_CATEGORY_LABEL[c]}</h2>
