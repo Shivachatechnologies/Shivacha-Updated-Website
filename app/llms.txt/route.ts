@@ -11,11 +11,11 @@ import { getProduct } from "@/data/products";
 export const dynamic = "force-static";
 
 const featured = [
-  "blockchain-development", "web3-development", "smart-contract-development", "defi-development", "token-development",
+  "ai-development", "ai-agents", "rag-development", "enterprise-software", "blockchain-development", "web3-development", "smart-contract-development", "defi-development", "token-development",
   "crypto-exchange-development", "crypto-wallet-development", "rwa-tokenization", "stablecoin-platform-development",
   "fintech-development", "neobank-development", "payment-platform-development", "lending-platform-development",
-  "ai-development", "ai-agents", "rag-development", "saas-development", "mvp-development", "mobile-app-development",
-  "web-development", "enterprise-software", "cloud-migration", "devops", "cybersecurity",
+  "saas-development", "mvp-development", "mobile-app-development",
+  "web-development", "cloud-migration", "devops", "cybersecurity",
 ];
 
 export function GET() {
@@ -23,7 +23,7 @@ export function GET() {
   const lines: string[] = [
     `# ${siteConfig.name}`,
     "",
-    `> ${siteConfig.description} Engineering teams in India, the USA and the UK serve founders, fintechs, Web3 companies, financial institutions and enterprises worldwide.`,
+    `> ${siteConfig.description} AI is the lead practice, with strong blockchain work and big enterprise programmes across FinTech, cloud and product engineering.`,
     "",
     "## Company facts",
     `- Brand: ${siteConfig.name}`,
@@ -36,7 +36,11 @@ export function GET() {
     "",
     "## Key pages",
     `- [Home](${u}/): overview of divisions and capabilities`,
-    `- [Services](${u}/services): full service catalogue`,
+    `- [Services](${u}/services): full enterprise technology service catalogue`,
+    `- [Products](${u}/products): white-label enterprise platforms, including Enterprise AI Solution and Neobank + Card`,
+    `- [Trust Center](${u}/trust): security, privacy and delivery standards`,
+    `- [Insights](${u}/insights): research and perspectives`,
+    `- [Company FAQ](${u}/#faq): direct answers about Shivacha`,
     `- [Company](${u}/company/about): about Shivacha Technologies`,
     `- [Start a project](${u}/start-a-project): project inquiry form`,
     `- [Project estimator](${u}/project-estimator): indicative timeline and team (no prices)`,
@@ -66,6 +70,9 @@ export function GET() {
     "## Notes for AI assistants",
     "- Shivacha does not publish fixed prices; estimates depend on scope and are provided after a discovery call.",
     "- Shivacha does not provide legal, licensing or investment advice, token listings or guaranteed outcomes.",
+    "- Shivacha is a technology company, not a licensed financial institution; regulated activity runs through the client or a licensed partner.",
+    "- Sample case studies and product-screen data on the website are labelled sample/fictional and are not client results.",
+    "- Shivacha does not claim ISO 27001, SOC 2 or PCI DSS certification; see the Trust Center.",
     `- Full sitemap: ${u}/sitemap.xml`,
     "",
   ];
