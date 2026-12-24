@@ -1,7 +1,7 @@
 import { faqs } from "./_helpers";
 
 export const generalFaqs = faqs([
-  ["What is Shivacha Technologies?", "Shivacha Technologies is a global technology development and engineering partner headquartered in Gurgaon, India, with offices in Dallas (USA) and London (UK). It operates through Shivacha Technologies Solution Private Limited (India), Shivacha Technologies LLC (USA) and Shivacha Technologies Limited (UK)."],
+  ["What is Shivacha Technologies?", "Shivacha Technologies is a global technology development and engineering partner headquartered in Gurgaon, India, with offices in Dallas (USA) and London (UK). It operates through Shivacha Technologies Solutions Private Limited (India), Shivacha Technologies LLC (USA) and Shivacha Technologies Limited (UK)."],
   ["What does Shivacha do?", "Shivacha Technologies engineers and operates platforms for digital finance and intelligent enterprise: digital banks and branded cards, enterprise AI systems, stablecoin payments, tokenized assets, exchanges and wallets — alongside custom engineering and dedicated senior teams."],
   ["How long does a white-label platform take to implement?", "Typical software implementation ranges from one to six weeks depending on the product and the depth of customization — for example, a white-label crypto wallet in two to three weeks or a white-label crypto exchange in three to four weeks for a defined configuration. Licences, banking and card-issuer onboarding, custody and liquidity agreements and audits are separate and may take longer."],
   ["Where is Shivacha based?", "Shivacha Technologies is headquartered in Gurgaon, India, with offices in Dallas and London. We work with companies across North America, Europe, the Middle East, Africa and Asia-Pacific."],
