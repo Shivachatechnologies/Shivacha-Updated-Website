@@ -2,12 +2,13 @@ import type { RelatedItem } from "@/components/sections/blocks";
 import type { CaseStudy, Insight, Product, Resource, Service, Team, Technology } from "@/data/types";
 import { getGroup } from "@/data/serviceGroups";
 import { industries } from "@/data/industries";
+import { productSeoFor } from "@/data/productSeo";
 
 export const toServiceItem = (s: Service): RelatedItem => {
   const g = getGroup(s.group)!;
   return { href: `/services/${s.slug}`, title: s.name, description: s.summary, eyebrow: g.track ?? g.name, division: g.division };
 };
-export const toProductItem = (p: Product): RelatedItem => ({ href: `/products/${p.slug}`, title: p.name, description: p.tagline, eyebrow: p.category, division: p.division });
+export const toProductItem = (p: Product): RelatedItem => ({ href: `/products/${p.slug}`, title: productSeoFor(p.slug)?.h1 ?? p.name, description: p.tagline, eyebrow: p.category, division: p.division });
 export const toTechItem = (t: Technology) => ({ label: t.name, href: `/technologies/${t.slug}` });
 export const toIndustryLink = (slug: string) => {
   const i = industries.find((x) => x.slug === slug);
