@@ -389,7 +389,7 @@ export default function HomePage() {
             <LinkButton href="/company" variant="secondary" track="cta:global-company">Our Company</LinkButton>
           </div>
           <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
-            {siteConfig.offices.slice(0, 2).map((o) => (
+            {siteConfig.offices.filter((o) => o.phone).slice(0, 2).map((o) => (
               <a key={o.city} href={o.phoneHref} className="hover:text-fg">{o.label.replace(", Texas", "")}: <span className="font-semibold text-fg">{o.phone}</span></a>
             ))}
           </p>
