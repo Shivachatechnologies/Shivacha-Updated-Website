@@ -12,8 +12,8 @@ import { cn } from "@/lib/cn";
 import { ArrowRight, Plus } from "lucide-react";
 
 export const generateMetadata = () => withSeo(buildMetadata({
-  title: "Services: Web3, FinTech, Digital Assets, AI & Cloud Engineering",
-  description: `${services.length}+ Shivacha engineering services organised by division and category — Web3 infrastructure, FinTech, digital asset platforms, AI systems, cloud, DevSecOps and product engineering.`,
+  title: "Enterprise Technology Services: AI, Blockchain, FinTech & Cloud",
+  description: `${services.length}+ Shivacha enterprise technology services — AI systems, blockchain, FinTech, digital assets, cloud, DevSecOps and product engineering for companies worldwide.`,
   path: "/services",
 }));
 
