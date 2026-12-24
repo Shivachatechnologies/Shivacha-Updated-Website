@@ -619,15 +619,15 @@ export const web3FintechServices = [
   ),
   svc(
     "crypto-card-platform",
-    "Crypto Card Platform",
+    "Branded Card Platform",
     "web3-fintech",
-    "Crypto card programs: spend digital assets anywhere cards are accepted, with real-time conversion via partners.",
-    "Crypto cards let users spend digital assets at any merchant accepting cards, with conversion to fiat at authorisation or settlement through partners. We build the technology connecting crypto balances to card programs: real-time authorisation against crypto balances, conversion via liquidity partners, holds and settlement accounting, rewards and the cardholder app — with licensed issuers.",
+    "Branded card programs: spend digital assets anywhere cards are accepted, with real-time conversion via partners.",
+    "Branded cards let users spend digital assets at any merchant accepting cards, with conversion to fiat at authorisation or settlement through partners. We build the technology connecting crypto balances to card programs: real-time authorisation against crypto balances, conversion via liquidity partners, holds and settlement accounting, rewards and the cardholder app — with licensed issuers.",
     [
       "Crypto debit cards|Spend from crypto balances.",
       "Stablecoin cards|Spend stablecoin balances like dollars.",
       "Crypto rewards cards|Rewards paid in digital assets.",
-      "Business crypto cards|Company spend from treasury balances.",
+      "Business branded cards|Company spend from treasury balances.",
     ],
     [
       "Authorisation engine|Real-time checks against crypto balances.",
@@ -638,7 +638,7 @@ export const web3FintechServices = [
       "Reconciliation|Card settlement vs crypto conversion.",
     ],
     [
-      ["Can Shivacha issue crypto cards?", "No. Cards are issued by licensed issuers; we build the technology that links crypto balances to those card programs."],
+      ["Can Shivacha issue branded cards?", "No. Cards are issued by licensed issuers; we build the technology that links crypto balances to those card programs."],
       ["How is price movement handled between authorisation and settlement?", "Through price locks, buffers on holds and settlement adjustment rules defined in the program."],
     ],
     { note: "Card issuing is provided by licensed issuing partners; Shivacha delivers the integration technology." },
