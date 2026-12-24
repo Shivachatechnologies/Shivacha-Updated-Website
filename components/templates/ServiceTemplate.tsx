@@ -99,7 +99,7 @@ export function ServiceTemplate({ service }: { service: Service }) {
       </PageHero>
 
       <Section>
-        <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:items-start">
+        <div className="grid gap-8 lg:gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-start">
           <div>
             <p className="eyebrow mb-4">Overview</p>
             <p className="text-xl leading-relaxed text-fg sm:text-[1.35rem]">{service.overview}</p>
@@ -148,7 +148,7 @@ export function ServiceTemplate({ service }: { service: Service }) {
       </Section>
 
       <Section>
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:items-start">
+        <div className="grid gap-8 lg:gap-10 lg:grid-cols-[1fr_1.15fr] lg:items-start">
           <div>
             <SectionHeader eyebrow="Architecture" title="Engineered right from day one" lede={`The layers we typically design for ${lowerName(group.name)}, adapted to your stack and partners.`} className="mb-8" />
             <PointsList points={group.considerations.slice(0, 4)} />
