@@ -605,7 +605,7 @@ export const cardServices = [
     ],
     [
       "Instant issuance|Real-time card creation via processor APIs.",
-      "Secure display|PCI-compliant card detail rendering components.",
+      "Secure display|Processor-provided secure card detail rendering components.",
       "Merchant locking|Cards restricted to a merchant or category.",
       "Spend limits|Per-card, per-period and per-transaction limits.",
       "Wallet provisioning|Push provisioning to device wallets.",
@@ -762,14 +762,14 @@ export const cardServices = [
     [
       "Push provisioning|Integration with device wallet platforms via issuer and processor.",
       "Token lifecycle|Suspend, resume and delete tokens.",
-      "Card vault|PCI-compliant tokenised storage via providers.",
+      "Card vault|Tokenised storage via qualified providers.",
       "Card selection|Default card and smart selection logic.",
       "Security|Biometric confirmation and device binding.",
       "Notifications|Token and transaction alerts.",
     ],
     [
       ["Do we need approval to use push provisioning?", "Yes. Push provisioning requires issuer, processor and wallet platform approvals; we build the technical integration."],
-      ["Where are card numbers stored?", "With PCI-compliant tokenisation providers; your systems store only tokens."],
+      ["Where are card numbers stored?", "With qualified tokenisation providers assessed for PCI DSS; your systems store only tokens."],
     ],
   ),
   svc(
