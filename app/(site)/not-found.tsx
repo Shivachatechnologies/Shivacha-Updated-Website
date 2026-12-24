@@ -3,7 +3,7 @@ import { Section } from "@/components/ui/primitives";
 
 export default function NotFound() {
   return (
-    <Section className="pt-40">
+    <Section className="pt-32 sm:pt-36">
       <p className="eyebrow">404</p>
       <h1 className="h-page mt-4 text-gradient">This page doesn&apos;t exist.</h1>
       <p className="lede mt-5 max-w-xl">It may have moved as we reorganised the site around Web3, FinTech, Digital Assets, AI and Cloud. Try search (⌘K) or one of these:</p>
