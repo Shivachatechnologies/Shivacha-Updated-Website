@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, Bot, Check, Coins, CreditCard, KeyRound, Landmark, Layers, Phone, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, Bot, Check, Coins, CreditCard, KeyRound, Landmark, Layers, ShieldCheck } from "lucide-react";
 import { products } from "@/data/products";
 import { services } from "@/data/services";
 import { technologies } from "@/data/technologies";
@@ -48,67 +48,90 @@ export default function HomePage() {
 
   return (
     <>
-      {/* HERO — global enterprise editorial */}
-      <section data-theme="dark" className="relative overflow-hidden bg-[#04101f] pt-[5.75rem] text-white sm:pt-24">
-        <div aria-hidden className="pointer-events-none absolute top-0 right-0 h-[420px] w-[720px] rounded-full bg-[#0195ff]/25 blur-[130px]" />
-        <div className="container-x relative">
-          <div className="grid gap-5 pb-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] lg:items-end lg:gap-10 lg:pb-8">
+      {/* HERO — premium enterprise: outcome headline + real product console */}
+      <section data-theme="dark" className="relative overflow-hidden bg-[#030b16] text-white">
+        {/* Atmosphere: deep navy, logo-blue glow, fine engineering grid */}
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(900px_520px_at_85%_-10%,rgb(1_149_255/0.32),transparent_62%),radial-gradient(700px_460px_at_-10%_110%,rgb(1_149_255/0.14),transparent_60%),linear-gradient(180deg,#04101f_0%,#030b16_78%)]" />
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgb(255_255_255/0.035)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/0.035)_1px,transparent_1px)] bg-[size:72px_72px] [mask-image:radial-gradient(ellipse_90%_70%_at_50%_0%,black,transparent)]" />
+        <div className="container-x relative pt-28 sm:pt-32 lg:pt-36">
+          <div className="grid items-center gap-10 pb-10 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] lg:gap-14 lg:pb-14">
             <div className="min-w-0">
-              <p className="eyebrow mb-4">Enterprise AI · FinTech · Blockchain — Enterprise Technology Company</p>
-              <h1 className="text-[clamp(2.55rem,6.2vw,6rem)] leading-[0.98] font-semibold tracking-[-0.045em] text-balance text-fg">
-                Enterprise AI. FinTech. <span className="text-brand-blue">Blockchain.</span>
+              <p className="inline-flex max-w-full flex-wrap items-center gap-x-2.5 gap-y-1 rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 text-[11.5px] font-semibold tracking-[0.14em] text-white/85 uppercase backdrop-blur">
+                <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-[#0195ff] shadow-[0_0_0_4px_rgb(1_149_255/0.22)]" />
+                Enterprise AI · FinTech · Blockchain
+              </p>
+              <h1 className="mt-6 text-[clamp(2.75rem,5.6vw,5.1rem)] leading-[1.0] font-semibold tracking-[-0.04em] text-balance">
+                Build your bank.
+                <br />
+                Automate your enterprise.
+                <br />
+                <span className="bg-gradient-to-r from-[#0195ff] via-[#4db8ff] to-[#9fdcff] bg-clip-text text-transparent">Tokenize your assets.</span>
               </h1>
-            </div>
-            <div className="min-w-0 lg:pb-2">
-              <p className="lede">
-                We engineer enterprise AI systems, digital banking and card platforms, and blockchain infrastructure for tokenized assets — three divisions, one accountable organisation, built for enterprises and institutions operating at global scale.
+              <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-white/70 sm:text-lg">
+                Shivacha Technologies engineers digital banking and branded-card platforms, enterprise AI systems, and stablecoin and RWA infrastructure — three divisions, one accountable organisation, for banks, fintechs and global enterprises.
               </p>
-              <div className="mt-5 flex flex-wrap gap-3">
-                <LinkButton href="/book-a-meeting" track="cta:hero-book-meeting">Book a Consultation</LinkButton>
-                <LinkButton href="/products" variant="secondary" track="cta:hero-platforms">Explore Platforms</LinkButton>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <LinkButton href="/book-a-meeting" track="cta:hero-book-meeting" className="min-h-[52px] rounded-full px-7 text-[15px] font-semibold shadow-[0_16px_40px_-12px_rgb(1_149_255/0.65)]">
+                  Book a Consultation
+                </LinkButton>
+                <LinkButton href="/products" variant="secondary" track="cta:hero-platforms" className="min-h-[52px] rounded-full border-white/25 px-7 text-[15px] font-semibold text-white hover:bg-white/[0.08]">
+                  Explore Platforms
+                </LinkButton>
               </div>
-              <p className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">
-                <span className="inline-flex items-center gap-2 font-semibold text-fg"><Phone className="size-4 text-brand-blue" aria-hidden /> Speak with our team</span>
-                {siteConfig.offices.slice(0, 2).map((o) => (
-                  <a key={o.city} href={o.phoneHref} data-track={`phone:hero-${o.countryCode.toLowerCase()}`} className="hover:text-fg">
-                    {o.label.replace(", Texas", "")}: <span className="font-semibold text-fg">{o.phone}</span>
-                  </a>
+              <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-[13px] font-medium text-white/60">
+                {["NDA-first conversations", "Your IP, your cloud", "Regulated programmes via licensed partners"].map((t) => (
+                  <li key={t} className="inline-flex items-center gap-2">
+                    <Check className="size-4 shrink-0 text-[#0195ff]" aria-hidden /> {t}
+                  </li>
                 ))}
-              </p>
-              <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 text-[12.5px] font-medium text-white/60">
-                <span>NDA-first conversations</span><span aria-hidden>·</span>
-                <span>Your IP, your cloud</span><span aria-hidden>·</span>
-                <span>Regulated programmes via licensed partners</span>
-              </p>
+              </ul>
+            </div>
+
+            {/* Real product console, not stock imagery */}
+            <div className="relative min-w-0">
+              <div aria-hidden className="pointer-events-none absolute -inset-8 rounded-[40px] bg-[#0195ff]/20 blur-3xl" />
+              <div className="relative overflow-hidden rounded-[24px] border border-white/15 shadow-[0_40px_90px_-30px_rgb(0_0_0/0.85)]">
+                <ProductPlatformArt
+                  product={{ slug: "neobank", name: "Neobank + Card", preview: "banking", modules: ["Accounts", "Branded cards", "Payments", "KYC"] }}
+                  className="rounded-none border-0 shadow-none"
+                />
+              </div>
+              <div aria-hidden className="absolute -bottom-5 left-5 hidden items-center gap-3 rounded-2xl border border-white/15 bg-[#07182c]/90 px-4 py-3 shadow-[0_24px_50px_-20px_rgb(0_0_0/0.9)] backdrop-blur sm:flex">
+                <span className="flex size-9 items-center justify-center rounded-xl bg-[#0195ff]/20 text-[#4db8ff]">
+                  <Bot className="size-5" aria-hidden />
+                </span>
+                <span>
+                  <span className="block text-[13px] font-semibold text-white">AI employee · approval required</span>
+                  <span className="block text-[12px] text-white/55">Human sign-off before any action runs</span>
+                </span>
+              </div>
+              <div aria-hidden className="absolute -top-4 right-5 hidden items-center gap-2 rounded-full border border-white/15 bg-[#07182c]/90 px-3.5 py-1.5 text-[12px] font-semibold text-white/85 shadow-[0_18px_40px_-16px_rgb(0_0_0/0.9)] backdrop-blur sm:flex">
+                <span className="size-1.5 rounded-full bg-emerald-400" /> Illustrative interface · sample data
+              </div>
             </div>
           </div>
-          <div className="grid gap-px overflow-hidden rounded-3xl border border-line bg-line pb-0 sm:grid-cols-3" aria-label="What Shivacha does">
+
+          {/* Division index — hairline, numbered, no boxes */}
+          <div className="grid border-t border-white/10 sm:grid-cols-3" aria-label="What Shivacha does">
             {[
-              ["Enterprise AI", "AI employees that execute sales, support and operations workflows, with human approval and a complete audit trail.", "/capabilities/ai"],
-              ["FinTech", "Digital banks, branded Visa and Mastercard programmes, payments and ledgers for regulated markets.", "/capabilities/fintech"],
-              ["Blockchain", "Stablecoin payments, RWA tokenization, wallets and digital-asset infrastructure.", "/capabilities/web3"],
-            ].map(([t, d, h]) => (
-              <Link key={t} href={h} className="group bg-white/[0.04] p-5 transition-colors hover:bg-white/[0.08]">
-                <span className="flex items-center justify-between text-xl font-semibold tracking-tight text-fg group-hover:text-brand-blue">{t}<ArrowUpRight className="size-5 text-muted group-hover:text-brand-blue" aria-hidden /></span>
-                <span className="mt-2 block text-sm leading-relaxed text-muted">{d}</span>
+              ["01", "Enterprise AI", "AI employees that execute sales, support and operations — with human approval and a complete audit trail.", "/capabilities/ai"],
+              ["02", "FinTech", "Digital banks, branded Visa and Mastercard programmes, payments and ledgers for regulated markets.", "/capabilities/fintech"],
+              ["03", "Blockchain", "Stablecoin payments, RWA tokenization, wallets and digital-asset infrastructure.", "/capabilities/web3"],
+            ].map(([n, t, d, h], i) => (
+              <Link
+                key={t}
+                href={h}
+                className={`group py-6 sm:py-7 ${i > 0 ? "border-t border-white/10 sm:border-t-0 sm:border-l sm:pl-7" : ""} ${i < 2 ? "sm:pr-7" : ""}`}
+              >
+                <span className="flex items-center justify-between">
+                  <span className="font-mono text-[12px] font-semibold tracking-[0.18em] text-[#4db8ff]">{n}</span>
+                  <ArrowUpRight className="size-5 text-white/35 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#4db8ff]" aria-hidden />
+                </span>
+                <span className="mt-3 block text-[22px] font-semibold tracking-tight text-white">{t}</span>
+                <span className="mt-1.5 block max-w-sm text-sm leading-relaxed text-white/55">{d}</span>
               </Link>
             ))}
           </div>
-          <div className="h-4 sm:h-5" />
-          <figure className="relative overflow-hidden rounded-t-[28px] sm:rounded-[28px]">
-            <Image src="/photos/team-table.webp" alt="Engineering team planning a platform launch" width={1600} height={900} priority sizes="(max-width: 1600px) 100vw, 1600px" className="aspect-[16/10] w-full object-cover sm:aspect-[21/9]" />
-            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#04101f]/70 via-transparent to-transparent" />
-            <LogoBadge className="top-4 left-4" />
-            <figcaption className="absolute right-4 bottom-4 left-4 flex flex-wrap items-end justify-between gap-3 sm:right-6 sm:bottom-6 sm:left-6">
-              <span className="max-w-md text-lg leading-snug font-semibold text-white sm:text-2xl">Enterprise AI Solutions · Neobank & Branded Cards · Stablecoin & RWA Tokenization</span>
-              <span className="rounded-full bg-white/15 px-3.5 py-1.5 text-[12.5px] font-semibold text-white backdrop-blur">{offices}</span>
-            </figcaption>
-          </figure>
-          <dl className="grid grid-cols-1 gap-y-3 border-b border-line py-5 sm:py-6 sm:grid-cols-3 sm:gap-x-8">
-            <div><dt className="label-tech">Divisions</dt><dd className="mt-1.5 text-[15px] font-medium text-fg">Enterprise AI · FinTech · Blockchain · Cloud</dd></div>
-            <div><dt className="label-tech">Engagement</dt><dd className="mt-1.5 text-[15px] font-medium text-fg">Platforms · Engineering · Managed teams</dd></div>
-            <div><dt className="label-tech">Delivery</dt><dd className="mt-1.5 text-[15px] font-medium text-fg">Your IP and cloud, under your control</dd></div>
-          </dl>
         </div>
       </section>
 
