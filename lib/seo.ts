@@ -26,7 +26,7 @@ export function buildMetadata({ title, description, path, type = "website", noin
   const desc = trimDescription(description);
   // Avoid "Contact Shivacha | Shivacha": only append the brand when the title lacks it.
   const socialTitle = title.toLowerCase().includes(siteConfig.shortName.toLowerCase()) ? title : `${title} | ${siteConfig.shortName}`;
-  const ogImage = { url: `${siteConfig.url}/opengraph-image`, width: 1200, height: 630, alt: `${siteConfig.name} | Enterprise AI, FinTech & Blockchain` };
+  const ogImage = { url: `${siteConfig.url}/opengraph-image`, width: 1200, height: 630, alt: `${siteConfig.name} | Global Enterprise Technology Company` };
   return {
     title: { absolute: socialTitle },
     description: desc,
@@ -42,7 +42,7 @@ export function buildMetadata({ title, description, path, type = "website", noin
       images: [ogImage],
       ...(publishedTime ? { publishedTime } : {}),
     },
-    twitter: { card: "summary_large_image", title: socialTitle, description: desc, images: [ogImage.url] },
+    twitter: { card: "summary_large_image", site: "@shivachatech", creator: "@shivachatech", title: socialTitle, description: desc, images: [ogImage.url] },
     robots: noindex
       ? { index: false, follow: true }
       : { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
