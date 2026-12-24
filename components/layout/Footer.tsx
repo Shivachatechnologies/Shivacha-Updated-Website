@@ -45,14 +45,14 @@ function LinkedInIcon({ className }: { className?: string }) {
 export function Footer({ nav = footerNav }: { nav?: NavColumn[] }) {
   const countries = new Set(siteConfig.offices.map((o) => o.country)).size;
   return (
-    <footer data-theme="dark" className="band-brand relative overflow-hidden pt-16 pb-28 text-fg sm:pb-10 lg:pt-20">
+    <footer data-theme="dark" className="band-brand relative overflow-hidden pt-11 pb-24 text-fg sm:pb-8 lg:pt-14">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/brand/shivacha-mark.svg?v=5" alt="" aria-hidden className="pointer-events-none absolute -top-40 -right-40 size-[560px] opacity-[0.04]" />
       <div className="container-x relative">
-        <div className="flex flex-col gap-6 border-b border-line pb-14 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col gap-5 border-b border-line pb-9 lg:pb-10 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="eyebrow mb-4">Shivacha Technologies</p>
-            <p className="max-w-2xl text-4xl font-semibold tracking-tight text-balance text-fg sm:text-6xl">Let&apos;s build what&apos;s next.</p>
+            <p className="max-w-2xl text-[clamp(2rem,4.5vw,3.75rem)] leading-[1.05] font-semibold tracking-tight text-balance text-fg">Let&apos;s build what&apos;s next.</p>
           </div>
           <div className="flex flex-wrap gap-3">
             <Link href="/book-a-meeting" data-track="cta:footer-book" className="btn-primary">Start a Conversation</Link>
@@ -60,11 +60,11 @@ export function Footer({ nav = footerNav }: { nav?: NavColumn[] }) {
           </div>
         </div>
         {/* Brand + enquiry desks */}
-        <div className="grid gap-12 border-b border-line py-14 lg:grid-cols-[1fr_2.1fr] lg:gap-16">
+        <div className="grid gap-8 border-b border-line py-9 lg:grid-cols-[1fr_2.1fr] lg:gap-12 lg:py-10">
           <div>
             <Logo size="lg" />
-            <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-muted">{siteConfig.description}</p>
-            <ul className="mt-6 space-y-2.5 text-sm">
+            <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-muted">{siteConfig.description}</p>
+            <ul className="mt-5 space-y-2.5 text-sm">
               {siteConfig.offices.slice(0, 2).map((o) => (
                 <li key={o.city}>
                   <a href={o.phoneHref} data-track={`phone:footer-${o.countryCode.toLowerCase()}`} className="inline-flex items-center gap-2.5 text-muted transition-colors hover:text-fg">
@@ -79,7 +79,7 @@ export function Footer({ nav = footerNav }: { nav?: NavColumn[] }) {
                 </a>
               </li>
             </ul>
-            <div className="mt-7">
+            <div className="mt-6">
               <p className="mb-3 text-sm font-semibold text-fg">Follow us</p>
               <ul className="flex flex-wrap gap-2.5">
                 {socials.map((x) => (
@@ -108,7 +108,7 @@ export function Footer({ nav = footerNav }: { nav?: NavColumn[] }) {
           </div>
 
           <div>
-            <p className="eyebrow mb-5">Connect with us</p>
+            <p className="eyebrow mb-4">Connect with us</p>
             <div className="grid gap-4 sm:grid-cols-3">
               {siteConfig.enquiries.map((e) => {
                 const I = enquiryIcon[e.id as keyof typeof enquiryIcon];
@@ -139,9 +139,9 @@ export function Footer({ nav = footerNav }: { nav?: NavColumn[] }) {
         </div>
 
         {/* Worldwide network */}
-        <div className="relative border-b border-line py-14">
+        <div className="relative border-b border-line py-9 lg:py-10">
           <div aria-hidden className="pointer-events-none absolute -top-24 right-[4%] hidden size-72 rounded-full bg-[#0195ff]/15 blur-3xl lg:block" />
-          <div className="relative mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div className="relative mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="eyebrow mb-3">Worldwide network</p>
               <h2 className="text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
@@ -157,7 +157,7 @@ export function Footer({ nav = footerNav }: { nav?: NavColumn[] }) {
                   <Flag code={o.countryCode as "IN" | "US" | "GB"} />
                   {o.country}
                 </span>
-                <p className="mt-5 flex items-center gap-2 text-lg font-semibold text-fg">
+                <p className="mt-4 flex items-center gap-2 text-lg font-semibold text-fg">
                   {o.label}
                   {o.headquarters && <span className="rounded-full bg-brand-blue/15 px-2 py-0.5 text-[10.5px] font-semibold text-brand-blue">HQ</span>}
                 </p>
@@ -169,7 +169,7 @@ export function Footer({ nav = footerNav }: { nav?: NavColumn[] }) {
                     </span>
                   ))}
                 </address>
-                <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-5 text-sm">
+                <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-4 text-sm">
                   {o.phone && (
                     <a href={o.phoneHref} className="inline-flex items-center gap-2 text-muted hover:text-fg">
                       <Phone className="size-3.5 text-brand-blue" aria-hidden /> {o.phone}
@@ -193,7 +193,7 @@ export function Footer({ nav = footerNav }: { nav?: NavColumn[] }) {
         </div>
 
         {/* Sitemap */}
-        <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-10 border-b border-line py-14 sm:grid-cols-3 lg:grid-cols-6">
+        <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-8 border-b border-line py-9 lg:py-10 sm:grid-cols-3 lg:grid-cols-6">
           {nav.map((col) => (
             <div key={col.title} className="min-w-0">
               <p className="label-tech mb-4 text-muted">{col.title}</p>
@@ -211,7 +211,7 @@ export function Footer({ nav = footerNav }: { nav?: NavColumn[] }) {
         </nav>
 
         {/* Newsletter */}
-        <div className="flex flex-col gap-6 border-b border-line py-10 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-5 border-b border-line py-8 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <p className="font-medium text-fg">Perspectives, once a month</p>
             <p className="mt-1 text-sm text-muted">Insights on enterprise AI, fintech, blockchain and cloud. No filler, unsubscribe any time.</p>
@@ -222,8 +222,8 @@ export function Footer({ nav = footerNav }: { nav?: NavColumn[] }) {
         </div>
 
         {/* World clock */}
-        <div className="border-b border-line py-12">
-          <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div className="border-b border-line py-8 lg:py-9">
+          <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="eyebrow mb-3">World clock</p>
               <h2 className="text-xl font-semibold tracking-tight text-fg sm:text-2xl">Working across your time zone.</h2>
@@ -234,7 +234,7 @@ export function Footer({ nav = footerNav }: { nav?: NavColumn[] }) {
         </div>
 
         {/* Bottom bar */}
-        <div className="flex flex-col gap-4 pt-8 text-sm text-dim md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-4 pt-6 text-sm text-dim md:flex-row md:items-center md:justify-between">
           <div className="space-y-1.5">
             <p>
               © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
