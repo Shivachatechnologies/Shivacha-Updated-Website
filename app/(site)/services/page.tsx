@@ -98,6 +98,25 @@ export default function ServicesPage() {
           </Section>
         );
       })}
+      <Section>
+        <div className="card flex flex-col gap-4 p-6 sm:p-8 md:flex-row md:items-center md:justify-between">
+          <div className="max-w-2xl">
+            <p className="eyebrow mb-2">Ready-to-launch platform</p>
+            <p className="text-xl font-semibold tracking-tight text-fg">Launching a digital bank, not just buying engineering hours?</p>
+            <p className="mt-2 text-[15px] leading-relaxed text-muted">
+              Our{" "}
+              <Link href="/products/neobank" className="font-semibold text-brand-blue hover:text-fg">
+                white label neobank card platform
+              </Link>{" "}
+              combines accounts, cards, KYC/KYB, ledger and admin in one implementation — typically 3–4 weeks of
+              software work, with licensed-partner approval separate. Projects typically start from USD 10,000.
+            </p>
+          </div>
+          <Link href="/request-demo?product=Neobank%20%2B%20Card" className="btn-primary shrink-0">
+            Request Demo
+          </Link>
+        </div>
+      </Section>
       <CTABand />
     </>
   );
