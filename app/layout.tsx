@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false },
   verification: process.env.NEXT_PUBLIC_GSC_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION } : undefined,
   openGraph: { siteName: siteConfig.name, type: "website", locale: "en_US" },
-  twitter: { card: "summary_large_image" },
+  twitter: { card: "summary_large_image", site: "@shivachatech", creator: "@shivachatech" },
 };
 
 export const viewport: Viewport = {
