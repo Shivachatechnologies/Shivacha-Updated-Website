@@ -190,7 +190,7 @@ export const companyPages: CompanyPage[] = [
         heading: "How global delivery works",
         body: [
           "Teams are structured with agreed working-hour overlap for each client, asynchronous handoffs documented in shared tools and regular synchronous rituals. Security practices — company-managed devices, least-privilege access and confidentiality agreements — apply wherever engineers work.",
-          "Shivacha Technologies operates through Shivacha Technologies Solution Private Limited in India (headquarters in Gurgaon), Shivacha Technologies LLC in the United States (Dallas) and Shivacha Technologies Limited in the United Kingdom (London). Market pages describe how we serve companies in each region.",
+          "Shivacha Technologies operates through Shivacha Technologies Solutions Private Limited in India (headquarters in Gurgaon), Shivacha Technologies LLC in the United States (Dallas) and Shivacha Technologies Limited in the United Kingdom (London). Market pages describe how we serve companies in each region.",
         ],
       },
     ],
