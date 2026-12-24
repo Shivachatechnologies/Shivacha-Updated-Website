@@ -42,6 +42,13 @@ export default async function WorkPage() {
                 <LinkButton href="/request-demo" track="cta:work-demo">Request a live demo</LinkButton>
                 <LinkButton href="/trust" variant="secondary" track="cta:work-trust">Trust Center</LinkButton>
               </div>
+              <p className="mt-6 text-[15px] leading-relaxed text-white/70">
+                Planning a neobank launch? The platform behind the digital-banking architecture is our{" "}
+                <Link href="/products/neobank" className="font-semibold text-[#66bfff] hover:text-white">
+                  white label neobank card platform
+                </Link>{" "}
+                — see launch steps, cost guidance and card controls there.
+              </p>
             </div>
             <ul className="divide-y divide-white/10 self-start overflow-hidden rounded-3xl border border-white/12 bg-white/[0.04]">
               {featured.map((c) => {
