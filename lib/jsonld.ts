@@ -73,7 +73,7 @@ export const faqSchema = (faqs: FAQ[]) => ({
   mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
 });
 
-export const serviceSchema = (s: { name: string; description: string; path: string; category?: string }) => ({
+export const serviceSchema = (s: { name: string; description: string; path: string; category?: string; offer?: { description: string; price: number; currency: string } }) => ({
   "@context": "https://schema.org",
   "@type": "Service",
   name: s.name,
@@ -82,6 +82,18 @@ export const serviceSchema = (s: { name: string; description: string; path: stri
   serviceType: s.category ?? s.name,
   provider: { "@id": `${siteConfig.url}/#organization` },
   areaServed: "Worldwide",
+  ...(s.offer
+    ? {
+        offers: {
+          "@type": "Offer",
+          description: s.offer.description,
+          price: s.offer.price,
+          priceCurrency: s.offer.currency,
+          url: abs(s.path),
+          availability: "https://schema.org/InStock",
+        },
+      }
+    : {}),
 });
 
 export const productSchema = (p: { name: string; description: string; path: string; category: string }) => ({
