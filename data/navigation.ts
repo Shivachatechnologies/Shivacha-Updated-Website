@@ -128,7 +128,7 @@ export const mainNav: NavItem[] = [
           { title: "Exchanges", links: [s("crypto-exchange-development", "Crypto Exchange"), s("centralized-exchange-development", "Centralized Exchange"), s("hybrid-exchange-development", "Hybrid Exchange"), s("p2p-exchange-development", "P2P Exchange"), s("exchange-matching-engine", "Matching Engine")] },
           { title: "Wallets", links: [s("crypto-wallet-development", "Crypto Wallet"), s("multi-chain-wallet-development", "Multi-Chain Wallet"), s("custodial-wallet-development", "Custodial Wallet"), s("institutional-wallet-development", "MPC / Institutional Wallet")] },
           { title: "Trading & Custody", links: [s("crypto-brokerage-platform", "Brokerage Platform"), s("digital-asset-custody-integration", "Digital Asset Custody"), s("crypto-onramp", "Crypto On-Ramp"), s("crypto-offramp", "Crypto Off-Ramp")] },
-          { title: "White-label", links: [l("White-Label Exchange", "/products/crypto-exchange"), l("White-Label Wallet", "/products/crypto-wallet"), l("P2P Trading Platform", "/products/p2p-trading-platform"), l("Crypto Launchpad", "/products/web3-launchpad")] },
+          { title: "White-label", links: [l("White Label Crypto Exchange", "/products/crypto-exchange"), l("White Label Crypto Wallet", "/products/crypto-wallet"), l("P2P Trading Platform", "/products/p2p-trading-platform"), l("Crypto Launchpad", "/products/web3-launchpad")] },
         ],
       },
       {
@@ -308,7 +308,7 @@ export const mainNav: NavItem[] = [
 
 export const footerNav: NavColumn[] = [
   { title: "Services", links: [l("Web3", "/capabilities/web3"), l("FinTech", "/capabilities/fintech"), l("Digital Assets", "/capabilities/digital-assets"), l("AI", "/capabilities/ai"), l("Cloud", "/capabilities/cloud"), l("Product Engineering", "/capabilities/digital"), l("All services", "/services")] },
-  { title: "Products", links: [l("White-Label Exchange", "/products/crypto-exchange"), l("White-Label Wallet", "/products/crypto-wallet"), l("Neobank + Card", "/products/neobank"), l("Branded Card Platform", "/products/crypto-card"), l("Enterprise AI Solution", "/products/ai-agent-platform"), l("All products", "/products")] },
+  { title: "Products", links: [l("White Label Crypto Exchange", "/products/crypto-exchange"), l("White Label Crypto Wallet", "/products/crypto-wallet"), l("White Label Neobank Card Platform", "/products/neobank"), l("Branded Card Platform", "/products/crypto-card"), l("Enterprise AI Solution", "/products/ai-agent-platform"), l("All products", "/products")] },
   { title: "Solutions", links: [l("Startups", "/solutions/startups"), l("Enterprise", "/solutions/enterprise"), l("Web2 + Web3 FinTech", "/solutions/web2-web3-fintech"), l("Dedicated Teams", "/dedicated-teams"), l("Hire Developers", "/hire-developers"), l("White-Label Development", "/white-label-development")] },
   { title: "Industries", links: [l("Banking", "/industries/banking"), l("FinTech", "/industries/fintech"), l("Payments", "/industries/payments"), l("Enterprise", "/industries/enterprise"), l("Markets", "/markets"), l("All industries", "/industries")] },
   { title: "Resources", links: [l("Insights", "/insights"), l("Resources", "/resources"), l("Glossary", "/glossary"), l("Project Estimator", "/project-estimator"), l("Technologies", "/technologies"), l("Work", "/work")] },
