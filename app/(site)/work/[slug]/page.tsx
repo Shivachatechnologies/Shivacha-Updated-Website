@@ -30,9 +30,9 @@ export async function generateMetadata({ params }: P) {
   const r = await resolveCaseStudy(slug);
   if (!r) return {};
   const { study: c, cms } = r;
-  const meta = buildMetadata({ title: cms?.seoTitle || c.title, description: cms?.seoDescription || c.summary, path: `/work/${slug}`, type: "article" });
+  const meta = buildMetadata({ title: cms?.seoTitle || c.seoTitle || c.title, description: cms?.seoDescription || c.seoDescription || c.summary, path: `/work/${slug}`, type: "article" });
   if (cms?.canonical) meta.alternates = { canonical: cms.canonical };
-  if (cms?.ogImage) meta.openGraph = { ...meta.openGraph, images: [{ url: cms.ogImage }] };
+  const og = cms?.ogImage || c.image; if (og) meta.openGraph = { ...meta.openGraph, images: [{ url: og }] };
   return withSeo(meta);
 }
 
