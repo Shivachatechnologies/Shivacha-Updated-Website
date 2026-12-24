@@ -51,16 +51,16 @@ export const aiProducts = [
   }),
   prod({
     slug: "ai-agent-platform",
-    name: "Shivacha Agent Platform",
+    name: "Shivacha Enterprise AI Solution",
     division: "ai",
-    category: "AI Agents",
+    category: "Enterprise AI",
     tagline: "Build, govern and operate AI agents that do real work across your systems.",
     description:
       "An agent platform with a tool registry, scoped permissions, workflow orchestration, human approvals, full traces and evaluation — for deploying reliable agents across business systems.",
     problem:
       "Agent prototypes are easy; agents that act safely in production systems — with permissions, approvals, audit trails and measurable reliability — are not.",
     solution:
-      "Shivacha Agent Platform provides the runtime and governance layer for agents: typed tools with least privilege, approval gates, shadow mode, traces and success metrics.",
+      "The Enterprise AI Solution provides the runtime and governance layer for agents: typed tools with least privilege, approval gates, shadow mode, traces and success metrics.",
     modules: [
       "Agent runtime|Planning, tool calling, memory and step limits.",
       "Tool registry|Typed, validated tools with scoped credentials.",
