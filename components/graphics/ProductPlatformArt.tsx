@@ -28,7 +28,7 @@ function hash(s: string) {
   for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619) >>> 0;
   return h;
 }
-const rnd = (seed: number, i: number) => ((seed >> (i % 24)) + i * 37) % 100;
+const rnd = (seed: number, i: number) => (((seed >>> (i % 24)) + i * 37) % 100 + 100) % 100;
 
 const BLUE = "#0195ff";
 const GREEN = "#16c784";
@@ -36,11 +36,11 @@ const RED = "#ea3943";
 
 /* cqw type scale — designed on an 800px canvas, scales with the card */
 const t = {
-  micro: "text-[clamp(6px,1.35cqw,11px)]",
-  small: "text-[clamp(7px,1.6cqw,13px)]",
-  body: "text-[clamp(8px,1.85cqw,15px)]",
-  title: "text-[clamp(10px,2.5cqw,20px)]",
-  big: "text-[clamp(14px,4.2cqw,34px)]",
+  micro: "text-[min(1.35cqw,11px)] leading-[1.2]",
+  small: "text-[min(1.6cqw,13px)] leading-[1.2]",
+  body: "text-[min(1.85cqw,15px)] leading-[1.2]",
+  title: "text-[min(2.5cqw,20px)] leading-[1.15]",
+  big: "text-[min(4.2cqw,34px)] leading-[1.1]",
 };
 const panel =
   "rounded-[1.6cqw] border border-white/10 bg-white/[0.045] shadow-[inset_0_1px_0_rgb(255_255_255/0.07),0_18px_36px_-24px_rgb(0_0_0/0.8)]";
@@ -56,7 +56,7 @@ function Logo() {
         width={150}
         height={40}
         unoptimized
-        className="h-[clamp(11px,2.9cqw,23px)] w-auto"
+        className="h-[min(2.9cqw,23px)] w-auto"
       />
     </span>
   );
@@ -66,7 +66,7 @@ function Chart({ seed, candles, tone = BLUE }: { seed: number; candles?: boolean
   const pts = Array.from({ length: 22 }, (_, i) => 18 + (rnd(seed, i) % 58) + i * 0.7);
   if (candles)
     return (
-      <svg viewBox="0 0 440 150" className="h-full w-full" preserveAspectRatio="none" aria-hidden>
+      <svg viewBox="0 0 440 150" className="absolute inset-0 h-full w-full" preserveAspectRatio="none" aria-hidden>
         <defs>
           <linearGradient id={`g${seed % 997}`} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor={BLUE} stopOpacity="0.35" />
@@ -95,7 +95,7 @@ function Chart({ seed, candles, tone = BLUE }: { seed: number; candles?: boolean
     );
   const d = pts.map((v, i) => `${i === 0 ? "M" : "L"}${(i * 440) / 21},${150 - v}`).join(" ");
   return (
-    <svg viewBox="0 0 440 150" className="h-full w-full" preserveAspectRatio="none" aria-hidden>
+    <svg viewBox="0 0 440 150" className="absolute inset-0 h-full w-full" preserveAspectRatio="none" aria-hidden>
       <defs>
         <linearGradient id={`g${seed % 997}`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor={tone} stopOpacity="0.4" />
@@ -114,7 +114,7 @@ function Chart({ seed, candles, tone = BLUE }: { seed: number; candles?: boolean
 
 function Kpi({ k, v, d }: { k: string; v: string; d: string }) {
   return (
-    <div className={cn(panel, "min-w-0 px-[1.8cqw] py-[1.4cqw]")}>
+    <div className={cn(panel, "min-w-0 px-[1.7cqw] py-[1.15cqw]")}>
       <p className={cn(label, "truncate")}>{k}</p>
       <p className={cn(t.title, "mt-[0.4cqw] truncate font-extrabold tracking-tight text-white")}>{v}</p>
       <p className={cn(t.micro, "font-bold text-[#16c784]")}>{d}</p>
@@ -148,7 +148,7 @@ function ExchangeBody({ seed, mods }: { seed: number; mods: string[] }) {
             <p className={cn(t.small, "font-bold text-[#16c784]")}>+2.4%</p>
             <span className={cn(pill, "ml-auto bg-[#0195ff]/15 text-[#5db9ff]")}>Spot · Perpetuals</span>
           </div>
-          <div className="mt-[1cqw] min-h-0 flex-1">
+          <div className="relative mt-[1cqw] min-h-0 flex-1 overflow-hidden">
             <Chart seed={seed} candles />
           </div>
           <div className="mt-[1.2cqw] grid grid-cols-2 gap-[1.4cqw]">
@@ -168,7 +168,7 @@ function ExchangeBody({ seed, mods }: { seed: number; mods: string[] }) {
   );
 }
 
-function BankingBody({ seed, mods, name }: { seed: number; mods: string[]; name: string }) {
+function BankingBody({ seed, mods }: { seed: number; mods: string[] }) {
   const tx: [string, string, string][] = [
     ["Card payment · Visa", "Today 09:41", "−$42.18"],
     ["Transfer received · SEPA", "Today 08:15", "+$500.00"],
@@ -188,12 +188,12 @@ function BankingBody({ seed, mods, name }: { seed: number; mods: string[]; name:
             <p className={cn(t.body, "font-extrabold text-white")}>Ledger activity</p>
             <span className={cn(pill, "bg-[#16c784]/15 text-[#3ddc97]")}>Settled</span>
           </div>
-          <div className="mt-[0.6cqw] min-h-0 flex-1">
+          <div className="relative mt-[0.6cqw] min-h-0 flex-1 overflow-hidden">
             <Chart seed={seed} />
           </div>
           <div>
-            {tx.map(([a, b, c]) => (
-              <div key={a} className="flex items-center justify-between gap-[1.5cqw] border-t border-white/[0.07] py-[0.85cqw]">
+            {tx.slice(0, 3).map(([a, b, c]) => (
+              <div key={a} className="flex items-center justify-between gap-[1.5cqw] border-t border-white/[0.07] py-[0.7cqw]">
                 <span className="min-w-0">
                   <span className={cn(t.small, "block truncate font-semibold text-[#e6f0fb]")}>{a}</span>
                   <span className={cn(t.micro, "text-[#8fb3d9]")}>{b}</span>
@@ -207,28 +207,27 @@ function BankingBody({ seed, mods, name }: { seed: number; mods: string[]; name:
       {/* Phone — the customer app, floating over the console */}
       <div className="relative mx-auto w-full max-w-[86%] self-stretch">
         <div className="flex h-full flex-col rounded-[3.4cqw] border border-white/20 bg-[#0a1830] p-[1.1cqw] shadow-[0_44px_80px_-32px_rgb(0_0_0/0.9),inset_0_1px_0_rgb(255_255_255/0.25)]">
-          <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[2.7cqw] bg-gradient-to-b from-[#0d2142] to-[#071426] p-[2.2cqw]">
+          <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[2.7cqw] bg-gradient-to-b from-[#0d2142] to-[#071426] p-[1.8cqw]">
             <div className="flex items-center justify-between">
-              <Image src="/brand/shivacha-mark.svg?v=5" alt="" width={28} height={28} unoptimized className="h-[clamp(13px,3.4cqw,27px)] w-auto" />
+              <Image src="/brand/shivacha-mark.svg?v=5" alt="" width={28} height={28} unoptimized className="h-[min(3.4cqw,27px)] w-auto" />
               <span className={cn(pill, "bg-white/10 text-[#c7d9ee]")}>Live</span>
             </div>
-            <p className={cn(label, "mt-[2.4cqw]")}>Balance</p>
+            <p className={cn(label, "mt-[1.6cqw]")}>Balance</p>
             <p className={cn(t.big, "font-extrabold tracking-tight text-white")}>${(24180 + (seed % 900)).toLocaleString()}.40</p>
-            <div className="relative mt-[2.2cqw] overflow-hidden rounded-[2cqw] bg-gradient-to-br from-[#0195ff] via-[#0073cc] to-[#062a52] p-[2.4cqw] shadow-[0_26px_44px_-20px_rgb(1_149_255/0.85)]">
+            <div className="relative mt-[1.6cqw] overflow-hidden rounded-[2cqw] bg-gradient-to-br from-[#0195ff] via-[#0073cc] to-[#062a52] p-[2cqw] shadow-[0_26px_44px_-20px_rgb(1_149_255/0.85)]">
               <div aria-hidden className="absolute -top-[6cqw] -right-[4cqw] size-[14cqw] rounded-full bg-white/20 blur-xl" />
               <p className={cn(t.micro, "relative font-extrabold tracking-[0.22em] text-white")}>SHIVACHA</p>
-              <p className={cn(t.body, "relative mt-[3.4cqw] font-mono tracking-[0.18em] text-white")}>•••• 4821</p>
+              <p className={cn(t.body, "relative mt-[2.4cqw] font-mono tracking-[0.18em] text-white")}>•••• 4821</p>
               <p className={cn(t.micro, "relative mt-[1cqw] flex justify-between text-white/85")}>
                 <span>Virtual card</span>
                 <span className="font-bold">Active</span>
               </p>
             </div>
-            <div className="mt-[2.2cqw] grid grid-cols-3 gap-[1.2cqw] text-center">
+            <div className="mt-[1.6cqw] grid grid-cols-3 gap-[1.2cqw] text-center">
               {["Send", "Top up", "Cards"].map((a) => (
-                <span key={a} className={cn(t.small, "rounded-[1.4cqw] bg-white/[0.08] py-[1.4cqw] font-bold text-[#e6f0fb] ring-1 ring-white/10")}>{a}</span>
+                <span key={a} className={cn(t.small, "rounded-[1.4cqw] bg-white/[0.08] py-[1.1cqw] font-bold text-[#e6f0fb] ring-1 ring-white/10")}>{a}</span>
               ))}
             </div>
-            <p className={cn(t.micro, "mt-auto truncate pt-[1.6cqw] text-[#8fb3d9]")}>{name}</p>
           </div>
         </div>
       </div>
@@ -250,13 +249,13 @@ function AssetBody({ seed, mods }: { seed: number; mods: string[] }) {
         <Kpi k={mods[0] ?? "Compliance"} v="Enforced" d="▲ On-chain rules" />
       </div>
       <div className="grid min-h-0 flex-1 grid-cols-[1.5fr_1fr] gap-[1.6cqw]">
-        <div className="flex min-w-0 flex-col gap-[1.6cqw]">
+        <div className="flex min-w-0 flex-col gap-[1.1cqw]">
           {assets.map(([a, b, v, photo]) => (
-            <div key={a} className={cn(panel, "relative flex min-h-0 flex-1 items-center gap-[2cqw] overflow-hidden p-[1.8cqw]")}>
-              <Image src={photo} alt="" width={320} height={200} unoptimized loading="lazy" className="h-full w-[26%] shrink-0 rounded-[1.2cqw] object-cover" />
-              <span className="min-w-0 flex-1">
+            <div key={a} className={cn(panel, "relative flex min-h-0 flex-1 items-center gap-[1.8cqw] overflow-hidden p-[1.2cqw]")}>
+              <Image src={photo} alt="" width={320} height={200} unoptimized loading="lazy" className="absolute inset-y-[1.2cqw] left-[1.2cqw] w-[24%] rounded-[1.2cqw] object-cover" />
+              <span className="ml-[27%] min-w-0 flex-1">
                 <span className={cn(t.body, "block truncate font-extrabold text-white")}>{a}</span>
-                <span className={cn(t.small, "text-[#8fb3d9]")}>{b}</span>
+                <span className={cn(t.small, "block truncate text-[#8fb3d9]")}>{b}</span>
               </span>
               <span className={cn(t.title, "font-extrabold whitespace-nowrap text-white")}>{v}</span>
             </div>
@@ -265,10 +264,9 @@ function AssetBody({ seed, mods }: { seed: number; mods: string[] }) {
         <div className={cn(panel, "flex min-w-0 flex-col p-[2cqw]")}>
           <p className={label}>Portfolio value</p>
           <p className={cn(t.big, "mt-[0.4cqw] font-extrabold tracking-tight text-white")}>${(4.45 + (seed % 40) / 100).toFixed(2)}M</p>
-          <div className="mt-[1cqw] min-h-0 flex-1">
+          <div className="relative mt-[1cqw] min-h-0 flex-1 overflow-hidden">
             <Chart seed={seed} />
           </div>
-          <p className={cn(t.small, "mt-[1cqw] truncate text-[#8fb3d9]")}>{mods.slice(0, 2).join(" · ") || "Issuance · Registry · Distributions"}</p>
         </div>
       </div>
     </div>
@@ -299,7 +297,7 @@ function AiBody({ mods }: { mods: string[] }) {
               >
                 {a.split(" ").map((w) => w[0]).join("")}
               </span>
-              <span className="min-w-0 flex-1">
+              <span className="ml-[27%] min-w-0 flex-1">
                 <span className={cn(t.body, "block truncate font-extrabold text-white")}>{a}</span>
                 <span className={cn(t.small, "block truncate text-[#8fb3d9]")}>{b}</span>
               </span>
@@ -350,7 +348,7 @@ function ConsoleBody({ seed, mods }: { seed: number; mods: string[] }) {
             <p className={cn(t.body, "font-extrabold text-white")}>Operations</p>
             <span className={cn(pill, "bg-[#0195ff]/15 text-[#5db9ff]")}>Real-time</span>
           </div>
-          <div className="mt-[1cqw] min-h-0 flex-1">
+          <div className="relative mt-[1cqw] min-h-0 flex-1 overflow-hidden">
             <Chart seed={seed} />
           </div>
         </div>
@@ -386,7 +384,7 @@ export function ProductPlatformArt({
     kind === "exchange" || kind === "brokerage" || kind === "defi" ? (
       <ExchangeBody seed={seed} mods={mods} />
     ) : kind === "banking" || kind === "cards" || kind === "wallet" || kind === "payments" || kind === "lending" ? (
-      <BankingBody seed={seed} mods={mods} name={product.name} />
+      <BankingBody seed={seed} mods={mods} />
     ) : kind === "tokenization" || kind === "dao" || kind === "explorer" ? (
       <AssetBody seed={seed} mods={mods} />
     ) : kind === "ai-agent" || kind === "ai-chat" ? (
@@ -402,7 +400,7 @@ export function ProductPlatformArt({
       aria-label={`${product.name} platform interface`}
       style={{ containerType: "inline-size" }}
       className={cn(
-        "relative isolate flex aspect-[16/11] w-full flex-col overflow-hidden rounded-[3cqw] bg-[#050f22] p-[2.2cqw] shadow-[0_48px_96px_-40px_rgb(2_24_54/0.75)] ring-1 ring-[#12325e]",
+        "relative isolate flex aspect-[4/3] w-full flex-col overflow-hidden rounded-[3cqw] bg-[#050f22] p-[2cqw] shadow-[0_48px_96px_-40px_rgb(2_24_54/0.75)] ring-1 ring-[#12325e]",
         className,
       )}
     >
@@ -440,7 +438,7 @@ export function ProductPlatformArt({
         </aside>
         {/* Main */}
         <div className="flex min-w-0 flex-1 flex-col p-[2.4cqw]">
-          <div className="mb-[1.8cqw] flex items-center gap-[1.6cqw]">
+          <div className="mb-[1.4cqw] flex items-center gap-[1.6cqw]">
             <span className="flex shrink-0 gap-[0.7cqw]" aria-hidden>
               {["#ea3943", "#ffb020", "#16c784"].map((c) => (
                 <span key={c} className="size-[1.3cqw] max-h-3 max-w-3 rounded-full" style={{ background: c }} />
@@ -453,11 +451,11 @@ export function ProductPlatformArt({
               <span className={cn(pill, "hidden shrink-0 bg-white/[0.07] text-[#c7d9ee] ring-1 ring-white/10 sm:block")}>{product.category}</span>
             )}
           </div>
-          <p className={cn(t.title, "mb-[1.6cqw] truncate font-extrabold tracking-tight text-white")}>{product.name}</p>
+          <p className={cn(t.title, "mb-[1.2cqw] truncate font-extrabold tracking-tight text-white")}>{product.name}</p>
           {body}
         </div>
       </div>
-      <figcaption className={cn(t.micro, "relative pt-[1.2cqw] text-right font-medium text-[#7d9cc2]")}>
+      <figcaption className={cn(t.micro, "relative pt-[1cqw] text-right font-medium text-[#7d9cc2]")}>
         Illustrative interface · sample data
       </figcaption>
     </figure>
