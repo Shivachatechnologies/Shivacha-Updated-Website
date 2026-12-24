@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { products, hasLiveDemo, getProduct } from "@/data/products";
 import { FEATURED_PLATFORMS, launchFor } from "@/data/launch";
 import { productSeoFor } from "@/data/productSeo";
@@ -40,6 +41,14 @@ export default function ProductsPage() {
             <PlatformCard key={slug} product={getProduct(slug)!} launch={launchFor(slug)!} className={i === FEATURED_PLATFORMS.length - 1 && FEATURED_PLATFORMS.length % 2 === 1 ? "md:col-span-2 lg:col-span-1" : undefined} />
           ))}
         </div>
+        <p className="mt-6 max-w-3xl text-[15px] leading-relaxed text-muted">
+          Launching a digital bank? Start with our{" "}
+          <Link href="/products/neobank" className="font-semibold text-brand-blue hover:text-fg">
+            white label neobank card platform
+          </Link>{" "}
+          — accounts, virtual and physical cards, KYC/KYB and an operations console, typically implemented in 3–4 weeks
+          with licensed-partner approval running separately.
+        </p>
       </Section>
       <Section id="marketplace">
         <SectionHeader eyebrow="All platforms" title="Browse every product." />
