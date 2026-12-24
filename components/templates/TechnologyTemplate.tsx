@@ -43,7 +43,7 @@ export function TechnologyTemplate({ tech }: { tech: Technology }) {
       </PageHero>
 
       <Section>
-        <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr]">
+        <div className="grid gap-8 lg:gap-10 lg:grid-cols-[1.3fr_1fr]">
           <div>
             <p className="eyebrow mb-4">Overview</p>
             <p className="text-xl leading-relaxed text-fg">{tech.overview}</p>
