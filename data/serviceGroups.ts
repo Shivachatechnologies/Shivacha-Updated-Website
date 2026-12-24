@@ -546,7 +546,7 @@ export const serviceGroups: ServiceGroup[] = [
     track: "Web3 FinTech",
     name: "Web3 FinTech",
     intro:
-      "Web3 FinTech applies financial-services discipline to digital assets: crypto banking, stablecoin payments, crypto cards, digital asset trading and tokenized finance, built with the ledgers, controls and operational tooling that customers of a financial product expect.",
+      "Web3 FinTech applies financial-services discipline to digital assets: crypto banking, stablecoin payments, branded cards, digital asset trading and tokenized finance, built with the ledgers, controls and operational tooling that customers of a financial product expect.",
     architecture: [
       { name: "Customer products", items: ["Crypto banking app", "Trading", "Cards", "Payments"] },
       { name: "Account core", items: ["Customer ledger", "Balances & holds", "Fees", "Statements"] },
