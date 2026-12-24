@@ -183,7 +183,7 @@ export const fintechProducts = [
       "Shivacha Payment Gateway gives you a modern, API-first gateway you can brand, deploy in your environment and extend. Hosted fields minimise PCI scope, adapters connect acquirers and methods, and merchant tooling is included.",
     modules: [
       "Hosted checkout|Customisable hosted pages and embeddable fields that reduce PCI scope.",
-      "Tokenisation vault|Card and network token handling via compliant vault providers.",
+      "Tokenisation vault|Card and network token handling via qualified vault providers.",
       "Acquirer connectivity|Adapter framework for acquirers, PSPs and local methods.",
       "3-D Secure orchestration|Frictionless and challenge flows with exemption logic.",
       "Merchant APIs & SDKs|Payments, refunds, webhooks and SDKs for web and mobile.",
@@ -217,7 +217,7 @@ export const fintechProducts = [
     services: ["payment-gateway-development", "payment-processing", "card-payment-platform", "merchant-dashboard"],
     related: ["payment-orchestration", "merchant-payment", "hybrid-payment-platform", "crypto-payment"],
     faq: [
-      ["Is the gateway PCI DSS certified?", "PCI DSS compliance applies to the operating entity and environment. The gateway is designed to minimise scope and support your assessment by qualified assessors."],
+      ["Is the gateway PCI DSS certified?", "No. PCI DSS compliance applies to the operating entity and environment. The gateway is designed to minimise scope and support your assessment by qualified assessors."],
       ["Can we add new acquirers?", "Yes. The adapter framework is designed for adding acquirers and payment methods."],
       ["Do you process the payments?", "No. Payments are processed by your contracted acquirers and PSPs."],
     ],
