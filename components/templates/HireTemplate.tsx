@@ -57,7 +57,7 @@ export function HireTemplate({ role }: { role: HireRole }) {
       </PageHero>
 
       <Section>
-        <div className="grid gap-12 lg:grid-cols-[1.25fr_1fr]">
+        <div className="grid gap-8 lg:gap-10 lg:grid-cols-[1.25fr_1fr]">
           <div>
             <p className="eyebrow mb-4">What a {role.short} does for you</p>
             <p className="text-xl leading-relaxed text-fg">{role.intro}</p>
@@ -70,7 +70,7 @@ export function HireTemplate({ role }: { role: HireRole }) {
       </Section>
 
       <Section>
-        <div className="grid gap-12 md:grid-cols-2">
+        <div className="grid gap-8 lg:gap-10 md:grid-cols-2">
           <div>
             <SectionHeader eyebrow="Responsibilities" title="What they will own" className="mb-6" />
             <CheckList items={role.responsibilities} className="sm:grid-cols-1" />
@@ -95,7 +95,7 @@ export function HireTemplate({ role }: { role: HireRole }) {
       </Section>
 
       <Section>
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr]">
+        <div className="grid gap-8 lg:gap-10 lg:grid-cols-[1fr_1.2fr]">
           <div>
             <SectionHeader eyebrow="Vetting" title={`How we assess every ${role.short}`} lede="Profiles are shared only after these checks. You then run your own interviews." className="mb-6" />
             <CheckList items={role.vetting} className="sm:grid-cols-1" />
