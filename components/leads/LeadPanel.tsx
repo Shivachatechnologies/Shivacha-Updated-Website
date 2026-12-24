@@ -30,7 +30,7 @@ export function LeadPanel({
 }) {
   return (
     <Section id={id} className={cn("scroll-mt-24", className)}>
-      <div className="grid gap-10 lg:grid-cols-[1fr_minmax(0,520px)] lg:gap-16">
+      <div className="grid gap-10 lg:grid-cols-[1fr_minmax(0,520px)] lg:gap-12">
         <div className="lg:pt-4">
           <p className="eyebrow mb-4">Next step</p>
           <h2 className="h-section text-fg">{title}</h2>
