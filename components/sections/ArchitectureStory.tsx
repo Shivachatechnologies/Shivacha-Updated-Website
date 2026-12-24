@@ -27,7 +27,7 @@ export const STORIES: Record<string, Story> = {
   },
   card: {
     id: "card",
-    title: "How a crypto card system works",
+    title: "How a branded card system works",
     intro: "A card payment funded from digital assets is decided in milliseconds — then converted, settled and reconciled across partners.",
     color: "#0195ff",
     steps: [
