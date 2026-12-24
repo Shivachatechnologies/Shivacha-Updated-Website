@@ -168,19 +168,27 @@ function ExchangeBody({ seed, mods }: { seed: number; mods: string[] }) {
   );
 }
 
-function BankingBody({ seed, mods }: { seed: number; mods: string[] }) {
-  const tx: [string, string, string][] = [
-    ["Card payment · Visa", "Today 09:41", "−$42.18"],
-    ["Transfer received · SEPA", "Today 08:15", "+$500.00"],
-    ["Stablecoin top-up", "Yesterday", "+$300.00"],
-    ["Bill payment", "Yesterday", "−$86.00"],
-  ];
+function BankingBody({ seed, mods, kind }: { seed: number; mods: string[]; kind?: string }) {
+  const payments = kind === "payments";
+  const tx: [string, string, string][] = payments
+    ? [
+        ["Payout settled · USDC", "Today 09:41", "−$12,400"],
+        ["Settlement received", "Today 08:15", "+$48,900"],
+        ["Treasury rebalance", "Yesterday", "$25,000"],
+        ["Payout settled · USDT", "Yesterday", "−$8,250"],
+      ]
+    : [
+        ["Card payment · Visa", "Today 09:41", "−$42.18"],
+        ["Transfer received · SEPA", "Today 08:15", "+$500.00"],
+        ["Stablecoin top-up", "Yesterday", "+$300.00"],
+        ["Bill payment", "Yesterday", "−$86.00"],
+      ];
   return (
     <div className="grid min-h-0 flex-1 grid-cols-[1.55fr_1fr] gap-[2cqw]">
       <div className="flex min-w-0 flex-col gap-[1.6cqw]">
         <div className="grid grid-cols-3 gap-[1.6cqw]">
-          <Kpi k="Total balance" v="$128.4K" d="▲ 8.1% this month" />
-          <Kpi k="Active cards" v="24,806" d="▲ Issued live" />
+          <Kpi k={payments ? "Settlement volume" : "Total balance"} v={payments ? "$2.41M" : "$128.4K"} d="▲ 8.1% this month" />
+          <Kpi k={payments ? "Payouts settled" : "Active cards"} v={payments ? "18,240" : "24,806"} d={payments ? "▲ Settled live" : "▲ Issued live"} />
           <Kpi k={mods[0] ?? "Payments"} v="99.98%" d="▲ Success rate" />
         </div>
         <div className={cn(panel, "flex min-h-0 flex-1 flex-col p-[2cqw]")}>
@@ -219,12 +227,12 @@ function BankingBody({ seed, mods }: { seed: number; mods: string[] }) {
               <p className={cn(t.micro, "relative font-extrabold tracking-[0.22em] text-white")}>SHIVACHA</p>
               <p className={cn(t.body, "relative mt-[2.4cqw] font-mono tracking-[0.18em] text-white")}>•••• 4821</p>
               <p className={cn(t.micro, "relative mt-[1cqw] flex justify-between text-white/85")}>
-                <span>Virtual card</span>
+                <span>{payments ? "Stablecoin account" : "Virtual card"}</span>
                 <span className="font-bold">Active</span>
               </p>
             </div>
             <div className="mt-[1.6cqw] grid grid-cols-3 gap-[1.2cqw] text-center">
-              {["Send", "Top up", "Cards"].map((a) => (
+              {(payments ? ["Send", "Receive", "Settle"] : ["Send", "Top up", "Cards"]).map((a) => (
                 <span key={a} className={cn(t.small, "rounded-[1.4cqw] bg-white/[0.08] py-[1.1cqw] font-bold text-[#e6f0fb] ring-1 ring-white/10")}>{a}</span>
               ))}
             </div>
@@ -384,7 +392,7 @@ export function ProductPlatformArt({
     kind === "exchange" || kind === "brokerage" || kind === "defi" ? (
       <ExchangeBody seed={seed} mods={mods} />
     ) : kind === "banking" || kind === "cards" || kind === "wallet" || kind === "payments" || kind === "lending" ? (
-      <BankingBody seed={seed} mods={mods} />
+      <BankingBody seed={seed} mods={mods} kind={kind} />
     ) : kind === "tokenization" || kind === "dao" || kind === "explorer" ? (
       <AssetBody seed={seed} mods={mods} />
     ) : kind === "ai-agent" || kind === "ai-chat" ? (
