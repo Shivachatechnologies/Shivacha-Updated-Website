@@ -16,6 +16,7 @@ import { legalPages } from "@/data/legal";
 import { divisions } from "@/data/capabilities";
 import { hireRoles } from "@/data/hire";
 import { landingPages } from "@/data/landing";
+import { productSeoFor } from "@/data/productSeo";
 
 export interface RouteEntry {
   path: string;
@@ -38,7 +39,7 @@ export function allRoutes(): RouteEntry[] {
     r("/glossary", 0.6, "resources"),
     ...capabilities.map((c) => r(`/capabilities/${c.division}`, 0.9, "capabilities")),
     ...services.map((s) => r(`/services/${s.slug}`, 0.8, "services")),
-    ...products.map((p) => r(`/products/${p.slug}`, 0.8, "products")),
+    ...products.map((p) => r(`/products/${p.slug}`, productSeoFor(p.slug)?.priority ?? 0.8, "products", "2026-12-24")),
     ...solutions.map((s) => r(`/solutions/${s.slug}`, 0.8, "solutions")),
     ...industries.map((i) => r(`/industries/${i.slug}`, 0.7, "industries")),
     ...technologies.map((t) => r(`/technologies/${t.slug}`, 0.6, "technologies")),
