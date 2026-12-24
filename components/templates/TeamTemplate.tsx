@@ -36,7 +36,7 @@ export function TeamTemplate({ team }: { team: Team }) {
       </PageHero>
 
       <Section>
-        <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr]">
+        <div className="grid gap-8 lg:gap-10 lg:grid-cols-[1.3fr_1fr]">
           <div>
             <p className="eyebrow mb-4">Overview</p>
             <p className="text-xl leading-relaxed text-fg">{team.overview}</p>
@@ -59,7 +59,7 @@ export function TeamTemplate({ team }: { team: Team }) {
       </Section>
 
       <Section>
-        <div className="grid gap-12 md:grid-cols-2">
+        <div className="grid gap-8 lg:gap-10 md:grid-cols-2">
           <div>
             <p className="eyebrow mb-5">Responsibilities</p>
             <CheckList items={team.responsibilities} className="sm:grid-cols-1" />
