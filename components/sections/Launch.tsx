@@ -71,7 +71,7 @@ export function PlatformCard({ product, launch, feature, className }: { product:
   return (
     <article className={cn("card card-hover flex flex-col overflow-hidden", feature && "md:col-span-2 lg:col-span-3 lg:grid lg:grid-cols-[1.35fr_1fr]", className)}>
       <div className={cn("band-muted border-line p-4 sm:p-5", feature ? "border-b lg:flex lg:items-center lg:border-r lg:border-b-0 lg:p-8" : "border-b")}>
-        <ProductPlatformArt product={{ slug: product.slug, name: launch.cardName, preview: product.preview, category: product.category, modules: product.modules.map((m) => m.title) }} className="aspect-[16/10] rounded-2xl" compact />
+        <ProductPlatformArt product={{ slug: product.slug, name: launch.cardName, preview: product.preview, category: product.category, modules: product.modules.map((m) => m.title) }} className="rounded-2xl" compact />
       </div>
       <div className={cn("flex flex-1 flex-col p-5 sm:p-6", feature && "lg:justify-center lg:p-8")}>
         <LaunchBadges launch={launch} compact />
@@ -140,7 +140,7 @@ export function LaunchModel() {
         ))}
       </ol>
 
-      <div className="mt-16 grid gap-12 lg:mt-20 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+      <div className="mt-10 grid gap-8 lg:mt-12 lg:grid-cols-[1fr_1.1fr] lg:gap-12">
         <div id="timelines">
           <h3 className="text-[1.45rem] font-medium tracking-[-0.025em] text-fg">How long implementation takes</h3>
           <dl className="mt-6 divide-y divide-line border-y border-line">
