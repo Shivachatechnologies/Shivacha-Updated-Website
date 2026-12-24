@@ -1,6 +1,19 @@
 import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
+import localFont from "next/font/local";
+
+// Same Geist Mono font, but not preloaded: it only styles small numbers/labels,
+// so its 71KB must not compete with the hero on first load. It still loads
+// (display: swap) wherever font-mono is used.
+const GeistMono = localFont({
+  src: "../node_modules/geist/dist/fonts/geist-mono/GeistMono-Variable.woff2",
+  variable: "--font-geist-mono",
+  weight: "100 900",
+  display: "swap",
+  preload: false,
+  adjustFontFallback: false,
+  fallback: ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "monospace"],
+});
 import "./globals.css";
 import { siteConfig } from "@/data/siteConfig";
 
