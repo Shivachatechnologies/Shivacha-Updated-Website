@@ -11,7 +11,7 @@ export function ContactLayout({ crumbs, title, lede, eyebrow, children, side, in
     <>
       <PageHero crumbs={crumbs} eyebrow={<span className="eyebrow">{eyebrow}</span>} title={title} lede={lede} />
       {intro && (
-        <div className="container-x -mt-4 mb-10 lg:mb-12" data-tone="plain">
+        <div className="container-x -mt-3 mb-7 lg:mb-8" data-tone="plain">
           {intro}
         </div>
       )}
