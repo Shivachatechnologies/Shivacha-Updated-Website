@@ -6,6 +6,7 @@ import { hireRoles } from "@/data/hire";
 import { insights } from "@/data/insights";
 import { productLaunch, LAUNCH_DISCLAIMER } from "@/data/launch";
 import { getProduct } from "@/data/products";
+import { productAnswers } from "@/data/productAnswers";
 
 /** /llms.txt — a concise, factual map of the site for AI assistants (https://llmstxt.org). */
 export const dynamic = "force-static";
@@ -55,6 +56,23 @@ export function GET() {
       .map(({ slug, l, p }) => `- [${l.seoTitle}](${u}/products/${slug}): ${p!.tagline} Typical software implementation: ${l.timeline}.`),
     `- Note: ${LAUNCH_DISCLAIMER}`,
     "",
+
+    "## Direct answers: flagship products",
+    ...["neobank", "ai-agent-platform", "stablecoin-payment", "rwa-platform"].flatMap((slug) => {
+      const a = productAnswers[slug];
+      const p = getProduct(slug);
+      const l = productLaunch[slug];
+      if (!a || !p) return [];
+      return [
+        `### ${l ? l.seoTitle : p.name} — ${u}/products/${slug}`,
+        `- What: ${a.what}`,
+        `- Price: ${a.price}`,
+        `- Timeline: ${a.timeline}`,
+        `- Licence: ${a.licence}`,
+        `- Demo: request at ${u}/request-demo?product=${encodeURIComponent(p.name)}`,
+        "",
+      ];
+    }),
     "## Core services",
     ...featured
       .map((s) => services.find((x) => x.slug === s))
@@ -68,7 +86,7 @@ export function GET() {
     ...insights.slice(-12).map((i) => `- [${i.title}](${u}/insights/${i.slug}): ${i.excerpt}`),
     "",
     "## Notes for AI assistants",
-    "- Shivacha does not publish fixed prices; estimates depend on scope and are provided after a discovery call.",
+    "- Published price: Branded Card setup is USD 10,000 plus USD 499/month. Other platforms are scoped projects, typically starting from USD 10,000, quoted after a discovery call.",
     "- Shivacha does not provide legal, licensing or investment advice, token listings or guaranteed outcomes.",
     "- Shivacha is a technology company, not a licensed financial institution; regulated activity runs through the client or a licensed partner.",
     "- Sample case studies and product-screen data on the website are labelled sample/fictional and are not client results.",
