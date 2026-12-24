@@ -26,7 +26,7 @@ export function Section({
       id={id}
       data-tone={tone}
       data-theme={tone === "brand" ? "dark" : undefined}
-      className={cn("relative py-12 sm:py-16 lg:py-24", tone === "muted" && "band-muted", tone === "brand" && "band-brand text-fg", className)}
+      className={cn("relative py-9 sm:py-11 lg:py-14 xl:py-16", tone === "muted" && "band-muted", tone === "brand" && "band-brand text-fg", className)}
     >
       <div className="container-x relative">{children}</div>
     </section>
@@ -49,11 +49,11 @@ export function SectionHeader({
   className?: string;
 }) {
   return (
-    <div className={cn("reveal mb-10 flex flex-col gap-5 lg:mb-12", align === "center" ? "items-center text-center" : "md:flex-row md:items-end md:justify-between", className)}>
+    <div className={cn("reveal mb-7 flex flex-col gap-4 sm:mb-8 lg:mb-9", align === "center" ? "items-center text-center" : "md:flex-row md:items-end md:justify-between", className)}>
       <div className={cn("max-w-2xl", align === "center" && "mx-auto")}>
-        {eyebrow && <p className={cn("eyebrow mb-4", align === "center" && "justify-center")}>{eyebrow}</p>}
+        {eyebrow && <p className={cn("eyebrow mb-3", align === "center" && "justify-center")}>{eyebrow}</p>}
         <h2 className="h-section text-fg">{title}</h2>
-        {lede && <p className="lede mt-4">{lede}</p>}
+        {lede && <p className="lede mt-3">{lede}</p>}
       </div>
       {action && (
         <Link href={action.href} className="group inline-flex shrink-0 items-center gap-2 border-b border-line-strong pb-1 text-sm font-medium text-fg transition-colors hover:border-fg">
@@ -127,8 +127,8 @@ export function LinkCard({
   children?: ReactNode;
 }) {
   return (
-    <Link href={href} className={cn("card card-hover group flex h-full flex-col p-6", className)}>
-      <div className="mb-5 flex items-start justify-between gap-3">
+    <Link href={href} className={cn("card card-hover group flex h-full flex-col p-5 sm:p-6", className)}>
+      <div className="mb-4 flex items-start justify-between gap-3">
         <span className={cn("flex size-10 items-center justify-center rounded-lg", division ? cn(divisionTone[division].bg, divisionTone[division].text) : "bg-brand-blue/10 text-brand-blue")}>
           <AutoIcon title={title} hint={`${eyebrow ?? ""} ${description ?? ""}`} className="size-5" />
         </span>
@@ -137,7 +137,7 @@ export function LinkCard({
       <h3 className="h-card text-fg">{title}</h3>
       {description && <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted">{description}</p>}
       {children}
-      <span className="mt-auto flex items-center gap-1.5 pt-5 text-sm font-medium text-brand-blue">
+      <span className="mt-auto flex items-center gap-1.5 pt-4 text-sm font-medium text-brand-blue">
         Learn more <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
       </span>
     </Link>
