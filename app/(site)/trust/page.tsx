@@ -10,7 +10,7 @@ export const generateMetadata = () =>
     buildMetadata({
       title: "Trust Center — Security, Privacy & Delivery Standards",
       description:
-        "How Shivacha protects client data and delivers enterprise software for EU and US clients: security practices, GDPR-aligned data protection, transparent process and honest certification status.",
+        "How Shivacha protects client data and delivers enterprise software for EU and US clients: security practices, data protection designed around GDPR principles, transparent process and honest certification status.",
       path: "/trust",
     }),
   );
