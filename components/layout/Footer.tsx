@@ -65,7 +65,7 @@ export function Footer({ nav = footerNav }: { nav?: NavColumn[] }) {
             <Logo size="lg" />
             <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-muted">{siteConfig.description}</p>
             <ul className="mt-5 space-y-2.5 text-sm">
-              {siteConfig.offices.slice(0, 2).map((o) => (
+              {siteConfig.offices.filter((o) => o.phone).slice(0, 2).map((o) => (
                 <li key={o.city}>
                   <a href={o.phoneHref} data-track={`phone:footer-${o.countryCode.toLowerCase()}`} className="inline-flex items-center gap-2.5 text-muted transition-colors hover:text-fg">
                     <Phone className="size-4 shrink-0 text-brand-blue" aria-hidden />
