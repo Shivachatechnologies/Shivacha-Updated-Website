@@ -517,7 +517,7 @@ export const industries: Industry[] = [
       "Citizen portals|Accessible self-service.",
       "Case management|Digitised workflows.",
       "Digital credentials|Verifiable documents and identity.",
-      "Secure cloud|Resilient, compliant infrastructure.",
+      "Secure cloud|Resilient infrastructure designed for regulated workloads.",
     ]),
     services: ["portal-development", "business-automation", "verifiable-credentials", "legacy-modernization", "cloud-security", "zero-trust"],
     products: ["enterprise-portal", "ai-workflow-automation", "cloud-landing-zone"],
