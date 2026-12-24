@@ -18,7 +18,7 @@ export const organizationSchema = () => ({
   telephone: siteConfig.contact.phone,
   sameAs: Object.values(siteConfig.social),
   founder: { "@type": "Person", name: "Chandrakant Singh", jobTitle: "CEO & Founder" },
-  knowsAbout: ["White-label crypto exchange", "White-label crypto wallet", "White-label neobank", "Crypto card infrastructure", "RWA tokenization platforms", "Blockchain development", "Web3 development", "Smart contracts", "DeFi", "Tokenization", "Crypto exchange development", "Crypto wallets", "FinTech development", "Payments", "Digital banking", "Artificial intelligence", "AI agents", "SaaS development", "Mobile app development", "Web development", "Cloud engineering", "DevOps", "Cybersecurity"],
+  knowsAbout: ["White-label crypto exchange", "White-label crypto wallet", "Neobank + Card", "Branded card infrastructure", "RWA tokenization platforms", "Blockchain development", "Web3 development", "Smart contracts", "DeFi", "Tokenization", "Crypto exchange development", "Crypto wallets", "FinTech development", "Payments", "Digital banking", "Artificial intelligence", "AI agents", "SaaS development", "Mobile app development", "Web development", "Cloud engineering", "DevOps", "Cybersecurity"],
   areaServed: ["Worldwide", "United States", "United Kingdom", "India", "Europe", "Middle East", "Asia-Pacific"],
   address: siteConfig.offices.map((o) => ({
     "@type": "PostalAddress",
