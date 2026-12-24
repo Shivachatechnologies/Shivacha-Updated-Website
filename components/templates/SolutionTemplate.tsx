@@ -47,7 +47,7 @@ export function SolutionTemplate({ solution }: { solution: Solution }) {
       </PageHero>
 
       <Section>
-        <div className="grid gap-12 lg:grid-cols-[1fr_320px]">
+        <div className="grid gap-8 lg:gap-10 lg:grid-cols-[minmax(0,1fr)_300px] xl:grid-cols-[minmax(0,1fr)_320px]">
           <div className="prose-sh">
             {solution.overview.map((p) => (
               <p key={p.slice(0, 32)}>{p}</p>
@@ -78,7 +78,7 @@ export function SolutionTemplate({ solution }: { solution: Solution }) {
       </Section>
 
       <Section>
-        <div className="grid gap-12 lg:grid-cols-2">
+        <div className="grid gap-8 lg:gap-10 lg:grid-cols-2">
           <div>
             <p className="eyebrow mb-5">Deliverables</p>
             <CheckList items={solution.deliverables} className="sm:grid-cols-1" />
