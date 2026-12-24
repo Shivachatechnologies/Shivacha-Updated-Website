@@ -11,16 +11,16 @@ const bankArch = [
 export const fintechProducts = [
   prod({
     slug: "crypto-card",
-    name: "Shivacha Crypto Card",
+    name: "Shivacha Branded Card",
     division: "fintech",
     category: "Cards",
-    tagline: "Branded crypto-powered card experiences connecting digital assets, wallets and everyday payments.",
+    tagline: "Branded card experiences connecting digital assets, wallets and everyday payments.",
     description:
-      "Software infrastructure for crypto card programs: virtual and physical card management, wallet integration, crypto-to-fiat conversion at authorisation, spend controls, KYC/KYB integration, settlement, reporting and APIs — connected to your chosen issuing and compliance partners.",
+      "Software infrastructure for branded card programs: virtual and physical card management, wallet integration, crypto-to-fiat conversion at authorisation, spend controls, KYC/KYB integration, settlement, reporting and APIs — connected to your chosen issuing and compliance partners.",
     problem:
-      "A crypto card touches three worlds at once — digital asset wallets, card networks and regulated payments. Stitching together an issuer-processor, custody, conversion, ledger and support tooling without a clear architecture leads to reconciliation gaps and slow launches.",
+      "A branded card funded from digital assets touches three worlds at once — digital asset wallets, card networks and regulated payments. Stitching together an issuer-processor, custody, conversion, ledger and support tooling without a clear architecture leads to reconciliation gaps and slow launches.",
     solution:
-      "Crypto Card Infrastructure provides the program software: card lifecycle, wallet-linked funding, real-time conversion at authorisation, controls, ledger and back-office. Actual card issuance, BIN sponsorship and regulated services are provided by qualified third-party issuing and compliance partners that you contract with.",
+      "The Branded Card Platform provides the program software: card lifecycle, wallet-linked funding, real-time conversion at authorisation, controls, ledger and back-office. Actual card issuance, BIN sponsorship and regulated services are provided by qualified third-party issuing and compliance partners that you contract with.",
     modules: [
       "Card management|Virtual and physical cards, activation, freeze, replace and PIN flows via the issuer-processor.",
       "Wallet integration|Fund card spend from crypto or stablecoin balances held in your wallet or custody.",
@@ -42,10 +42,10 @@ export const fintechProducts = [
       "White-label mobile and web apps",
     ],
     useCases: [
-      "Crypto wallet card|Let wallet users spend balances anywhere cards are accepted.",
+      "Wallet-funded card|Let wallet users spend balances anywhere cards are accepted.",
       "Exchange card|A card for exchange customers funded from trading balances.",
       "Stablecoin business card|Corporate spend funded from stablecoin treasury.",
-      "Neobank crypto add-on|Crypto-funded cards inside an existing banking app.",
+      "Neobank card add-on|Digital-asset-funded cards inside an existing banking app.",
     ],
     architecture: [
       { name: "Apps", items: ["iOS", "Android", "Web", "Admin"] },
@@ -60,7 +60,7 @@ export const fintechProducts = [
     related: ["card-management", "crypto-wallet", "neobank", "stablecoin-payment"],
     faq: [
       ["Can Shivacha issue cards?", "No. Card issuance, BIN sponsorship and card network membership are provided by licensed issuing partners. Shivacha builds and integrates the program software around them."],
-      ["How long does a crypto card launch take?", "Software integration typically takes three to five weeks once an issuing partner is selected. Issuer onboarding, card network approval, compliance review and card production have separate timelines, often longer than the software work."],
+      ["How long does a branded card launch take?", "Software integration typically takes three to five weeks once an issuing partner is selected. Issuer onboarding, card network approval, compliance review and card production have separate timelines, often longer than the software work."],
       ["How is crypto converted at the point of sale?", "Depending on the program design, balances are converted in real time at authorisation or pre-funded into fiat, using the liquidity or conversion provider you choose."],
       ["Which regions are supported?", "Availability depends on your issuing and compliance partners' coverage. The software is region-agnostic and supports multiple currencies."],
     ],
@@ -117,7 +117,7 @@ export const fintechProducts = [
   }),
   prod({
     slug: "neobank",
-    name: "Shivacha Neobank",
+    name: "Neobank + Card",
     division: "fintech",
     category: "Web2 FinTech",
     tagline: "Launch a mobile-first neobank on a platform built to scale.",
@@ -126,7 +126,7 @@ export const fintechProducts = [
     problem:
       "Neobank founders spend their first year and budget rebuilding the same foundations — onboarding, ledgers, cards, back-office — before they can differentiate on customer experience.",
     solution:
-      "Shivacha Neobank delivers those foundations ready-made, so founders focus on their audience and proposition. The platform integrates with BaaS providers, card processors and KYC vendors through adapters and scales from launch to millions of customers.",
+      "The Neobank + Card platform delivers those foundations ready-made, so founders focus on their audience and proposition. The platform integrates with BaaS providers, card processors and KYC vendors through adapters and scales from launch to millions of customers.",
     modules: [
       "Mobile apps|Native-quality iOS and Android apps with a customisable design system.",
       "Onboarding|Fast KYC flows with document capture and liveness via providers.",
