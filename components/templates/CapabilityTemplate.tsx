@@ -54,7 +54,7 @@ export function CapabilityTemplate({ cap, division }: { cap: Capability; divisio
 
       {/* Overview */}
       <Section>
-        <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+        <div className="grid gap-8 lg:gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-center">
           <div>
             <p className="eyebrow mb-4">Overview</p>
             <p className="text-xl leading-relaxed text-fg sm:text-[1.35rem]">{cap.overview[0]}</p>
@@ -181,7 +181,7 @@ export function CapabilityTemplate({ cap, division }: { cap: Capability; divisio
 
       {/* Architecture */}
       <Section>
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:items-start">
+        <div className="grid gap-8 lg:gap-10 lg:grid-cols-[1fr_1.15fr] lg:items-start">
           <div>
             <SectionHeader eyebrow="Architecture" title="A reference architecture, adapted to you." lede={`How we typically structure ${division.short} systems, adapted to your landscape and partners.`} className="mb-8" />
             <PointsList points={cap.outcomes.slice(0, 4)} />
