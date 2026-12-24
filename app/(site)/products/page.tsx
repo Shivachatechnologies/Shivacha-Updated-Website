@@ -10,8 +10,8 @@ import { ProductMarketplace } from "@/components/sections/ProductMarketplace";
 import { ProductPlatformArt } from "@/components/graphics/ProductPlatformArt";
 
 export const generateMetadata = () => withSeo(buildMetadata({
-  title: "White-Label Products: Exchange, Wallet, Neobank + Card, Branded Card & Enterprise AI",
-  description: `${products.length} white-label and ready-to-launch platforms — crypto exchange, crypto wallet, P2P trading, Neobank + Card, Branded Card, payment gateway, RWA tokenization, DeFi and Enterprise AI platforms — customised by dedicated engineering teams. Demos on request.`,
+  title: "Enterprise Platforms: AI, Neobank + Card & Blockchain",
+  description: `${products.length} white-label enterprise platforms — Enterprise AI Solution, Neobank + Card, Branded Card, stablecoin, RWA tokenization, exchange, wallet and payment platforms. Demos on request.`,
   path: "/products",
 }));
 
