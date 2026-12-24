@@ -21,11 +21,11 @@ const steps = [
 
 export default function StartProjectPage() {
   return (
-    <section className="relative overflow-hidden pt-28 pb-20 sm:pt-32 lg:pt-36">
+    <section className="relative overflow-hidden pt-24 pb-12 sm:pt-28 lg:pt-32 lg:pb-14">
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[520px]" style={{ background: "radial-gradient(55% 70% at 80% 0%, rgb(1 149 255 / 0.14), transparent 70%)" }} />
       <div className="container-x relative">
         <Breadcrumbs items={[{ name: "Discuss Your Project", href: "/start-a-project" }]} />
-        <div className="grid gap-12 lg:grid-cols-[1fr_minmax(0,540px)] lg:gap-16">
+        <div className="grid gap-8 lg:grid-cols-[1fr_minmax(0,540px)] lg:gap-12">
           <div className="lg:pt-6">
             <p className="eyebrow mb-5">Discuss your project</p>
             <h1 className="h-page text-fg">
