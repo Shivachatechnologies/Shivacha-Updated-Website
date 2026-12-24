@@ -40,7 +40,7 @@ export default function ServicesPage() {
         const groups = groupsForDivision(d.id);
         return (
           <Section key={d.id} id={d.id}>
-            <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)] lg:gap-16">
+            <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)] lg:gap-12">
               <div className="lg:sticky lg:top-24 lg:self-start">
                 <p className="label-tech flex items-center gap-2">
                   <span className={cn("size-1.5 rounded-full", divisionTone[d.id].dot)} aria-hidden /> {d.name}
