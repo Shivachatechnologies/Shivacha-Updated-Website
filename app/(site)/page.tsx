@@ -48,93 +48,63 @@ export default function HomePage() {
 
   return (
     <>
-      {/* HERO — Accenture editorial scale, Appinventiv product depth,
-          Antier infrastructure clarity. One statement, layered real
-          product consoles, honest proof strip. No invented clients. */}
+      {/* HERO — Appinventiv-style full-bleed product video, Accenture
+          editorial headline, Antier infrastructure clarity. Real
+          product console in motion; sample data labelled. */}
       <section data-theme="dark" className="relative overflow-hidden bg-[#02070f] text-white">
-        {/* Atmosphere: near-black navy, single logo-blue light source,
-            fine engineering grid fading out, ghost wordmark depth */}
-        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(1100px_620px_at_88%_-18%,rgb(1_149_255/0.38),transparent_62%),radial-gradient(760px_520px_at_-12%_115%,rgb(1_149_255/0.16),transparent_60%),linear-gradient(180deg,#04101f_0%,#02070f_72%)]" />
-        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgb(255_255_255/0.032)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/0.032)_1px,transparent_1px)] bg-[size:76px_76px] [mask-image:radial-gradient(ellipse_95%_72%_at_50%_0%,black,transparent)]" />
-        <div aria-hidden className="pointer-events-none absolute -bottom-10 left-0 hidden w-full overflow-hidden whitespace-nowrap text-[19vw] leading-none font-bold tracking-[-0.05em] text-white/[0.025] select-none lg:block">
-          SHIVACHA
-        </div>
+        <video
+          className="absolute inset-x-0 top-0 h-[880px] w-full object-cover object-[86%_center] sm:h-[920px] lg:h-[960px] lg:object-[88%_center]"
+          src="/hero/shivacha-hero.mp4"
+          poster="/hero/shivacha-hero-poster.jpg"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-hidden
+        />
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgb(2_7_15/0.96)_0%,rgb(2_7_15/0.88)_42%,rgb(2_7_15/0.28)_72%,rgb(2_7_15/0.12)_100%)]" />
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[#02070f]/74 lg:bg-transparent" />
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgb(2_7_15/0.55)_0%,transparent_32%,transparent_58%,rgb(2_7_15/0.92)_100%)]" />
 
-        <div className="container-x relative pt-28 sm:pt-32 lg:pt-40">
-          <div className="grid items-center gap-12 pb-12 lg:grid-cols-[minmax(0,1.04fr)_minmax(0,0.96fr)] lg:gap-16 lg:pb-16">
-            <div className="min-w-0">
-              <p className="flex items-center gap-3 text-[11.5px] font-semibold tracking-[0.22em] text-white/70 uppercase">
-                <span aria-hidden className="h-px w-10 shrink-0 bg-[#0195ff]" />
-                Enterprise AI · FinTech · Blockchain
-              </p>
-              <h1 className="mt-7 text-[clamp(3rem,6.4vw,6.4rem)] leading-[0.96] font-semibold tracking-[-0.045em] text-balance">
-                Engineering the platforms{" "}
-                <span className="bg-gradient-to-r from-[#0195ff] via-[#4db8ff] to-[#9fdcff] bg-clip-text text-transparent">
-                  the future runs on.
-                </span>
-              </h1>
-              <p className="mt-7 max-w-xl text-[17px] leading-relaxed text-white/68 sm:text-[19px]">
-                Digital banks and branded cards. Enterprise AI employees.
-                Stablecoin and tokenized-asset infrastructure — built and
-                operated for institutions at global scale.
-              </p>
-              <div className="mt-9 flex flex-wrap items-center gap-3">
-                <LinkButton
-                  href="/book-a-meeting"
-                  track="cta:hero-book-meeting"
-                  className="min-h-[54px] rounded-full bg-white px-8 text-[15px] font-semibold text-[#02070f] shadow-[0_20px_50px_-16px_rgb(255_255_255/0.45)] hover:bg-[#d9efff]"
-                >
-                  Book a Consultation
-                </LinkButton>
-                <LinkButton
-                  href="/products"
-                  variant="secondary"
-                  track="cta:hero-platforms"
-                  className="min-h-[54px] rounded-full border-white/28 px-8 text-[15px] font-semibold text-white hover:border-white/50 hover:bg-white/[0.07]"
-                >
-                  Explore Platforms
-                </LinkButton>
-              </div>
-              <p className="mt-7 text-[13px] font-medium tracking-wide text-white/50">
-                NDA-first &nbsp;·&nbsp; Your IP, your cloud &nbsp;·&nbsp;
-                Regulated programmes via licensed partners
-              </p>
-            </div>
-
-            {/* Layered product depth — AI console behind, banking console
-                in front, live governance cards floating. Sample labelled. */}
-            <div className="relative min-w-0 pb-8 sm:pb-10 lg:pb-12">
-              <div aria-hidden className="pointer-events-none absolute -inset-10 rounded-[48px] bg-[#0195ff]/22 blur-3xl" />
-              <div
-                aria-hidden
-                className="absolute top-0 right-0 hidden w-[72%] rotate-[2.5deg] overflow-hidden rounded-[22px] border border-white/12 opacity-55 shadow-[0_40px_90px_-30px_rgb(0_0_0/0.9)] sm:block"
+        <div className="container-x relative pt-28 sm:pt-32 lg:pt-36">
+          <div className="max-w-2xl pb-14 sm:pb-16 lg:pb-20">
+            <p className="flex items-center gap-3 text-[11.5px] font-semibold tracking-[0.22em] text-white/75 uppercase">
+              <span aria-hidden className="h-px w-10 shrink-0 bg-[#0195ff]" />
+              Enterprise AI · FinTech · Blockchain
+            </p>
+            <h1 className="mt-7 text-[clamp(2.9rem,5.4vw,5.4rem)] leading-[0.97] font-semibold tracking-[-0.045em] text-balance">
+              Engineering the platforms the{" "}
+              <span className="bg-gradient-to-r from-[#0195ff] via-[#4db8ff] to-[#9fdcff] bg-clip-text text-transparent">
+                future runs on.
+              </span>
+            </h1>
+            <p className="mt-7 max-w-xl text-[17px] leading-relaxed text-white/72 sm:text-[19px]">
+              Digital banks and branded cards. Enterprise AI employees.
+              Stablecoin and tokenized-asset infrastructure — built and
+              operated for institutions at global scale.
+            </p>
+            <div className="mt-9 flex flex-wrap items-center gap-3">
+              <LinkButton
+                href="/book-a-meeting"
+                track="cta:hero-book-meeting"
+                className="min-h-[54px] rounded-full bg-white px-8 text-[15px] font-semibold text-[#02070f] shadow-[0_20px_50px_-16px_rgb(255_255_255/0.45)] hover:bg-[#d9efff]"
               >
-                <ProductPlatformArt
-                  product={{ slug: "ai-agent-platform", name: "Enterprise AI Solution", preview: "ai-agent", modules: ["Sales agent", "Support agent", "Approvals", "Audit trail"] }}
-                  className="rounded-none border-0 shadow-none"
-                  compact
-                />
-              </div>
-              <div className="relative mt-0 w-full overflow-hidden rounded-[24px] border border-white/16 shadow-[0_50px_110px_-32px_rgb(0_0_0/0.92)] sm:mt-24 sm:w-[88%]">
-                <ProductPlatformArt
-                  product={{ slug: "neobank", name: "Neobank + Card", preview: "banking", modules: ["Accounts", "Branded cards", "Payments", "KYC"] }}
-                  className="rounded-none border-0 shadow-none"
-                />
-              </div>
-              <div className="absolute -bottom-1 left-3 flex animate-float items-center gap-3 rounded-2xl border border-white/15 bg-[#07182c]/92 px-4 py-3 shadow-[0_24px_50px_-20px_rgb(0_0_0/0.9)] backdrop-blur sm:left-8">
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#0195ff]/20 text-[#4db8ff]">
-                  <Bot className="size-5" aria-hidden />
-                </span>
-                <span>
-                  <span className="block text-[13px] font-semibold text-white">AI employee · approval required</span>
-                  <span className="block text-[12px] text-white/55">Human sign-off before any action runs</span>
-                </span>
-              </div>
-              <div className="absolute top-3 right-3 flex items-center gap-2 rounded-full border border-white/15 bg-[#07182c]/92 px-3.5 py-1.5 text-[12px] font-semibold text-white/85 shadow-[0_18px_40px_-16px_rgb(0_0_0/0.9)] backdrop-blur sm:top-auto sm:right-6 sm:-bottom-1">
-                <span className="size-1.5 rounded-full bg-emerald-400" />
-                Illustrative interface · sample data
-              </div>
+                Book a Consultation
+              </LinkButton>
+              <LinkButton
+                href="/products"
+                variant="secondary"
+                track="cta:hero-platforms"
+                className="min-h-[54px] rounded-full border-white/30 bg-white/[0.04] px-8 text-[15px] font-semibold text-white backdrop-blur hover:border-white/55 hover:bg-white/[0.09]"
+              >
+                Explore Platforms
+              </LinkButton>
             </div>
+            <p className="mt-7 text-[13px] font-medium tracking-wide text-white/55">
+              NDA-first &nbsp;·&nbsp; Your IP, your cloud &nbsp;·&nbsp;
+              Regulated programmes via licensed partners
+            </p>
           </div>
 
           {/* Honest proof strip — real catalogue counts, no invented logos */}
