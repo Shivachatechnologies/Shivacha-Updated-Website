@@ -3,11 +3,7 @@ import { siteConfig } from "@/data/siteConfig";
 import { mainNav } from "@/data/navigation";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { TalkToShivacha } from "@/components/leads/TalkToShivacha";
-import { CalendlyModalHost } from "@/components/leads/BookCall";
 import { DeferredWidgets } from "@/components/layout/DeferredWidgets";
-import { Analytics } from "@/components/layout/Analytics";
-import { VisitorTracker } from "@/components/layout/VisitorTracker";
 import { JsonLd } from "@/components/ui/primitives";
 import { organizationSchema, websiteSchema } from "@/lib/jsonld";
 import type { NavColumn } from "@/data/types";
@@ -24,11 +20,8 @@ export function SiteChrome({ children, footerNav, settings }: { children: ReactN
       <Header nav={mainNav} contact={{ email: settings?.contactEmail || siteConfig.contact.email, phone, phoneHref: settings?.contactPhone ? `tel:${phone.replace(/[^\d+]/g, "")}` : siteConfig.contact.phoneHref }} />
       <main id="main">{children}</main>
       <Footer nav={footerNav} />
-      <TalkToShivacha />
-      <CalendlyModalHost />
+      {/* Talk button, Calendly host, analytics, tracking: deferred, see DeferredWidgets */}
       <DeferredWidgets />
-      <Analytics />
-      <VisitorTracker />
     </>
   );
 }
