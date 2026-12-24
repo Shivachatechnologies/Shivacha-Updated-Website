@@ -12,10 +12,10 @@ export const siteConfig = {
   name: "Shivacha Technologies",
   shortName: "Shivacha",
   /** Parent company (India). Use `name` ("Shivacha Technologies") everywhere else. */
-  legalName: "Shivacha Technologies Solution Private Limited",
+  legalName: "Shivacha Technologies Solutions Private Limited",
   /** Legal entities by country. */
   entities: [
-    { name: "Shivacha Technologies Solution Private Limited", country: "India", countryCode: "IN" },
+    { name: "Shivacha Technologies Solutions Private Limited", country: "India", countryCode: "IN" },
     { name: "Shivacha Technologies LLC", country: "United States", countryCode: "US" },
     { name: "Shivacha Technologies Limited", country: "United Kingdom", countryCode: "GB" },
   ],
@@ -54,7 +54,7 @@ export const siteConfig = {
       label: "Gurgaon",
       country: "India",
       countryCode: "IN",
-      entity: "Shivacha Technologies Solution Private Limited",
+      entity: "Shivacha Technologies Solutions Private Limited",
       timeZone: "Asia/Kolkata",
       lines: ["8th Floor, Tower-B4, Spaze Itech Park", "Sector-49, Gurgaon", "Haryana 122018"],
       region: "Haryana",
