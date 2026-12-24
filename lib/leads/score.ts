@@ -20,6 +20,7 @@ const HIGH_VALUE_SERVICES = new Set([
   "Dedicated Development Team",
   "White-Label Platform",
   "Neobank / Digital Banking",
+  "Branded Card Platform",
   "Crypto Card Platform",
   "Crypto Wallet Development",
 ]);
