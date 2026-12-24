@@ -76,7 +76,7 @@ export default function WhiteLabelPage() {
       </Section>
 
       <Section>
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:items-start">
+        <div className="grid gap-8 lg:gap-10 lg:grid-cols-[1fr_1.2fr] lg:items-start">
           <div>
             <SectionHeader eyebrow="What we deliver" title="Specialist engineering you can resell" lede="Take on projects outside your core skills without the risk of hiring for them." className="mb-6" />
             <ul className="grid gap-3 text-sm text-muted">
