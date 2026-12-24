@@ -114,7 +114,7 @@ export const mainNav: NavItem[] = [
         columns: [
           { title: "Banking", links: [s("digital-banking-development", "Digital Banking"), s("neobank-development", "Neobank"), s("core-banking-platform", "Core Banking"), s("banking-api", "Banking APIs")] },
           { title: "Payments", links: [s("payment-gateway-development", "Payment Gateway"), s("payment-orchestration", "Payment Orchestration"), s("merchant-payment-platform", "Merchant Payments"), s("cross-border-payment-platform", "Cross-border Payments")] },
-          { title: "Cards & Web3 Finance", links: [s("crypto-card-platform", "Crypto Cards"), s("card-issuing-platform", "Debit / Prepaid Cards"), s("stablecoin-payment-infrastructure", "Stablecoin Payments"), s("remittance-platform", "Remittance")] },
+          { title: "Cards & Web3 Finance", links: [s("crypto-card-platform", "Branded Cards"), s("card-issuing-platform", "Debit / Prepaid Cards"), s("stablecoin-payment-infrastructure", "Stablecoin Payments"), s("remittance-platform", "Remittance")] },
           { title: "Infrastructure", links: [s("financial-api-development", "Financial APIs"), s("fintech-development", "Ledger"), s("payment-reconciliation", "Reconciliation"), s("compliance-automation", "Risk & Compliance Tech")] },
         ],
       },
@@ -210,8 +210,8 @@ export const mainNav: NavItem[] = [
       {
         title: "FinTech",
         links: [
-          product("neobank", "White-Label Neobank", "Smartphone"),
-          product("crypto-card", "Crypto Card Platform", "CreditCard"),
+          product("neobank", "Neobank + Card", "Smartphone"),
+          product("crypto-card", "Branded Card Platform", "CreditCard"),
           product("crypto-payment", "Crypto Payment Gateway", "Coins"),
           product("digital-bank", "Digital Banking Platform", "Landmark"),
         ],
@@ -222,7 +222,7 @@ export const mainNav: NavItem[] = [
           product("rwa-platform", "RWA Tokenization Platform", "House"),
           product("defi-platform", "DeFi Platform", "Layers"),
           product("staking-platform", "Staking Platform", "Blocks"),
-          product("ai-agent-platform", "AI Agent Platform", "Bot"),
+          product("ai-agent-platform", "Enterprise AI Solution", "Bot"),
         ],
       },
     ],
@@ -308,7 +308,7 @@ export const mainNav: NavItem[] = [
 
 export const footerNav: NavColumn[] = [
   { title: "Services", links: [l("Web3", "/capabilities/web3"), l("FinTech", "/capabilities/fintech"), l("Digital Assets", "/capabilities/digital-assets"), l("AI", "/capabilities/ai"), l("Cloud", "/capabilities/cloud"), l("Product Engineering", "/capabilities/digital"), l("All services", "/services")] },
-  { title: "Products", links: [l("White-Label Exchange", "/products/crypto-exchange"), l("White-Label Wallet", "/products/crypto-wallet"), l("White-Label Neobank", "/products/neobank"), l("Crypto Card Platform", "/products/crypto-card"), l("AI Agent Platform", "/products/ai-agent-platform"), l("All products", "/products")] },
+  { title: "Products", links: [l("White-Label Exchange", "/products/crypto-exchange"), l("White-Label Wallet", "/products/crypto-wallet"), l("Neobank + Card", "/products/neobank"), l("Branded Card Platform", "/products/crypto-card"), l("Enterprise AI Solution", "/products/ai-agent-platform"), l("All products", "/products")] },
   { title: "Solutions", links: [l("Startups", "/solutions/startups"), l("Enterprise", "/solutions/enterprise"), l("Web2 + Web3 FinTech", "/solutions/web2-web3-fintech"), l("Dedicated Teams", "/dedicated-teams"), l("Hire Developers", "/hire-developers"), l("White-Label Development", "/white-label-development")] },
   { title: "Industries", links: [l("Banking", "/industries/banking"), l("FinTech", "/industries/fintech"), l("Payments", "/industries/payments"), l("Enterprise", "/industries/enterprise"), l("Markets", "/markets"), l("All industries", "/industries")] },
   { title: "Resources", links: [l("Insights", "/insights"), l("Resources", "/resources"), l("Glossary", "/glossary"), l("Project Estimator", "/project-estimator"), l("Technologies", "/technologies"), l("Work", "/work")] },
