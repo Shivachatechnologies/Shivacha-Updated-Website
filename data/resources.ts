@@ -514,10 +514,10 @@ export const resources: Resource[] = [
   }),
   r({
     slug: "shivacha-neobank-brochure",
-    title: "Shivacha Neobank — Product Overview",
+    title: "Neobank + Card — Product Overview",
     type: "product-brochure",
     division: "fintech",
-    summary: "Modules, partner integrations and launch approach for the Shivacha Neobank platform.",
+    summary: "Modules, partner integrations and launch approach for the Neobank + Card platform.",
     readingTime: "6 min",
     difficulty: "Introductory",
     gated: true,
