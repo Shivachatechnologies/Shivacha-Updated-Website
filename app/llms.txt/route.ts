@@ -5,7 +5,8 @@ import { getGroup } from "@/data/serviceGroups";
 import { hireRoles } from "@/data/hire";
 import { insights } from "@/data/insights";
 import { productLaunch, LAUNCH_DISCLAIMER } from "@/data/launch";
-import { getProduct } from "@/data/products";
+import { getProduct, products } from "@/data/products";
+import { productSeoFor } from "@/data/productSeo";
 import { productAnswers } from "@/data/productAnswers";
 
 /** /llms.txt — a concise, factual map of the site for AI assistants (https://llmstxt.org). */
@@ -50,10 +51,12 @@ export function GET() {
     `- [Contact](${u}/contact): offices, email and phone`,
     "",
     "## White-label and ready-to-launch platforms",
-    ...Object.entries(productLaunch)
-      .map(([slug, l]) => ({ slug, l, p: getProduct(slug) }))
-      .filter((x) => x.p)
-      .map(({ slug, l, p }) => `- [${l.seoTitle}](${u}/products/${slug}): ${p!.tagline} Typical software implementation: ${l.timeline}.`),
+    ...products.map((p) => {
+      const seo = productSeoFor(p.slug);
+      const l = productLaunch[p.slug];
+      const label = seo ? seo.title : l ? l.seoTitle : p.name;
+      return `- [${label}](${u}/products/${p.slug}): ${seo?.description ?? p.tagline}${l ? ` Typical software implementation: ${l.timeline}.` : ""}`;
+    }),
     `- Note: ${LAUNCH_DISCLAIMER}`,
     "",
 
@@ -64,7 +67,7 @@ export function GET() {
       const l = productLaunch[slug];
       if (!a || !p) return [];
       return [
-        `### ${l ? l.seoTitle : p.name} — ${u}/products/${slug}`,
+        `### ${productSeoFor(slug)?.title ?? (l ? l.seoTitle : p.name)} — ${u}/products/${slug}`,
         `- What: ${a.what}`,
         `- Price: ${a.price}`,
         `- Timeline: ${a.timeline}`,
