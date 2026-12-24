@@ -17,6 +17,9 @@ export function TechnologyTemplate({ tech }: { tech: Technology }) {
   const teams = teamsForTechnology(tech, 3);
   const pairs = pick.technologies(tech.pairsWith);
   const insights = relatedInsights({ technologies: [tech.slug], services: services.map((s) => s.slug) }, 3);
+  // PCI DSS is a security standard Shivacha designs around — not a certification
+  // Shivacha holds — so its page avoids "build with / hire engineers" phrasing.
+  const isPciDss = tech.slug === "pci-dss";
 
   return (
     <>
@@ -35,10 +38,10 @@ export function TechnologyTemplate({ tech }: { tech: Technology }) {
         aside={<DivisionArt division={tech.divisions[0] ?? "digital"} topic={`${tech.name} engineering`} priority />}
       >
         <LinkButton href={`/start-a-project?technology=${tech.slug}`} track={`cta:tech-${tech.slug}`}>
-          Start a {tech.name} project
+          {isPciDss ? "Start a card platform project" : `Start a ${tech.name} project`}
         </LinkButton>
         <LinkButton href={`/hire-developers?team=${encodeURIComponent(tech.name + " engineers")}`} variant="secondary">
-          Hire {tech.name} engineers
+          {isPciDss ? "Hire card platform engineers" : `Hire ${tech.name} engineers`}
         </LinkButton>
       </PageHero>
 
@@ -66,19 +69,19 @@ export function TechnologyTemplate({ tech }: { tech: Technology }) {
         <PointsGrid points={tech.howWeUse} />
       </Section>
 
-      <RelatedSection eyebrow="Services" title={`Services that use ${tech.name}`} items={services.slice(0, 6).map(toServiceItem)} />
-      <RelatedSection eyebrow="Products" title={`Products built with ${tech.name}`} items={products.slice(0, 3).map(toProductItem)} />
+      <RelatedSection eyebrow="Services" title={isPciDss ? "Services designed around PCI DSS requirements" : `Services that use ${tech.name}`} items={services.slice(0, 6).map(toServiceItem)} />
+      <RelatedSection eyebrow="Products" title={isPciDss ? "Products designed to minimise PCI scope" : `Products built with ${tech.name}`} items={products.slice(0, 3).map(toProductItem)} />
       <RelatedSection eyebrow="Teams" title="Engineering teams" items={teams.map(toTeamItem)} />
 
       {pairs.length > 0 && (
         <Section>
-          <SectionHeader eyebrow="Pairs well with" title={`What we combine with ${tech.name}`} lede={cat.description} action={{ label: `Browse ${lowerName(cat.name)}`, href: `/technologies#${cat.id}` }} />
+          <SectionHeader eyebrow="Pairs well with" title={isPciDss ? "Standards and tools used alongside PCI DSS controls" : `What we combine with ${tech.name}`} lede={cat.description} action={{ label: `Browse ${lowerName(cat.name)}`, href: `/technologies#${cat.id}` }} />
           <TechGrid items={pairs} />
         </Section>
       )}
 
       <RelatedSection eyebrow="Insights" title="Related insights" items={insights.map(toInsightItem)} />
-      <CTABand title={`Build with ${tech.name}.`} lede="Tell us about your project, or the engineers you need, and we will propose an approach." />
+      <CTABand title={isPciDss ? "Design for your PCI DSS assessment." : `Build with ${tech.name}.`} lede={isPciDss ? "Tell us about your card programme. We design scope-reducing architecture and evidence for your qualified assessor — Shivacha does not hold PCI DSS certification." : "Tell us about your project, or the engineers you need, and we will propose an approach."} />
     </>
   );
 }
