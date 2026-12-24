@@ -8,6 +8,7 @@ export const organizationSchema = () => ({
   "@type": "Organization",
   "@id": `${siteConfig.url}/#organization`,
   name: siteConfig.name,
+  alternateName: "Shivacha",
   legalName: siteConfig.legalName,
   url: siteConfig.url,
   logo: abs("/brand/shivacha-mark-512.png?v=5"),
@@ -18,7 +19,7 @@ export const organizationSchema = () => ({
   telephone: siteConfig.contact.phone,
   sameAs: Object.values(siteConfig.social),
   founder: { "@type": "Person", name: "Chandrakant Singh", jobTitle: "CEO & Founder" },
-  knowsAbout: ["White-label crypto exchange", "White-label crypto wallet", "Neobank + Card", "Branded card infrastructure", "RWA tokenization platforms", "Blockchain development", "Web3 development", "Smart contracts", "DeFi", "Tokenization", "Crypto exchange development", "Crypto wallets", "FinTech development", "Payments", "Digital banking", "Artificial intelligence", "AI agents", "SaaS development", "Mobile app development", "Web development", "Cloud engineering", "DevOps", "Cybersecurity"],
+  knowsAbout: ["Enterprise AI", "AI agents", "Enterprise software development", "Blockchain development", "RWA tokenization platforms", "FinTech development", "Digital banking", "White-label crypto exchange", "White-label crypto wallet", "Neobank + Card", "Branded card infrastructure", "RWA tokenization platforms", "Blockchain development", "Web3 development", "Smart contracts", "DeFi", "Tokenization", "Crypto exchange development", "Crypto wallets", "FinTech development", "Payments", "Digital banking", "Artificial intelligence", "AI agents", "SaaS development", "Mobile app development", "Web development", "Cloud engineering", "DevOps", "Cybersecurity"],
   areaServed: ["Worldwide", "United States", "United Kingdom", "India", "Europe", "Middle East", "Asia-Pacific"],
   address: siteConfig.offices.map((o) => ({
     "@type": "PostalAddress",
@@ -57,6 +58,7 @@ export const websiteSchema = () => ({
   name: siteConfig.name,
   url: siteConfig.url,
   publisher: { "@id": `${siteConfig.url}/#organization` },
+  inLanguage: "en",
 });
 
 export const breadcrumbSchema = (items: { name: string; href: string }[]) => ({
