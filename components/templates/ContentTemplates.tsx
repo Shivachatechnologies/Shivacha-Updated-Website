@@ -34,11 +34,20 @@ export function CaseStudyTemplate({ cs }: { cs: CaseStudy }) {
         eyebrow={
           <div className="flex flex-wrap gap-2">
             <DivisionBadge division={cs.division} />
-            <span className="rounded-full border border-line px-2.5 py-1 text-[11px] text-muted">{cs.kind === "client" ? `Client: ${cs.client}` : cs.kind === "sample-case-study" ? "Sample case study — fictional company" : "Reference architecture"}</span>
+            <span className="rounded-full border border-line px-2.5 py-1 text-[11px] text-muted">{cs.kind === "client" ? `Client: ${cs.client}` : cs.kind === "sample-case-study" ? "Sample case study — fictional company" : "Reference Architecture / Conceptual"}</span>
+            {cs.industry && <span className="rounded-full border border-line px-2.5 py-1 text-[11px] text-muted">{cs.industry}</span>}
           </div>
         }
         title={cs.title}
-        aside={<Cover kind={cs.division} label={cs.kind === "client" ? "Client case study" : cs.kind === "sample-case-study" ? "Sample case study" : "Reference architecture"} className="aspect-[4/3] rounded-3xl" />}
+        aside={cs.image ? (
+          <figure className="relative mx-auto w-full max-w-[380px] overflow-hidden rounded-3xl border border-line shadow-xl">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={cs.image} alt={cs.imageAlt ?? cs.title} className="aspect-[3/5] w-full object-cover" loading="eager" />
+            <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-5 pt-10 pb-4 text-[12px] font-semibold tracking-[0.08em] text-white uppercase">Reference Architecture / Conceptual</figcaption>
+          </figure>
+        ) : (
+          <Cover kind={cs.division} label={cs.kind === "client" ? "Client case study" : cs.kind === "sample-case-study" ? "Sample case study" : "Reference architecture"} className="aspect-[4/3] rounded-3xl" />
+        )}
         lede={cs.summary}
       >
         <LinkButton href="#enquire" track={`case_study_cta:${cs.slug}`}>
@@ -50,7 +59,7 @@ export function CaseStudyTemplate({ cs }: { cs: CaseStudy }) {
         <div className="container-x -mt-6 mb-4">
           <div className="flex gap-3 rounded-xl border border-line bg-tint/[0.02] p-4 text-sm text-muted">
             <Info className="mt-0.5 size-4 shrink-0 text-brand-blue" aria-hidden />
-            {cs.kind === "sample-case-study" ? <p><strong className="text-fg">Sample case study.</strong> The company name is fictional and this is not a real client. It shows how a ready Shivacha product would be deployed for a company like this. Figures are illustrative design targets, not client results.</p> : <p>This is a reference architecture describing how Shivacha approaches this class of system. It does not describe a specific client engagement and contains no client names or results.</p>}
+            {cs.kind === "sample-case-study" ? <p><strong className="text-fg">Sample case study.</strong> The company name is fictional and this is not a real client. It shows how a ready Shivacha product would be deployed for a company like this. Figures are illustrative design targets, not client results.</p> : <p><strong className="text-fg">Reference Architecture / Conceptual.</strong> This is a conceptual reference architecture describing how Shivacha approaches this class of system. The company name is illustrative — it is not a verified client engagement, and no client results or performance metrics are claimed.</p>}
           </div>
         </div>
       )}
